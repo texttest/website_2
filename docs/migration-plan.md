@@ -8,8 +8,8 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text` and `extra_files` are done. `getting_started` is waiting for Emily's review.
+Status, 2026-12-24: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Next is phase 2.
 
 ## Rules
 
@@ -109,7 +109,7 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 ### Phase 1: core concepts
 
 What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest`,
-`texttest_sandbox`, `run_dependent_text` and `extra_files` are done. `getting_started` is waiting for Emily's review.
+`texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done.
 
 ### Phase 2: everyday use
 
@@ -148,7 +148,7 @@ read the page and confirm the destination before starting.
 | `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | done | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
 | `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | done | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
-| `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | review | See "How `getting_started` was split" below |
+| `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | done | Edited by Emily. See "How `getting_started` was split" below |
 | `guide_to_texttest_ui` | full | 2 | Reference: interfaces | todo | Says PyGTK, now PyGObject |
 | `static_gui` | headings | 2 | Reference | todo | Test selection filters are also used on the command line |
 | `dynamic_gui` | headings | 2 | Reference | todo | Differs in trunk |
@@ -177,6 +177,7 @@ read the page and confirm the destination before starting.
   the last sentence, which refers to a table on the old page.
 - "Creating a Test" and "Running a Test" were not migrated, since `hello_world.md` covers them.
 - `hello_world.md` only got corrections, and is shorter than before.
+- Emily added the section "TextTest starter script", and a paragraph about keeping all tests in a central folder.
 
 **Course exercises.** The files are in `files/texttest_course.zip`, with solutions in
 `texttest_course_solutions.zip`. Before migrating, run each exercise with TextTest 4.5 and move the files to a
@@ -322,9 +323,9 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily: finish `configure_new_system_under_test.md`. One row about it is still open under "Gaps for a human
-   author": the absolute path for `executable`. That finishes phase 1. Then start phase 2.
-2. Settle the sentences still open under "Gaps for a human author".
+1. Start phase 2. The first page in the status table is `guide_to_texttest_ui`.
+2. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
+   `configure_new_system_under_test.md`.
 3. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
 4. Emily: make the screenshots listed under "Screenshots to update", when convenient.
@@ -333,7 +334,9 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
-- **2026-12-24:** Emily reviewed and edited both pages. The site builds and their internal links work. Not committed yet.
+- **2026-12-24:** Emily made her final edits and committed the pages (`256f65c`, not pushed yet), so `getting_started` and
+  phase 1 are done. The site builds and the internal links on both pages work. Next: phase 2.
+- **2026-12-24:** Emily reviewed and edited both pages. The site builds and their internal links work.
   Added question 9 for Geoff, about `--new` creating the `start_texttest` scripts.
   Emily added the section about the scripts. Next: Emily's final approval.
 - **2026-12-24:** Migrated `getting_started` into `configure_new_system_under_test.md`, and corrected `hello_world.md` as Emily
