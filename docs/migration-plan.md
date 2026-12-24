@@ -9,7 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest` and `texttest_sandbox` are done. `run_dependent_text` is waiting for review.
+`about_testsuites`, `install_texttest`, `texttest_sandbox` and `run_dependent_text` are done. Next is `extra_files`.
 
 ## Rules
 
@@ -106,8 +106,8 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 
 ### Phase 1: core concepts
 
-What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest` and
-`texttest_sandbox` are done, and `run_dependent_text` is in review. Next is `extra_files`.
+What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest`,
+`texttest_sandbox` and `run_dependent_text` are done. Next is `extra_files`.
 
 ### Phase 2: everyday use
 
@@ -143,7 +143,7 @@ read the page and confirm the destination before starting.
 | `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | done | Pilot. Reviewed and edited by Emily |
 | `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | done | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
 | `texttest_sandbox` | full | 1 | Reference: `_reference/sandbox.md`. How-to: `_how_to_guides/configure_logging.md` (logging example and appendix) | done | `access_test_data.md` kept as the short introduction, and linked both ways. Sentences flagged below |
-| `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | review | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
+| `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | done | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
 | `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Compare with `hello_world.md` | todo | Mostly covered. Ours lacks creating an application through the GUI |
@@ -243,10 +243,10 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `texttest_sandbox`, logging example (now `configure_logging.md`) | "Up to TextTest 3.10 there was a separate mechanism...", and "For consistency with TextTest 3.10 we will choose "logging"" | History that new readers don't need, but it is the page's introduction, so it needs a human rewrite | done: Emily rewrote the introduction |
 | `texttest_sandbox`, logging example (now `configure_logging.md`) | 'selecting "create file" from the popup menu' | The action in 4.5.0 is called "Create/Import" | done: corrected, agreed by Emily |
 | `run_dependent_text`, last paragraph | "try to compare the files using texttest/lib/default/fpdiff.py as a command line tool and report the results back to the texttest mailing list" | In 4.5.0 `fpdiff.py` can't be run as a command. **Sentence left out of the new page.** Replace it with where to report problems? | open: question 8 for Geoff |
-| `run_dependent_text`, PREVLINES | "remove <number_of_lines> lines of text before the match. The count does not include the line matched" | In 4.5.0 the matching line is removed as well, which the text doesn't say | open: Emily will add a note |
+| `run_dependent_text`, PREVLINES | "remove <number_of_lines> lines of text before the match. The count does not include the line matched" | In 4.5.0 the matching line is removed as well, which the text doesn't say. The count itself does not include it: `{PREVLINES 1}` removes 2 lines, the match and the one before | review: original text restored, plus "The line matched is also removed." (suggested by an agent at Emily's request). Emily to check |
 | `run_dependent_text`, "INTERNAL writedir" | "this is now the default "HOME" location on Windows" | "Documents and Settings" was used up to Windows XP | done: Emily reworded it |
 | `run_dependent_text`, floating point | - | The setting `floating_point_split` ("Separator to split at when comparing floating point values") is not documented on the old page | done: added with TextTest's own description, quoted from the source, agreed by Emily |
-| `scrubbing.md`, "Remove a particular line" | `stdout:{LINE 0}` to scrub the first line | Lines count from 1. In 4.5.0 `{LINE 0}` does nothing | done: changed to `{LINE 1}`; Emily to confirm |
+| `scrubbing.md`, "Remove a particular line" | `stdout:{LINE 0}` to scrub the first line | Lines count from 1. In 4.5.0 `{LINE 0}` does nothing | done: changed to `{LINE 1}` |
 
 ## Possible new skills
 
@@ -272,8 +272,8 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily: add the PREVLINES note to `scrubbing.md`, and finish reviewing the page. Then continue phase 1 with `extra_files`.
-2. Settle the sentences still open under "Gaps for a human author".
+1. Continue phase 1 with `extra_files`.
+2. Settle the sentences still open under "Gaps for a human author", first Emily's check of the PREVLINES text in `scrubbing.md`.
 3. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
 
@@ -281,6 +281,8 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily reviewed and pushed `scrubbing.md` and the `sandbox.md` correction, so `run_dependent_text` is done.
+  Tested PREVLINES with 4.5.0: corrected the sentence about the count, for Emily to check. Next: `extra_files`.
 - **2026-12-24:** Emily settled the flagged sentences in `scrubbing.md`. Added `floating_point_split`, and question 8 for Geoff
   about `fpdiff.py`. Next: Emily's PREVLINES note and review, then `extra_files`.
 - **2026-12-24:** Merged `run_dependent_text` into `scrubbing.md`, keeping the existing text there. Tried the filters with

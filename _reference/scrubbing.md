@@ -91,7 +91,7 @@ Would be scrubbed to look like this:
 
 ### `<pattern>{PREVLINES <number_of_lines>}`
 
-On encountering a match with `<pattern>`, remove `<number_of_lines>` lines of text *before* the match. The count includes the line matched, similar to the {LINES x} matcher above.
+On encountering a match with `<pattern>`, remove `<number_of_lines>` lines of text *before* the match. The matched line is also removed. The count does not include the line matched, unlike the {LINES x} matcher above.
 
 ### `<pattern>{WORD <word_number>}`
 
