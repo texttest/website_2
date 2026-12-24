@@ -9,7 +9,8 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox` and `run_dependent_text` are done. Next is `extra_files`.
+`about_testsuites`, `install_texttest`, `texttest_sandbox` and `run_dependent_text` are done. `extra_files` is waiting for
+Emily's review. Next is `getting_started`.
 
 ## Rules
 
@@ -107,7 +108,7 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 ### Phase 1: core concepts
 
 What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest`,
-`texttest_sandbox` and `run_dependent_text` are done. Next is `extra_files`.
+`texttest_sandbox` and `run_dependent_text` are done. `extra_files` is in review. Next is `getting_started`.
 
 ### Phase 2: everyday use
 
@@ -144,7 +145,7 @@ read the page and confirm the destination before starting.
 | `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | done | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
 | `texttest_sandbox` | full | 1 | Reference: `_reference/sandbox.md`. How-to: `_how_to_guides/configure_logging.md` (logging example and appendix) | done | `access_test_data.md` kept as the short introduction, and linked both ways. Sentences flagged below |
 | `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | done | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
-| `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
+| `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | review | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Compare with `hello_world.md` | todo | Mostly covered. Ours lacks creating an application through the GUI |
 | `guide_to_texttest_ui` | full | 2 | Reference: interfaces | todo | Says PyGTK, now PyGObject |
@@ -243,10 +244,19 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `texttest_sandbox`, logging example (now `configure_logging.md`) | "Up to TextTest 3.10 there was a separate mechanism...", and "For consistency with TextTest 3.10 we will choose "logging"" | History that new readers don't need, but it is the page's introduction, so it needs a human rewrite | done: Emily rewrote the introduction |
 | `texttest_sandbox`, logging example (now `configure_logging.md`) | 'selecting "create file" from the popup menu' | The action in 4.5.0 is called "Create/Import" | done: corrected, agreed by Emily |
 | `run_dependent_text`, last paragraph | "try to compare the files using texttest/lib/default/fpdiff.py as a command line tool and report the results back to the texttest mailing list" | In 4.5.0 `fpdiff.py` can't be run as a command. **Sentence left out of the new page.** Replace it with where to report problems? | open: question 8 for Geoff |
-| `run_dependent_text`, PREVLINES | "remove <number_of_lines> lines of text before the match. The count does not include the line matched" | In 4.5.0 the matching line is removed as well, which the text doesn't say. The count itself does not include it: `{PREVLINES 1}` removes 2 lines, the match and the one before | review: original text restored, plus "The line matched is also removed." (suggested by an agent at Emily's request). Emily to check |
+| `run_dependent_text`, PREVLINES | "remove <number_of_lines> lines of text before the match. The count does not include the line matched" | In 4.5.0 the matching line is removed as well, which the text doesn't say. The count itself does not include it: `{PREVLINES 1}` removes 2 lines, the match and the one before | done: original text restored, plus "The matched line is also removed." (suggested by an agent, reworded and approved by Emily) |
 | `run_dependent_text`, "INTERNAL writedir" | "this is now the default "HOME" location on Windows" | "Documents and Settings" was used up to Windows XP | done: Emily reworded it |
 | `run_dependent_text`, floating point | - | The setting `floating_point_split` ("Separator to split at when comparing floating point values") is not documented on the old page | done: added with TextTest's own description, quoted from the source, agreed by Emily |
 | `scrubbing.md`, "Remove a particular line" | `stdout:{LINE 0}` to scrub the first line | Lines count from 1. In 4.5.0 `{LINE 0}` does nothing | done: changed to `{LINE 1}` |
+| `extra_files`, "The Severity of Differences" | "If the entry is not present, both "stdout" and "stderr" files will be given severity 1, while everything else will have severity 99." | In 4.5.0 `usecase` also has severity 1, and `performance` and `catalogue` have 2. | done: corrected sentence restored (suggested by an agent, approved by Emily) |
+| `extra_files`, "Generating a catalogue" | "TextTest will then search the result file indicated by "log_file" for matches with this string, and assume the process ID immediately follows it." | In 4.5.0 the line must start with the string, and the process ID must come last, after " : ". `Process ID : 1234` and `Process ID : name : 1234` work, but `Process ID 1234` is ignored. | done: corrected sentence restored, with an example (suggested by an agent, approved by Emily) |
+| `extra_files`, "Binary Files" | "no attempt will be made to filter them" | In 4.5.0 a scrubber for the file is still applied, so a test can pass although the binary files differ. Is the text wrong, or is this a bug in TextTest? | done: "filter them or" removed, agreed by Emily |
+| `extra_files`, "Running an arbitrary script" | "you can create a directory "site/libexec" and scripts in there will be found also" | According to the 4.5.0 source, this has to be inside the installed `texttestlib` package. It is not found in the test suite or in `TEXTTEST_HOME`. `texttest_config_modules/libexec` in the test suite does work. | done: changed to `texttest_config_modules/libexec` in the test suite, agreed by Emily |
+| `extra_files`, "Collecting multiple related files" | "a quick way to collate all files and preserve their names" | Dots in the names become underscores: `data1.dump` is saved as `data1_dump.<app>`. Files in subdirectories are not collected. | done: note added (suggested by an agent, approved by Emily) |
+| `extra_files`, "Discarding files" | "which it probably is if it was created with 3.18 or earlier" | Old version reference. `test_suites.md` says that the classic scheme is still the default. | done: Emily reworded it |
+| `extra_files` | "since TextTest 3.28 this will now generate a warning", and "catalogue files are always created from version 3.6 and onwards" | Old version references. Both behaviours are the same in 4.5.0. Drop the versions? | done: Emily removed 3.6, and agreed to drop 3.28 |
+| `extra_files`, "New Files and Missing Files" | "Saving such a result" | TextTest 4.5.0 and the rest of the page say "approve" | done: changed to "Approving", agreed by Emily |
+| `extra_files`, "The Severity of Differences" | Screenshot `texttest_performance_severity.png` | From an old version of the GUI. Replace it with a new one? | open: Emily is keeping it for now, but it needs replacing |
 
 ## Possible new skills
 
@@ -272,17 +282,26 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Continue phase 1 with `extra_files`.
-2. Settle the sentences still open under "Gaps for a human author", first Emily's check of the PREVLINES text in `scrubbing.md`.
-3. Settle the open decisions with Geoff. The questions to send him are in
+1. Emily: final approval of `_reference/extra_files.md`.
+2. Finish phase 1 with `getting_started`.
+3. Settle the sentences still open under "Gaps for a human author".
+4. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily edited `extra_files.md` and settled all its flagged sentences except the old screenshot, which stays for now.
+  Next: Emily's final approval, then `getting_started`.
+- **2026-12-24:** Migrated `extra_files` as a reference page, and changed the four links to the old page. Compared the built page
+  with the original word by word: the differences are a linking sentence, `run_dependent_text` changed to `scrubbers`, a stray
+  space, some quotation marks replaced by code formatting, and two wrong sentences left out. The site builds and all its
+  internal links and anchors work. Tried collating, discarding, scripts, catalogues, and binary and missing files with
+  4.5.0 on a Mac. The severities were read from the source, and nothing was checked in the GUI or on Windows.
+  Next: Emily's review, then `getting_started`.
 - **2026-12-24:** Emily reviewed and pushed `scrubbing.md` and the `sandbox.md` correction, so `run_dependent_text` is done.
-  Tested PREVLINES with 4.5.0: corrected the sentence about the count, for Emily to check. Next: `extra_files`.
+  Tested PREVLINES with 4.5.0: corrected the sentence about the count, approved by Emily. Next: `extra_files`.
 - **2026-12-24:** Emily settled the flagged sentences in `scrubbing.md`. Added `floating_point_split`, and question 8 for Geoff
   about `fpdiff.py`. Next: Emily's PREVLINES note and review, then `extra_files`.
 - **2026-12-24:** Merged `run_dependent_text` into `scrubbing.md`, keeping the existing text there. Tried the filters with

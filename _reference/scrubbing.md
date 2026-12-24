@@ -20,7 +20,7 @@ TextTest uses the [Python regular expression syntax](https://docs.python.org/3/l
 
 ## Filtering out or Scrubbing Run-dependent Text {#run_dependent_text}
 
-This is controlled primarily by the config file dictionary entry `scrubbers` or `run_dependent_text`, whose keys corresponding to the TextTest name of the file : i.e. the stem of the file name. This could be "stdout" or "stderr" for the standard output and error of the application (alternatively "errors" and "output" if you are using the classic naming scheme), or it could be the name of a [collated file](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=extra_files.html) (See also the [file format documentation]({{ site.baseurl }}{% link _reference/file_formats.md %}) for more details of this). The values are lists of strings or regular expressions to search for. For example:
+This is controlled primarily by the config file dictionary entry `scrubbers` or `run_dependent_text`, whose keys corresponding to the TextTest name of the file : i.e. the stem of the file name. This could be "stdout" or "stderr" for the standard output and error of the application (alternatively "errors" and "output" if you are using the classic naming scheme), or it could be the name of a [collated file]({{ site.baseurl }}{% link _reference/extra_files.md %}) (See also the [file format documentation]({{ site.baseurl }}{% link _reference/file_formats.md %}) for more details of this). The values are lists of strings or regular expressions to search for. For example:
 
     [scrubbers]
     stdout:Process ID

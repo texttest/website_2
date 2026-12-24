@@ -14,4 +14,4 @@ Normally you'd like any files created by your program to be written to the [Text
 	mylog:dump.log
 	another_file:results.txt
 
-This will have TextTest collect a file "dump.log" and "results.txt" in the working directory of your program. For more details, see the [collate_file documentation](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=extra_files.html#collate_file).
+This will have TextTest collect a file "dump.log" and "results.txt" in the working directory of your program. For more details, see the [collate_file documentation]({{ site.baseurl }}{% link _reference/extra_files.md %}#collate_file).

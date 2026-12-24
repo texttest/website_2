@@ -106,7 +106,7 @@ Naturally you should avoid using these reserved names for any other purpose, suc
 
 The expected output files from the SUT are also stored in this directory: these will be compared with the actual result for each test run. By default, the standard output of the system under test is redirected to `stdout.<app>` (`output.<app>` in the classic naming scheme), while its standard error is redirected to `stderr.<app>` (or `errors.<app>` in the classic scheme).
 
-Other textual output files can also be collected, and the collection of these can be disabled: look [here](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=extra_files.html) for details of how. For an example, see [use additional files as part of approved baseline]({{ site.baseurl }}{% link _how_to_guides/gather_output_files.md %}).
+Other textual output files can also be collected, and the collection of these can be disabled: look [here]({{ site.baseurl }}{% link _reference/extra_files.md %}) for details of how. For an example, see [use additional files as part of approved baseline]({{ site.baseurl }}{% link _how_to_guides/gather_output_files.md %}).
 
 TextTest assumes that high-level information of interest to it will be logged to one particular result file. This file is indicated by the "log_file" config file entry and defaults to "stdout" or "output" depending on naming scheme (i.e. the standard output of the SUT). Many different features of TextTest will look here for information to extract of one sort or another.
 
