@@ -8,8 +8,8 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. Phase 1 has started: the
-pilot page, `file_formats`, `about_testsuites` and `install_texttest` are done.
+Status, 2026-12-24: phase 0 is finished. Phase 1 has started: the pilot page, `file_formats`, `about_testsuites` and
+`install_texttest` are done, and `texttest_sandbox` is waiting for review.
 
 ## Rules
 
@@ -95,7 +95,7 @@ Many old pages mix these types. Split them by section, keeping the sentences int
 - [x] Fix the build step in the GitHub workflow. `jekyll/builder:latest` no longer contained the gems in
       `Gemfile.lock`, so it now uses `ruby:3.2` and installs them. Tested in Docker and on GitHub
 - [x] Confirm on GitHub that the build and deploy work. Commit `e5ab49d` was deployed on 2026-12-24
-- [ ] Delete the old `deploy.py` from the web server. Uploads never delete files, so removed or renamed pages also
+- [x] Delete the old `deploy.py` from the web server (Emily, 2026-12-24). Uploads never delete files, so removed or renamed pages also
       have to be deleted there by hand
 - [x] Human: write the label for the AI-authored skills. Emily's text is in `_how_to_guides/agentic_skills.md`; other
       pages that link to a skill can link there
@@ -107,7 +107,7 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 ### Phase 1: core concepts
 
 What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites` and `install_texttest` are
-done. Next is `texttest_sandbox`.
+done, and `texttest_sandbox` is in review. Next is `run_dependent_text`.
 
 ### Phase 2: everyday use
 
@@ -142,7 +142,7 @@ read the page and confirm the destination before starting.
 |---|---|---|---|---|---|
 | `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | done | Pilot. Reviewed and edited by Emily |
 | `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | done | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
-| `texttest_sandbox` | headings | 1 | Reference; merge with `access_test_data.md` | todo | Logging appendix may suit an article |
+| `texttest_sandbox` | full | 1 | Reference: `_reference/sandbox.md`. How-to: `_how_to_guides/configure_logging.md` (logging example and appendix) | review | `access_test_data.md` kept as the short introduction, and linked both ways. Sentences flagged below |
 | `run_dependent_text` | headings | 1 | Reference: merge into `scrubbing.md` | todo | Unordered text, floating point and multiple-OS sections are missing from ours. Old name `run_dependent_text`, now also `scrubbers` |
 | `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
@@ -155,9 +155,9 @@ read the page and confirm the destination before starting.
 | `automatic_failure_interpretation` | headings | 2 | How-to: known bugs. Reference: `knownbugs` format | todo | Check whether the Bugzilla and Trac sections still work |
 | `versions_and_version_control` | part | 2 | Reference | todo | Mentions Bazaar and CVS |
 | `measuring_system_resource_usage` | headings | 2 | How-to and reference | todo | |
-| `running_tests_in_parallel` | part | 2 | How-to: one machine. Reference: grid engines | todo | First section answers the open question in `run_tests_sequentially.md`. The EC2 section uses `boto` and `easy_install`: ask Geoff if it still works |
+| `running_tests_in_parallel` | part | 2 | How-to: one machine. Reference: grid engines | todo | First section answers the open question in `run_tests_sequentially.md`. The EC2 section uses `boto` and `easy_install`, and the 4.5.0 code still imports `boto` (not `boto3`): ask Geoff if it still works |
 | `troubleshooting` | full | 2 | How-to | todo | |
-| `running_tests_remotely` | full | 2 | How-to | todo | Defaults to `rsh`: check against 4.5 |
+| `running_tests_remotely` | full | 2 | How-to | todo | Says the default is `rsh`, but in 4.5.0 it is `ssh` |
 | `faking_it_with_texttest` | full | 4 | How-to, with CaptureMock | todo | `testcustomize.py` section is useful |
 | `writing_a_config_module` | part | 4 | Reference | todo | Says itself that it is incomplete |
 | `testing_java_with_texttest` | part | 4 | How-to, first half only | todo | Rest is about Ant and Hudson. Differs in trunk |
@@ -233,6 +233,15 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `install_texttest`, "Linux" | 'which default to "tkdiff" and "emacs" respectively' | 4.5.0 looks for `tkdiff`, `kdiff3` and `meld` in that order, and uses `$EDITOR` before `emacs` | done: Emily decided to remove the defaults from the sentence |
 | `install_macos.md` | Link to the PyGObject instructions for macOS | They install `gtk4`, but TextTest 4.5.0 asks for GTK 3 (`controller.py`). Readers probably need `brew install pygobject3 gtk+3`; not tested on a clean Mac | done: Emily added a note with the command |
 | `index.md`, "Command-line tools" | "3.6 or higher" | 4.5.0 needs Python 3.9 or higher | done: changed to 3.9 |
+| `texttest_sandbox`, "What happens to the sandbox..." | 'checking the "keep temporary write directories" box in the "side effects" tab' | In 4.5.0 the box is "Keep temporary write-directories" and the tab is "Advanced" | done: corrected, agreed by Emily |
+| `texttest_sandbox`, "What happens to the sandbox..." | 'Running in batch mode automatically selects "keeptmp" mode' | True, but the next batch run removes the directory kept by the previous one, unless `-keeptmp` is given explicitly. Worth mentioning? | done: Emily added a note |
+| `texttest_sandbox`, "Making partial copies" | 'check the "Ignore catalogue when isolating data" box' | The label in 4.5.0 is "Ignore catalogue file when isolating data" | done: corrected, agreed by Emily |
+| `texttest_sandbox`, "Making partial copies" | "(UNIX only)" | According to the 4.5.0 source, the setting is accepted on Windows but copies everything. Not run on Windows | done: Emily added a note and removed "(UNIX only)" from the heading |
+| `texttest_sandbox`, "Introduction" | "which in turn defaults to the value of $HOME/.texttest/tmp" | In 4.5.0 the default is `$TEXTTEST_PERSONAL_CONFIG/tmp`. That is the same place unless the variable is set | open: Emily rewrote it, but the new text leaves out `TEXTTEST_TMP` and has the order wrong. 4.5.0 uses `TEXTTEST_TMP` if set, then `default_texttest_tmp`, which defaults to `$TEXTTEST_PERSONAL_CONFIG/tmp` |
+| `texttest_sandbox`, "Configuring the copy operation" | "From TextTest 3.25 it is also possible to refer to environment variables" | Old version reference. The feature works in 4.5.0. Drop the version? | done: version dropped, agreed by Emily |
+| `texttest_sandbox`, "Ignoring parts of test data" | "If it is version controlled via CVS" | Dated example | done: Emily decided to leave it |
+| `texttest_sandbox`, logging example (now `configure_logging.md`) | "Up to TextTest 3.10 there was a separate mechanism...", and "For consistency with TextTest 3.10 we will choose "logging"" | History that new readers don't need, but it is the page's introduction, so it needs a human rewrite | done: Emily rewrote the introduction |
+| `texttest_sandbox`, logging example (now `configure_logging.md`) | 'selecting "create file" from the popup menu' | The action in 4.5.0 is called "Create/Import" | done: corrected, agreed by Emily |
 
 ## Possible new skills
 
@@ -258,14 +267,23 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Continue phase 1 with `texttest_sandbox`.
+1. Emily: correct the default location in the "Introduction" of `sandbox.md` (see the flagged sentences). That is the
+   last thing before `texttest_sandbox` is done. Then continue phase 1 with `run_dependent_text`.
 2. Settle the sentences still open under "Gaps for a human author".
-3. Settle the open decisions with Geoff.
+3. Settle the open decisions with Geoff. The questions to send him are in
+   `docs/questions-for-geoff.html`.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily edited `sandbox.md` and `configure_logging.md` and settled all but one of the flagged sentences. The site
+  builds and all its internal links and anchors work. Next: the default location in `sandbox.md`, then `run_dependent_text`.
+- **2026-12-24:** Migrated `texttest_sandbox` as a reference page and a how-to guide about logging. Compared the built
+  pages with the original word by word: the differences are four typo fixes, two linking sentences, "Example:" dropped
+  from a title, and "described above" replaced by a link where the page was split. The dead log4j link now goes to the current manual. Tried the
+  test data settings, `-ignorecat`, `-keeptmp` and the local sandbox with 4.5.0 on a Mac, and all behaved as described.
+  Next: Emily's review, then `run_dependent_text`.
 - **2026-12-24:** Emily edited and pushed the installation pages, so `install_texttest` is done. All the sentences flagged
   from it are settled. Next: `texttest_sandbox`.
 - **2026-12-24:** Migrated `install_texttest` into the three installation pages. Emily decided to keep the EC2 advice for

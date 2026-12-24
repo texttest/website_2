@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TextTest docs: questions for Geoff</title>
+<meta name="claude:search" content="Seven questions for Geoff about moving the TextTest documentation from the old SourceForge site to texttest.org. Four decisions and three questions about which features still work, each with background, options and what the answer affects. A plain black, white and red memo to read and reply to.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#555,#b5b5b5);--line:light-dark(#ccc,#444);--red:light-dark(#d3002a,#ff5c74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:auto;padding:0 20px 64px}
+header{border-top:12px solid var(--red);padding:32px 0 8px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 20px;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;margin:48px 0 0;padding-top:14px;border-top:4px solid var(--ink)}
+h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+p,ul{max-width:68ch;margin:0 0 12px}ul{padding-left:20px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+code{font-size:.9em;overflow-wrap:anywhere}
+section{display:grid;grid-template-columns:88px minmax(0,1fr);padding:24px 0 12px;border-bottom:1px solid var(--line);break-inside:avoid}
+.n{font-size:56px;font-weight:800;line-height:.9;color:var(--red)}
+footer{margin-top:28px;color:var(--soft);font-size:15px}
+@media(max-width:600px){section{grid-template-columns:minmax(0,1fr);gap:10px}.n{font-size:40px}}
+</style></head><body><main>
+<header><h1>TextTest docs: seven questions for Geoff</h1>
+<p>We are moving the useful documentation from texttest.sourceforge.net to <a href="https://texttest.org/">texttest.org</a>. There are four decisions to make together, and three questions about which features still work. A line or two on each is enough: reply with the question number and your answer.</p>
+<p>None of this blocks the pages being moved now. Question 1 matters most, because no old page will be removed or redirected until it is settled.</p></header>
+
+<h2>Decisions</h2>
+
+<section><div class="n">1</div><div><h3>What should happen to the old site in the end?</h3>
+<p>SourceForge stopped running PHP in October 2026. Old links of the form <code>index.php?page=...</code> now show the home page instead of the page they name. The pages themselves can still be reached at <code>index.php@page=...</code> addresses.</p>
+<ul><li><b>Keep it as an archive</b> of older versions, with pointers to texttest.org.</li>
+<li><b>Retire it.</b> The current plan leaves the StoryText pages and the documentation for versions before 4.5 on the old site, so those would need another home.</li></ul></div></section>
+
+<section><div class="n">2</div><div><h3>Where should the CaptureMock documentation go?</h3>
+<p>The old site has an overview and 14 further pages about it. The new site is divided into tutorials, how-to guides, reference and articles.</p>
+<p><b>Proposed:</b> split the CaptureMock pages between those sections, and show them as their own group within each. Do you agree, or should CaptureMock have a separate place, since it can be used without TextTest?</p></div></section>
+
+<section><div class="n">3</div><div><h3>How should we produce the generated reference tables?</h3>
+<p>The tables of config settings, command-line options, environment variables and scripts come from running TextTest with <code>-s</code>, using <code>updatetables.sh</code> and the <code>update*.py</code> scripts in the old website repository.</p>
+<p><b>Proposed:</b> adapt those scripts to write Markdown or a data file for the new site. Is that the right starting point? And who should run them when there is a new release?</p></div></section>
+
+<section><div class="n">4</div><div><h3>Which course exercises are still worth moving?</h3>
+<p>The old course material has six exercises: Hello World, the TextTest Koans (or the original search/replace script), unattended runs, regular expressions, known bugs, and an Eclipse/SWT GUI.</p>
+<p>There are now newer tutorial repositories on GitHub: <code>tutorial_part1_*</code> for Python, Java, C# and C++, <code>tutorial_mocking_dependencies</code>, <code>tutorial_performance</code> and <code>tutorial_database</code>. Do any of these replace the old exercises? This one is for Emily and Geoff to decide together.</p></div></section>
+
+<h2>Does this still work?</h2>
+
+<section><div class="n">5</div><div><h3>Does running tests on Amazon EC2 still work?</h3>
+<p>The page tells people to install <code>boto</code> with <code>easy_install</code>. The code in 4.5.0 (<code>ec2cloud.py</code>) still imports <code>boto</code>, the old library that <code>boto3</code> replaced. We have not tried running it.</p>
+<p><b>Your answer decides</b> whether we move this section, or leave it out.</p></div></section>
+
+<section><div class="n">6</div><div><h3>Are grid engines and remote execution still in use?</h3>
+<p>TextTest 4.5.0 still has code for SGE, LSF and Condor, and for running tests on another machine. Do you know of anyone using them, and which ones?</p>
+<p><b>Your answer decides</b> how much of this documentation we move, and whether it is worth writing an agentic skill for it.</p></div></section>
+
+<section><div class="n">7</div><div><h3>Do the older integrations still work?</h3>
+<p>The documentation covers linking known bugs to Bugzilla and Trac, and version control with CVS and Bazaar. The code for all four is still in 4.5.0, but we have not tested it.</p>
+<p><b>Your answer decides</b> which of them stay in the new documentation.</p></div></section>
+
+<footer><p>Prepared on 24 December 2026 by Claude, an AI assistant, from the migration plan that Emily is working with. Statements about TextTest 4.5.0 come from reading its source code.</p></footer>
+</main></body></html>
