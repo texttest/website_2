@@ -57,7 +57,7 @@ Which would reduce the output to this:
 
 The directive `x{->}y` tells TextTest to filter all the lines in between the ones that match x and y.
 
-For full documentation about all the available TextTest options, see [the reference documentation](http://texttest.sourceforge.net/index.php?page=documentation_4_0&n=run_dependent_text#run_dependent_text).
+For full documentation about all the available TextTest options, see [the reference documentation](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=run_dependent_text.html#run_dependent_text).
 
 ## Solution 3 - Use something more targeted and readable for testing
 

@@ -111,4 +111,4 @@ Take a minute to look at all the files that TextTest has created. It should be t
 
 ## Next steps
 
-Now you have learnt how to test a Hello World command-line program you might want to try some of the other exercises in the [TextTest course](http://texttest.sourceforge.net/index.php?page=documentation_4_0&n=course_material).
+Now you have learnt how to test a Hello World command-line program you might want to try some of the other exercises in the [TextTest course](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=course_material.html).

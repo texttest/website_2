@@ -23,4 +23,4 @@ Since your program is running in a sandbox directory, you need some way to acces
 
 This is very similar to copy_test_path, except on a unix system it will create a softlink to the data instead of copying it. This can be useful if the test data is large. Note: if your program modifies this data then you must use copy_test_path instead, or you risk your tests no longer being isolated from one another.
 
-See [the documentation](http://texttest.sourceforge.net/index.php?page=documentation_4_0&n=texttest_sandbox#link_test_path) for more information.
+See [the documentation](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=texttest_sandbox.html#link_test_path) for more information.

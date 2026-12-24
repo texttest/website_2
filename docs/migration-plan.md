@@ -84,15 +84,15 @@ Many old pages mix these types. Split them by section, keeping the sentences int
 
 ### Phase 0: groundwork
 
-- [ ] Fix the 10 broken deep links to the old site (list below)
+- [x] Fix the 10 broken deep links to the old site (list below)
 - [x] Exclude `AGENTS.md` in `_config.yml`, otherwise Jekyll will publish it
-- [ ] Get the local Jekyll build working (`bundle exec jekyll build` failed on 2026-12-24; cause not diagnosed)
-- [ ] Delete the stale `_site/` folder, which holds an old copy of `credentials.txt`. It was not on the live
-      site on 2026-12-24, but `./deploy.py` uploads whatever is in `_site/`
+- [x] Get the local Jekyll build working. Liquid 4.0.3 crashes on Ruby 3.2 and later, so `Gemfile.lock` now has
+      4.0.4. On a new machine, run `bundle install` first
+- [x] Delete the stale `_site/` folder and rebuild it. `./deploy.py` uploads whatever is in `_site/`
 - [ ] Confirm that the GitHub workflow still builds and deploys. The live site was last built on 2023-12-13
 - [ ] Human: write or approve the label for links to the AI-authored skills
 
-Broken links: `_how_to_guides/access_test_data.md`, `batch_mode.md`, `filter_varying_output.md`,
+Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`, `filter_varying_output.md`,
 `gather_output_files.md` (2), `run_tests_sequentially.md`, `texttest_cli.md`; `_tutorials/hello_world.md`;
 `tutorials/index.md`; `articles/index.md`.
 
@@ -236,7 +236,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Phase 0, starting with the broken links.
+1. The rest of phase 0: confirm the GitHub workflow, and the label for the AI-authored skills (human).
 2. Pilot migration of `file_formats`, then review with Emily.
 3. Settle the open decisions with Geoff.
 
@@ -244,4 +244,6 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Fixed the 10 broken links, now pointing to the 4.5 pages. Checked each page heading and anchor
+  on the old site. Updated Liquid to fix the local build, and replaced `_site/`. Next: confirm the GitHub workflow.
 - **2026-12-24:** Examined both sites and the skills. Wrote this plan and extended `AGENTS.md`. Next: phase 0.

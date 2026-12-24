@@ -29,4 +29,4 @@ For a hello world application you might expect this kind of output:
 
 ## Other command-line options
 
-If you want to run the tests unattended, for example in a CI server, see [running tests unattended](batch_mode.html). Find out more about texttest's available options in the  [command-line options reference](http://texttest.sourceforge.net/index.php?page=documentation_4_0&n=options_default).
+If you want to run the tests unattended, for example in a CI server, see [running tests unattended](batch_mode.html). Find out more about texttest's available options in the  [command-line options reference](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=options_default.html).

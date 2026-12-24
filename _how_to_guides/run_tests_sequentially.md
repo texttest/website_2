@@ -16,4 +16,4 @@ If you want it to always run sequentially, add this line to your config file:
 
 	config_module:default
 
-Why this works is a little obscure to me. The documentation for this config entry is [here](http://texttest.sourceforge.net/index.php?page=documentation_4_0&n=writing_a_config_module#config_module).
+Why this works is a little obscure to me. The documentation for this config entry is [here](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=writing_a_config_module.html#config_module).

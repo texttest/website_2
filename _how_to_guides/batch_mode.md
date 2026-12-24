@@ -62,5 +62,5 @@ That file could contain something like this:
 That would select a test suite named 'commit_tests'.
 
 ## Full documentation
-There is more information about [running TextTest unattended](http://texttest.sourceforge.net/index.php?page=documentation_4_0&n=running_texttest_unattended).
+There is more information about [running TextTest unattended](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html).
 
