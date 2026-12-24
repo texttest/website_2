@@ -9,7 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. Phase 1 has started: the
-pilot page, `file_formats`, and `about_testsuites` are done.
+pilot page, `file_formats`, and `about_testsuites` are done. `install_texttest` is waiting for review.
 
 ## Rules
 
@@ -107,7 +107,7 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 ### Phase 1: core concepts
 
 What everyone needs to set up a suite. The pilot, `file_formats`, and
-`about_testsuites` are done. Next is `install_texttest`, because the installation pages here are out of date.
+`about_testsuites` are done, and `install_texttest` is waiting for review. Next is `texttest_sandbox`.
 
 ### Phase 2: everyday use
 
@@ -145,7 +145,7 @@ read the page and confirm the destination before starting.
 | `texttest_sandbox` | headings | 1 | Reference; merge with `access_test_data.md` | todo | Logging appendix may suit an article |
 | `run_dependent_text` | headings | 1 | Reference: merge into `scrubbing.md` | todo | Unordered text, floating point and multiple-OS sections are missing from ours. Old name `run_dependent_text`, now also `scrubbers` |
 | `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
-| `install_texttest` | full | 1 | Getting started | todo | More current than ours: Windows MSI, Python >=3.9 (`index.md` says 3.6), Homebrew on Mac |
+| `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | review | Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Compare with `hello_world.md` | todo | Mostly covered. Ours lacks creating an application through the GUI |
 | `guide_to_texttest_ui` | full | 2 | Reference: interfaces | todo | Says PyGTK, now PyGObject |
 | `static_gui` | headings | 2 | Reference | todo | Test selection filters are also used on the command line |
@@ -215,7 +215,7 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 | CI with GitHub Actions | `texttest-ci` | open |
 | Spreadsheets and other binary output | `texttest-spreadsheet` | open |
 | Introduction to using the skills themselves | - | done: `_how_to_guides/agentic_skills.md` |
-| Mac installation: `install_macos.md` suggests EC2 if PyGObject fails. Still good advice? | `texttest-install` | open |
+| Mac installation: `install_macos.md` suggests EC2 if PyGObject fails. Still good advice? | `texttest-install` | done: Emily is keeping it, with Homebrew as the preferred way |
 | `install_amazon_linux.md` covers Amazon Linux 2 and older package versions. Update or remove? | - | open |
 
 Add outdated facts found during migration here, naming the page and the sentence.
@@ -229,6 +229,10 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `about_testsuites`, "Test Cases" | "`traffic.<app>` - These are used to capture interaction with third party products" | The list leaves out the newer names `externalmocks`, `pythonmocks` and `httpmocks` | done: Emily added them |
 | `about_testsuites`, "Analysing and updating" | "The above example will naturally replace all instances of "bad" with "good"" | On the command line, 4.5.0 shows each change and asks whether to approve it | done: Emily decided it isn't worth mentioning |
 | `about_testsuites`, "Config Files" | "Unfortunately we don't currently have a full list of which ones these are" | Is this still true? | done: Emily confirms there is still no list, so the text stays |
+| `install_texttest`, "Things you need to set..." | "not much will happen if it isn't set" (TEXTTEST_HOME) | Wrong for 4.5.0, which falls back to the current directory. **Section left out;** the Linux page links to `test_suites.md` | done: Emily agreed to leave it out |
+| `install_texttest`, "Linux" | 'which default to "tkdiff" and "emacs" respectively' | 4.5.0 looks for `tkdiff`, `kdiff3` and `meld` in that order, and uses `$EDITOR` before `emacs` | done: Emily decided to remove the defaults from the sentence |
+| `install_macos.md` | Link to the PyGObject instructions for macOS | They install `gtk4`, but TextTest 4.5.0 asks for GTK 3 (`controller.py`). Readers probably need `brew install pygobject3 gtk+3`; not tested on a clean Mac | open: Emily will write a note |
+| `index.md`, "Command-line tools" | "3.6 or higher" | 4.5.0 needs Python 3.9 or higher | done: changed to 3.9 |
 
 ## Possible new skills
 
@@ -254,7 +258,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Continue phase 1 with `install_texttest`.
+1. Emily reviews the installation pages. Then continue phase 1 with `texttest_sandbox`.
 2. Settle the sentences still open under "Gaps for a human author".
 3. Settle the open decisions with Geoff.
 
@@ -262,6 +266,9 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Migrated `install_texttest` into the three installation pages. Emily decided to keep the EC2 advice for
+  Macs, with Homebrew as the preferred way. The dead OSDN link for tkdiff now goes to SourceForge, and PyGObject links go
+  to its new address. Next: Emily's review, then `texttest_sandbox`.
 - **2026-12-24:** Emily approved and pushed the three pages from `about_testsuites`, which is now done. She also
   reported the `-d` bug: https://github.com/texttest/texttest/issues/209. Next: `install_texttest`.
 - **2026-12-24:** Emily edited the pages from `about_testsuites` and agreed that agents may add short linking sentences.
