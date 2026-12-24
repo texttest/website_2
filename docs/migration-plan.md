@@ -9,7 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. Phase 1 has started: the
-pilot page, `file_formats`, is done, and `about_testsuites` is waiting for review.
+pilot page, `file_formats`, and `about_testsuites` are done.
 
 ## Rules
 
@@ -106,8 +106,8 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 
 ### Phase 1: core concepts
 
-What everyone needs to set up a suite. The pilot, `file_formats`, is done.
-`about_testsuites` is waiting for review. Next is `install_texttest`, because the installation pages here are out of date.
+What everyone needs to set up a suite. The pilot, `file_formats`, and
+`about_testsuites` are done. Next is `install_texttest`, because the installation pages here are out of date.
 
 ### Phase 2: everyday use
 
@@ -141,7 +141,7 @@ read the page and confirm the destination before starting.
 | Old page | Read | Phase | Destination | Status | Notes |
 |---|---|---|---|---|---|
 | `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | done | Pilot. Reviewed and edited by Emily |
-| `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | review | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
+| `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | done | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
 | `texttest_sandbox` | headings | 1 | Reference; merge with `access_test_data.md` | todo | Logging appendix may suit an article |
 | `run_dependent_text` | headings | 1 | Reference: merge into `scrubbing.md` | todo | Unordered text, floating point and multiple-OS sections are missing from ours. Old name `run_dependent_text`, now also `scrubbers` |
 | `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
@@ -226,7 +226,7 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `file_formats`, "Dictionary Entries" | 'For example "run_dependent_text" has this form' | Still works, but `scrubbing.md` uses the newer alias `scrubbers`. Say that they are the same setting, or change the examples? | done: Emily added a note |
 | `about_testsuites`, "Config Files" | "On UNIX, provide a file called ".texttest" in your home directory. On Windows, put a file called ".texttest" somewhere..." | Wrong for 4.5.0, which reads `~/.texttest/config` and ignores a file called `.texttest`. **Left out of the new page,** which links to `configure_editor.md` instead. That page doesn't mention `TEXTTEST_PERSONAL_CONFIG`, which is the folder containing the file | open |
 | `about_testsuites`, "The Root Directory" | 'If the command line option "-d" has been set, use the value of that.' | In 4.5.0 `TEXTTEST_PATH` takes priority over `-d`. Geoff says `-d` should win, so the text is right and this is a bug in TextTest (`OptionFinder` in `testmodel.py`) | text stays; TextTest needs fixing |
-| `about_testsuites`, "Test Cases" | "`traffic.<app>` - These are used to capture interaction with third party products" | The list leaves out the newer names `externalmocks`, `pythonmocks` and `httpmocks` | open |
+| `about_testsuites`, "Test Cases" | "`traffic.<app>` - These are used to capture interaction with third party products" | The list leaves out the newer names `externalmocks`, `pythonmocks` and `httpmocks` | done: Emily added them |
 | `about_testsuites`, "Analysing and updating" | "The above example will naturally replace all instances of "bad" with "good"" | On the command line, 4.5.0 shows each change and asks whether to approve it | open |
 | `about_testsuites`, "Config Files" | "Unfortunately we don't currently have a full list of which ones these are" | Is this still true? Ask Geoff | open |
 
@@ -254,14 +254,16 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily gives final approval to the three pages from `about_testsuites`, and settles the sentences flagged under "Gaps for a human author".
-2. Continue phase 1 with `install_texttest`.
+1. Continue phase 1 with `install_texttest`.
+2. Settle the sentences still open under "Gaps for a human author", and report the `-d` bug to TextTest if that isn't done yet.
 3. Settle the open decisions with Geoff.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily approved and pushed the three pages from `about_testsuites`, which is now done. Next:
+  `install_texttest`.
 - **2026-12-24:** Emily edited the pages from `about_testsuites` and agreed that agents may add short linking sentences.
   Added links, including from `hello_world.md`, `configure_new_system_under_test.md`, `access_test_data.md` and
   `texttest_cli.md`. Next: final approval, then `install_texttest`.
