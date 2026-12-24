@@ -9,7 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text` and `extra_files` are done. Next is `getting_started`.
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text` and `extra_files` are done. `getting_started` is waiting for Emily's review.
 
 ## Rules
 
@@ -35,6 +35,8 @@ Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (th
 | 2026-12-24 | Agents may also add short sentences whose only purpose is to link to something relevant. Emily agreed this while reviewing `test_suites.md` |
 | 2026-12-24 | The 4.5 text on the old site counts as human-written |
 | 2026-12-24 | StoryText pages stay on the old site, with one link from this site |
+| 2026-12-24 | `hello_world.md` must not get longer or more complicated. Correct what is misleading or out of date; more detailed information goes on another page |
+| 2026-12-24 | Emily will make new screenshots later, as a separate step. Agents list them under "Screenshots to update" |
 
 ### Open decisions
 
@@ -107,7 +109,7 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 ### Phase 1: core concepts
 
 What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest`,
-`texttest_sandbox`, `run_dependent_text` and `extra_files` are done. Next is `getting_started`.
+`texttest_sandbox`, `run_dependent_text` and `extra_files` are done. `getting_started` is waiting for Emily's review.
 
 ### Phase 2: everyday use
 
@@ -146,7 +148,7 @@ read the page and confirm the destination before starting.
 | `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | done | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
 | `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | done | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
-| `getting_started` | full | 1 | Compare with `hello_world.md` | todo | Mostly covered. Ours lacks creating an application through the GUI |
+| `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | review | See "How `getting_started` was split" below |
 | `guide_to_texttest_ui` | full | 2 | Reference: interfaces | todo | Says PyGTK, now PyGObject |
 | `static_gui` | headings | 2 | Reference | todo | Test selection filters are also used on the command line |
 | `dynamic_gui` | headings | 2 | Reference | todo | Differs in trunk |
@@ -166,6 +168,15 @@ read the page and confirm the destination before starting.
 | `configfile_*`, `options_*`, `environment_*`, `scripts_*`, `personalpreffile` | headings | 3 | Reference | todo | Generated; do not convert by hand |
 | `gui_tests` | headings | - | - | link | About StoryText |
 | `main` | full | - | - | drop | Overview of the old structure |
+
+**How `getting_started` was split.** The 4.5 and trunk versions are the same.
+
+- "Creating an Application" and "What next?" are in `configure_new_system_under_test.md`. Its existing paragraph about
+  writing tests is now under the old heading "Creating a Test".
+- Left out: sentences about the course material and the hello world program, the description of the empty static GUI, and
+  the last sentence, which refers to a table on the old page.
+- "Creating a Test" and "Running a Test" were not migrated, since `hello_world.md` covers them.
+- `hello_world.md` only got corrections, and is shorter than before.
 
 **Course exercises.** The files are in `files/texttest_course.zip`, with solutions in
 `texttest_course_solutions.zip`. Before migrating, run each exercise with TextTest 4.5 and move the files to a
@@ -256,6 +267,35 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `extra_files` | "since TextTest 3.28 this will now generate a warning", and "catalogue files are always created from version 3.6 and onwards" | Old version references. Both behaviours are the same in 4.5.0. Drop the versions? | done: Emily removed 3.6, and agreed to drop 3.28 |
 | `extra_files`, "New Files and Missing Files" | "Saving such a result" | TextTest 4.5.0 and the rest of the page say "approve" | done: changed to "Approving", agreed by Emily |
 | `extra_files`, "The Severity of Differences" | Screenshot `texttest_performance_severity.png` | From an old version of the GUI. Replace it with a new one? | open: Emily is keeping it for now, but it needs replacing |
+| `hello_world.md`, "Starting the TextTest Static GUI" | 'you can see the config file we created earlier, and a "personal config file"' | In 4.5.0 "Personal Files" is only shown if the reader already has a personal config file. New users won't see it | done: mention removed, agreed by Emily |
+| `hello_world.md`, "Creating a test case" | 'You can click the "Approve" button or select "Approve" from the right menu.' | Unclear. In 4.5.0 "Approve" is on the toolbar, the "File" menu and the right-click menu. Perhaps "right-click menu" was meant? | done: changed to "right-click menu", agreed by Emily |
+| `hello_world.md`, "Creating a test case" | "It should be the same as this hello world example" | The `config.hello` in the example differs: it has no `interpreter`, and adds `config_module:default` to run tests in series. Change the example repository, or the sentence? | done: changed to "similar to", agreed by Emily |
+| `hello_world.md`, "Creating a test case" | "Fill in a test name `smoke`" | The screenshots, and "the Smoke test" later in the text, have a capital S. The example repository uses `smoke` | done: text now uses `smoke` throughout. The screenshots are listed below |
+| `hello_world.md`, "Creating a Hello World program" | `python hello.py`, and `interpreter:python` | Many Macs and Linux machines only have `python3`, so both would fail there. Is it worth changing? | done: Emily decided to drop the `interpreter` line and its paragraph. 4.5.0 chooses `python` for `.py` files by itself, so readers with only `python3` still have to adapt |
+| `hello_world.md`, "Creating a test case" | "or similr" | Typo | done |
+| `configure_new_system_under_test.md`, "Creating an Application" | "just run `texttest`" | The paragraph before it, which was already on the page, says to start TextTest with the project's `start_texttest` script. The page also doesn't say how to create the script, and TextTest doesn't create it. | done: Emily added the section "TextTest starter script", based on an agent's draft. Question 9 for Geoff asks whether `--new` could create the scripts |
+| `configure_new_system_under_test.md`, "Creating an Application" | "just run `texttest`, providing the `--new` option" | Didn't say where to run it | done: "in your project's top folder" added (suggested by an agent, approved by Emily) |
+| `configure_new_system_under_test.md`, "Creating an Application" | - | According to the 4.5.0 source, the dialog writes an absolute path for `executable` if the program is outside the tests folder, as in the layout on this page. That won't work on other machines. `${TEXTTEST_ROOT}/../bin/my_app.exe` would. Mention it? | open |
+
+## Screenshots to update
+
+Emily will make these later, as a separate step. Agents: add a row when a page uses a screenshot that no longer matches
+TextTest 4.5, and don't hold up a page because of one. Save new files under the same name in
+`assets/images/screenshots/`, so that no links need changing.
+
+| Priority | File | Used on | What is wrong | What the new one should show | Status |
+|---|---|---|---|---|---|
+| 1 | `texttest_performance_severity.png` | `extra_files.md`, "The Severity of Differences" | Very old GUI, with "Save" instead of "Approve" | Dynamic GUI, "Status" tab, after a run with one success, one test that is faster and one that is slower. All categories visible, so that the tests are listed on the left | todo |
+| 1 | `createapp.png` | `configure_new_system_under_test.md`, "Creating an Application" | Very old GUI. Lacks the option "Enable CaptureMock for record/playback mocking" | The dialog for a new application, from `texttest --new`, filled in just before clicking OK: full name "Hello World", extension `hello`, a subdirectory, and `hello.py` selected | todo |
+| 2 | `texttest_empty_smoke_test.png` | `hello_world.md` | The test is called "Smoke", but the text says `smoke` | Static GUI with the new, empty test `smoke` selected | todo |
+| 2 | `texttest_running_smoke.png` | `hello_world.md` | Same | Dynamic GUI in front of the static GUI, after the first run: `smoke` selected, with new `stderr.hello` and `stdout.hello` | todo |
+| 2 | `texttest_smoke_approved.png` | `hello_world.md` | Same, in the static GUI behind | Dynamic GUI after approving: "Status" tab, no tests shown on the left | todo |
+| 2 | `texttest_complete_smoke_test.png` | `hello_world.md` | Same | Static GUI with `smoke` selected and both approved files listed | todo |
+| 3 | `texttest_empty_config_tab.png` | `hello_world.md` | Shows "Personal Files", which a new user won't have | "Config" tab with only `config.hello`. The text no longer mentions them | todo |
+
+Priority 1 is out of date, 2 doesn't match the text, and 3 is optional. The other three screenshots in `hello_world.md`
+(`texttest_empty.png`, `texttest_select_root_test_suite.png` and `texttest_add_test.png`) are from 2021, but their tabs,
+buttons and fields match the 4.5.0 source, so they can stay. They were not compared with a running GUI.
 
 ## Possible new skills
 
@@ -272,7 +312,8 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 2. Choose the destination. For a split, list the pieces in the Notes column.
 3. Convert to Markdown. Keep `<A NAME="...">` anchors, since the generated tables link to them. Replace the PHP
    `$version` and `$basePath` variables in links and image paths.
-4. Copy the images used to `assets/images/`. Flag screenshots that no longer match the current GUI.
+4. Copy the images used to `assets/images/`. List screenshots that no longer match the
+   current GUI under "Screenshots to update".
 5. Link to migrated pages here, and otherwise to the old site in the working form above.
 6. Compare the new text with the old, sentence by sentence. Every difference must be a light edit (rule 2).
 7. Flag outdated facts and gaps. Check settings and commands against TextTest 4.5 where practical.
@@ -281,15 +322,26 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Finish phase 1 with `getting_started`.
+1. Emily: finish `configure_new_system_under_test.md`. One row about it is still open under "Gaps for a human
+   author": the absolute path for `executable`. That finishes phase 1. Then start phase 2.
 2. Settle the sentences still open under "Gaps for a human author".
 3. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
+4. Emily: make the screenshots listed under "Screenshots to update", when convenient.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily reviewed and edited both pages. The site builds and their internal links work. Not committed yet.
+  Added question 9 for Geoff, about `--new` creating the `start_texttest` scripts.
+  Emily added the section about the scripts. Next: Emily's final approval.
+- **2026-12-24:** Migrated `getting_started` into `configure_new_system_under_test.md`, and corrected `hello_world.md` as Emily
+  decided. The site builds and the internal links on both pages work. The tutorial's new config file was tried with 4.5.0 on
+  the command line. The dialog was only checked in the source. Next: Emily's review, then phase 2.
+- **2026-12-24:** Planned `getting_started`: it goes into `configure_new_system_under_test.md`, and `hello_world.md` only gets
+  corrections. Checked `hello_world.md` against the 4.5.0 source, and ran its example on the command line, but not in the GUI.
+  Added "Screenshots to update".
 - **2026-12-24:** Emily approved and committed `extra_files.md`, which is now done. Not pushed yet. Next: `getting_started`.
 - **2026-12-24:** Emily edited `extra_files.md` and settled all its flagged sentences except the old screenshot, which stays for now.
   Next: Emily's final approval, then `getting_started`.

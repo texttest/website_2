@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>TextTest docs: questions for Geoff</title>
-<meta name="claude:search" content="Eight questions for Geoff about moving the TextTest documentation from the old SourceForge site to texttest.org. Four decisions and four questions about which features still work, each with background, options and what the answer affects. A plain black, white and red memo to read and reply to.">
+<meta name="claude:search" content="Nine questions for Geoff about moving the TextTest documentation from the old SourceForge site to texttest.org. Four decisions, four questions about which features still work and one suggested change to TextTest, each with background, options and what the answer affects. A plain black, white and red memo to read and reply to.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#555,#b5b5b5);--line:light-dark(#ccc,#444);--red:light-dark(#d3002a,#ff5c74)}
@@ -21,8 +21,8 @@ section{display:grid;grid-template-columns:88px minmax(0,1fr);padding:24px 0 12p
 footer{margin-top:28px;color:var(--soft);font-size:15px}
 @media(max-width:600px){section{grid-template-columns:minmax(0,1fr);gap:10px}.n{font-size:40px}}
 </style></head><body><main>
-<header><h1>TextTest docs: eight questions for Geoff</h1>
-<p>We are moving the useful documentation from texttest.sourceforge.net to <a href="https://texttest.org/">texttest.org</a>. There are four decisions to make together, and four questions about which features still work. A line or two on each is enough: reply with the question number and your answer.</p>
+<header><h1>TextTest docs: nine questions for Geoff</h1>
+<p>We are moving the useful documentation from texttest.sourceforge.net to <a href="https://texttest.org/">texttest.org</a>. There are four decisions to make together, four questions about which features still work, and one suggested change to TextTest. A line or two on each is enough: reply with the question number and your answer.</p>
 <p>None of this blocks the pages being moved now. Question 1 matters most, because no old page will be removed or redirected until it is settled.</p></header>
 
 <h2>Decisions</h2>
@@ -62,6 +62,13 @@ footer{margin-top:28px;color:var(--soft);font-size:15px}
 <p>The old page says that if you see unexpected behaviour, you should compare the files using <code>texttest/lib/default/fpdiff.py</code> as a command line tool, and report the results to the TextTest mailing list. In 4.5.0 <code>fpdiff.py</code> can no longer be run as a command, so we left that sentence out of the new page.</p>
 <p>Is there another way to check this by hand? And where should people report problems now: the mailing list, or GitHub issues?</p>
 <p><b>Your answer decides</b> what replaces the sentence, if anything.</p></div></section>
+
+<h2>A possible change to TextTest</h2>
+
+<section><div class="n">9</div><div><h3>Could <code>--new</code> create the <code>start_texttest</code> scripts too?</h3>
+<p>We recommend keeping a <code>start_texttest.sh</code> and a <code>start_texttest.bat</code> next to the config file, as in the <a href="https://github.com/texttest/StarterProject.C">starter project for C</a>. They start TextTest with the right settings for that project. In 4.5.0 the dialog that <code>texttest --new</code> opens creates the config file, but not these scripts, so people have to write or copy them by hand.</p>
+<p><b>Suggested:</b> create both scripts together with the config file, perhaps as an option in the dialog. Would you be happy with that change, and do you see any problems with it?</p>
+<p><b>Your answer decides</b> whether the instructions for writing the scripts by hand are permanent, or only needed until a new release.</p></div></section>
 
 <footer><p>Prepared on 24 December 2026 by Claude, an AI assistant, from the migration plan that Emily is working with. Statements about TextTest 4.5.0 come from reading its source code.</p></footer>
 </main></body></html>
