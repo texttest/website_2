@@ -9,7 +9,7 @@ The [sourcecode for the original website](https://github.com/texttest/website) i
 
 ## Rules for content
 
-- **Never put AI-generated text on the website.** Agents may make light edits to human-written text: converting format, splitting or merging pages, and fixing links and typos. If a page needs new or reworded sentences, flag it for a human author.
+- **Never put AI-generated text on the website.** Agents may make light edits to human-written text: converting format, splitting or merging pages, and fixing links and typos. They may also add short sentences whose only purpose is to link to something relevant, such as "For more about options files, see ...". If a page needs any other new or reworded sentences, flag it for a human author.
 - The agentic skills are all AI-authored. Link to them, labelled as such, but don't copy their text to the website.
 
 ## Migrating documentation from the original site
