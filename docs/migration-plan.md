@@ -224,11 +224,11 @@ Add outdated facts found during migration here, naming the page and the sentence
 |---|---|---|---|
 | `file_formats`, "Examples" | "The TextTest download includes a test suite for itself." | TextTest 4.5.0 installed with `uv` does not include it. The self-tests are in https://github.com/texttest/selftest. The quick guide (`doc/quick_start.txt`) is included | done: Emily rewrote the section |
 | `file_formats`, "Dictionary Entries" | 'For example "run_dependent_text" has this form' | Still works, but `scrubbing.md` uses the newer alias `scrubbers`. Say that they are the same setting, or change the examples? | done: Emily added a note |
-| `about_testsuites`, "Config Files" | "On UNIX, provide a file called ".texttest" in your home directory. On Windows, put a file called ".texttest" somewhere..." | Wrong for 4.5.0, which reads `~/.texttest/config` and ignores a file called `.texttest`. **Left out of the new page,** which links to `configure_editor.md` instead. That page doesn't mention `TEXTTEST_PERSONAL_CONFIG`, which is the folder containing the file | open |
-| `about_testsuites`, "The Root Directory" | 'If the command line option "-d" has been set, use the value of that.' | In 4.5.0 `TEXTTEST_PATH` takes priority over `-d`. Geoff says `-d` should win, so the text is right and this is a bug in TextTest (`OptionFinder` in `testmodel.py`) | text stays; TextTest needs fixing |
+| `about_testsuites`, "Config Files" | "On UNIX, provide a file called ".texttest" in your home directory. On Windows, put a file called ".texttest" somewhere..." | Wrong for 4.5.0, which reads `~/.texttest/config` and ignores a file called `.texttest`. **Left out of the new page,** which links to `configure_editor.md` instead. That page doesn't mention `TEXTTEST_PERSONAL_CONFIG`, which is the folder containing the file | done: added a sentence linking to the old site's explanation. Update the link when `personalising_ui` is migrated |
+| `about_testsuites`, "The Root Directory" | 'If the command line option "-d" has been set, use the value of that.' | In 4.5.0 `TEXTTEST_PATH` takes priority over `-d`. Geoff says `-d` should win, so the text is right and this is a bug in TextTest (`OptionFinder` in `testmodel.py`) | text stays; reported as https://github.com/texttest/texttest/issues/209 |
 | `about_testsuites`, "Test Cases" | "`traffic.<app>` - These are used to capture interaction with third party products" | The list leaves out the newer names `externalmocks`, `pythonmocks` and `httpmocks` | done: Emily added them |
-| `about_testsuites`, "Analysing and updating" | "The above example will naturally replace all instances of "bad" with "good"" | On the command line, 4.5.0 shows each change and asks whether to approve it | open |
-| `about_testsuites`, "Config Files" | "Unfortunately we don't currently have a full list of which ones these are" | Is this still true? Ask Geoff | open |
+| `about_testsuites`, "Analysing and updating" | "The above example will naturally replace all instances of "bad" with "good"" | On the command line, 4.5.0 shows each change and asks whether to approve it | done: Emily decided it isn't worth mentioning |
+| `about_testsuites`, "Config Files" | "Unfortunately we don't currently have a full list of which ones these are" | Is this still true? | done: Emily confirms there is still no list, so the text stays |
 
 ## Possible new skills
 
@@ -255,15 +255,15 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 ## Next steps
 
 1. Continue phase 1 with `install_texttest`.
-2. Settle the sentences still open under "Gaps for a human author", and report the `-d` bug to TextTest if that isn't done yet.
+2. Settle the sentences still open under "Gaps for a human author".
 3. Settle the open decisions with Geoff.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
-- **2026-12-24:** Emily approved and pushed the three pages from `about_testsuites`, which is now done. Next:
-  `install_texttest`.
+- **2026-12-24:** Emily approved and pushed the three pages from `about_testsuites`, which is now done. She also
+  reported the `-d` bug: https://github.com/texttest/texttest/issues/209. Next: `install_texttest`.
 - **2026-12-24:** Emily edited the pages from `about_testsuites` and agreed that agents may add short linking sentences.
   Added links, including from `hello_world.md`, `configure_new_system_under_test.md`, `access_test_data.md` and
   `texttest_cli.md`. Next: final approval, then `install_texttest`.
