@@ -58,6 +58,7 @@ exclude:
    - docs/
    - credentials.txt
    - deploy.py
+   - AGENTS.md
 
 plugins:
   - jekyll-feed
