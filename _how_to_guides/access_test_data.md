@@ -14,7 +14,7 @@ Since your program is running in a sandbox directory, you need some way to copy 
 
 	copy_test_path:mydata.txt
 
-This will copy a file called 'mydata.txt' into the sandbox when the test runs. It will look for this file first in the test case folder, then in the folder above, then all the way up to $TEXTTEST_ROOT (ie the location of your config file). This means that each test can have their own version of the test data, or alternatively all tests in the suite can use the same test data.
+This will copy a file called 'mydata.txt' into the sandbox when the test runs. It will look for this file first in the test case folder, then in the folder above, then all the way up to [$TEXTTEST_ROOT]({{ site.baseurl }}{% link _reference/test_suites.md %}#TEXTTEST_ROOT) (ie the location of your config file). This means that each test can have their own version of the test data, or alternatively all tests in the suite can use the same test data.
 
 ## Solution 2: link_test_path
 Since your program is running in a sandbox directory, you need some way to access your data files. Add this entry to your config file:

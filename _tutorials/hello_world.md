@@ -85,7 +85,7 @@ Now you can see the new test case in the tree on the left side of the screen. On
 
 ![TextTest showing one empty smoke test](/assets/images/screenshots/texttest_empty_smoke_test.png#texttest_screenshot)
 
-Most test cases will need at least one definition file that specifies more details about how to run the system under test. For this simple smoke test, we will just run the hello.py executable with no command-line options or data files or similr, so we don't need any definition files. 
+Most test cases will need at least one [definition file]({{ site.baseurl }}{% link _reference/test_suites.md %}#log_file) that specifies more details about how to run the system under test. For this simple smoke test, we will just run the hello.py executable with no command-line options or data files or similr, so we don't need any definition files. 
 
 In order for the test to be complete though, it will need at least one approved file to compare the actual output against. The way to create that, is to run the test and see whether we want to approve the output we actually get. You can run the test by selecting "Run" on the "Actions" menu. 
 

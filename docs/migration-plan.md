@@ -8,14 +8,15 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. The pilot page, `file_formats`,
-is waiting for review.
+Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. Phase 1 has started: the
+pilot page, `file_formats`, is done, and `about_testsuites` is waiting for review.
 
 ## Rules
 
 1. **No AI-generated text on the website.** Every sentence on a page must have been written by a human.
 2. **Agents may make light edits to human-written text:** convert HTML/PHP to Markdown, split or merge pages,
-   fix links and typos, and add front matter. Titles and headings should reuse the original wording.
+   fix links and typos, and add front matter. They may also add short sentences whose only purpose is to link to
+   something relevant. Titles and headings should reuse the original wording.
 3. **Anything needing new or reworded sentences is flagged, not written.** This includes outdated facts,
    introductions and joining sentences. Add it to "Gaps for a human author" and leave the page without it.
    Do not put placeholder text on the page.
@@ -31,6 +32,7 @@ is waiting for review.
 | Date | Decision |
 |---|---|
 | 2026-12-24 | Agents may make light edits only (rules 2 and 3) |
+| 2026-12-24 | Agents may also add short sentences whose only purpose is to link to something relevant. Emily agreed this while reviewing `test_suites.md` |
 | 2026-12-24 | The 4.5 text on the old site counts as human-written |
 | 2026-12-24 | StoryText pages stay on the old site, with one link from this site |
 
@@ -104,8 +106,8 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 
 ### Phase 1: core concepts
 
-What everyone needs to set up a suite. Migrate one page first as a pilot (suggested: `file_formats`), and have
-Emily review it before continuing.
+What everyone needs to set up a suite. The pilot, `file_formats`, is done.
+`about_testsuites` is waiting for review. Next is `install_texttest`, because the installation pages here are out of date.
 
 ### Phase 2: everyday use
 
@@ -138,8 +140,8 @@ read the page and confirm the destination before starting.
 
 | Old page | Read | Phase | Destination | Status | Notes |
 |---|---|---|---|---|---|
-| `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | review | Pilot. Emily has edited it and settled the two flagged sentences. Waiting for final approval |
-| `about_testsuites` | full | 1 | Reference: test suite layout. How-to: multiple runs, scripts | todo | Glossary could be its own page. Mentions the personal config file as `.texttest`; our how-to says `~/.texttest/config` |
+| `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | done | Pilot. Reviewed and edited by Emily |
+| `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | review | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
 | `texttest_sandbox` | headings | 1 | Reference; merge with `access_test_data.md` | todo | Logging appendix may suit an article |
 | `run_dependent_text` | headings | 1 | Reference: merge into `scrubbing.md` | todo | Unordered text, floating point and multiple-OS sections are missing from ours. Old name `run_dependent_text`, now also `scrubbers` |
 | `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
@@ -222,6 +224,11 @@ Add outdated facts found during migration here, naming the page and the sentence
 |---|---|---|---|
 | `file_formats`, "Examples" | "The TextTest download includes a test suite for itself." | TextTest 4.5.0 installed with `uv` does not include it. The self-tests are in https://github.com/texttest/selftest. The quick guide (`doc/quick_start.txt`) is included | done: Emily rewrote the section |
 | `file_formats`, "Dictionary Entries" | 'For example "run_dependent_text" has this form' | Still works, but `scrubbing.md` uses the newer alias `scrubbers`. Say that they are the same setting, or change the examples? | done: Emily added a note |
+| `about_testsuites`, "Config Files" | "On UNIX, provide a file called ".texttest" in your home directory. On Windows, put a file called ".texttest" somewhere..." | Wrong for 4.5.0, which reads `~/.texttest/config` and ignores a file called `.texttest`. **Left out of the new page,** which links to `configure_editor.md` instead. That page doesn't mention `TEXTTEST_PERSONAL_CONFIG`, which is the folder containing the file | open |
+| `about_testsuites`, "The Root Directory" | 'If the command line option "-d" has been set, use the value of that.' | In 4.5.0 `TEXTTEST_PATH` takes priority over `-d`. Geoff says `-d` should win, so the text is right and this is a bug in TextTest (`OptionFinder` in `testmodel.py`) | text stays; TextTest needs fixing |
+| `about_testsuites`, "Test Cases" | "`traffic.<app>` - These are used to capture interaction with third party products" | The list leaves out the newer names `externalmocks`, `pythonmocks` and `httpmocks` | open |
+| `about_testsuites`, "Analysing and updating" | "The above example will naturally replace all instances of "bad" with "good"" | On the command line, 4.5.0 shows each change and asks whether to approve it | open |
+| `about_testsuites`, "Config Files" | "Unfortunately we don't currently have a full list of which ones these are" | Is this still true? Ask Geoff | open |
 
 ## Possible new skills
 
@@ -247,14 +254,23 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily sets the pilot, `_reference/file_formats.md`, to `done` if it is ready.
-2. Then continue phase 1 with `about_testsuites`, which `file_formats` links to four times.
+1. Emily gives final approval to the three pages from `about_testsuites`, and settles the sentences flagged under "Gaps for a human author".
+2. Continue phase 1 with `install_texttest`.
 3. Settle the open decisions with Geoff.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily edited the pages from `about_testsuites` and agreed that agents may add short linking sentences.
+  Added links, including from `hello_world.md`, `configure_new_system_under_test.md`, `access_test_data.md` and
+  `texttest_cli.md`. Next: final approval, then `install_texttest`.
+- **2026-12-24:** Migrated `about_testsuites` as one reference page and two how-to guides. Compared the built pages with
+  the original word by word: the differences are two typo fixes, `texttest.py` changed to `texttest` in two commands, and
+  the outdated personal config sentences left out. Tried the main features with 4.5.0. `file_formats` now links to the new
+  page. Next: Emily's review, then `install_texttest`.
+- **2026-12-24:** Emily committed the pilot page, `file_formats`, which is now done. It has been pushed.
+  Next: `about_testsuites`.
 - **2026-12-24:** Emily edited `file_formats` and settled both flagged sentences. Added links from it to our own pages
   (scrubbing, test data, editor, skills) and to the old site (versions, window sizes, `--new`), and a link to it from
   `hello_world.md`. Next: final approval, then `about_testsuites`.

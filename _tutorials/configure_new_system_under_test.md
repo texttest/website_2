@@ -21,7 +21,7 @@ my_project/
 ├─ README.md
 </pre>
 
-There is a [starter project for C](https://github.com/texttest/StarterProject.C) which demonstrates this structure. A similar structure would work for any program where you are testing a binary executable. 
+There is a [starter project for C](https://github.com/texttest/StarterProject.C) which demonstrates this structure. A similar structure would work for any program where you are testing a binary executable. For more about the files in a test suite, see [Understanding TextTest Test Suites]({{ site.baseurl }}{% link _reference/test_suites.md %}). 
 
 The 'start_texttest' command line scripts are designed to run texttest with the correct settings for this project. When you want to run or manage your tests, use this script to start TextTest.
 
