@@ -8,8 +8,8 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 is finished. Phase 1 has started: the pilot page, `file_formats`, `about_testsuites` and
-`install_texttest` are done, and `texttest_sandbox` is waiting for review.
+Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (the pilot page),
+`about_testsuites`, `install_texttest` and `texttest_sandbox` are done. `run_dependent_text` is waiting for review.
 
 ## Rules
 
@@ -106,8 +106,8 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 
 ### Phase 1: core concepts
 
-What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites` and `install_texttest` are
-done, and `texttest_sandbox` is in review. Next is `run_dependent_text`.
+What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest` and
+`texttest_sandbox` are done, and `run_dependent_text` is in review. Next is `extra_files`.
 
 ### Phase 2: everyday use
 
@@ -142,8 +142,8 @@ read the page and confirm the destination before starting.
 |---|---|---|---|---|---|
 | `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | done | Pilot. Reviewed and edited by Emily |
 | `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | done | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
-| `texttest_sandbox` | full | 1 | Reference: `_reference/sandbox.md`. How-to: `_how_to_guides/configure_logging.md` (logging example and appendix) | review | `access_test_data.md` kept as the short introduction, and linked both ways. Sentences flagged below |
-| `run_dependent_text` | headings | 1 | Reference: merge into `scrubbing.md` | todo | Unordered text, floating point and multiple-OS sections are missing from ours. Old name `run_dependent_text`, now also `scrubbers` |
+| `texttest_sandbox` | full | 1 | Reference: `_reference/sandbox.md`. How-to: `_how_to_guides/configure_logging.md` (logging example and appendix) | done | `access_test_data.md` kept as the short introduction, and linked both ways. Sentences flagged below |
+| `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | review | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
 | `extra_files` | headings | 1 | Reference; merge with `gather_output_files.md` | todo | Includes settings new in 4.5 |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Compare with `hello_world.md` | todo | Mostly covered. Ours lacks creating an application through the GUI |
@@ -237,11 +237,16 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `texttest_sandbox`, "What happens to the sandbox..." | 'Running in batch mode automatically selects "keeptmp" mode' | True, but the next batch run removes the directory kept by the previous one, unless `-keeptmp` is given explicitly. Worth mentioning? | done: Emily added a note |
 | `texttest_sandbox`, "Making partial copies" | 'check the "Ignore catalogue when isolating data" box' | The label in 4.5.0 is "Ignore catalogue file when isolating data" | done: corrected, agreed by Emily |
 | `texttest_sandbox`, "Making partial copies" | "(UNIX only)" | According to the 4.5.0 source, the setting is accepted on Windows but copies everything. Not run on Windows | done: Emily added a note and removed "(UNIX only)" from the heading |
-| `texttest_sandbox`, "Introduction" | "which in turn defaults to the value of $HOME/.texttest/tmp" | In 4.5.0 the default is `$TEXTTEST_PERSONAL_CONFIG/tmp`. That is the same place unless the variable is set | open: Emily rewrote it, but the new text leaves out `TEXTTEST_TMP` and has the order wrong. 4.5.0 uses `TEXTTEST_TMP` if set, then `default_texttest_tmp`, which defaults to `$TEXTTEST_PERSONAL_CONFIG/tmp` |
+| `texttest_sandbox`, "Introduction" | "which in turn defaults to the value of $HOME/.texttest/tmp" | In 4.5.0 the default is `$TEXTTEST_PERSONAL_CONFIG/tmp`. That is the same place unless the variable is set | done: original wording restored, with the 4.5.0 path |
 | `texttest_sandbox`, "Configuring the copy operation" | "From TextTest 3.25 it is also possible to refer to environment variables" | Old version reference. The feature works in 4.5.0. Drop the version? | done: version dropped, agreed by Emily |
 | `texttest_sandbox`, "Ignoring parts of test data" | "If it is version controlled via CVS" | Dated example | done: Emily decided to leave it |
 | `texttest_sandbox`, logging example (now `configure_logging.md`) | "Up to TextTest 3.10 there was a separate mechanism...", and "For consistency with TextTest 3.10 we will choose "logging"" | History that new readers don't need, but it is the page's introduction, so it needs a human rewrite | done: Emily rewrote the introduction |
 | `texttest_sandbox`, logging example (now `configure_logging.md`) | 'selecting "create file" from the popup menu' | The action in 4.5.0 is called "Create/Import" | done: corrected, agreed by Emily |
+| `run_dependent_text`, last paragraph | "try to compare the files using texttest/lib/default/fpdiff.py as a command line tool and report the results back to the texttest mailing list" | In 4.5.0 `fpdiff.py` can't be run as a command. **Sentence left out of the new page.** Replace it with where to report problems? | open: question 8 for Geoff |
+| `run_dependent_text`, PREVLINES | "remove <number_of_lines> lines of text before the match. The count does not include the line matched" | In 4.5.0 the matching line is removed as well, which the text doesn't say | open: Emily will add a note |
+| `run_dependent_text`, "INTERNAL writedir" | "this is now the default "HOME" location on Windows" | "Documents and Settings" was used up to Windows XP | done: Emily reworded it |
+| `run_dependent_text`, floating point | - | The setting `floating_point_split` ("Separator to split at when comparing floating point values") is not documented on the old page | done: added with TextTest's own description, quoted from the source, agreed by Emily |
+| `scrubbing.md`, "Remove a particular line" | `stdout:{LINE 0}` to scrub the first line | Lines count from 1. In 4.5.0 `{LINE 0}` does nothing | done: changed to `{LINE 1}`; Emily to confirm |
 
 ## Possible new skills
 
@@ -267,8 +272,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily: correct the default location in the "Introduction" of `sandbox.md` (see the flagged sentences). That is the
-   last thing before `texttest_sandbox` is done. Then continue phase 1 with `run_dependent_text`.
+1. Emily: add the PREVLINES note to `scrubbing.md`, and finish reviewing the page. Then continue phase 1 with `extra_files`.
 2. Settle the sentences still open under "Gaps for a human author".
 3. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
@@ -277,6 +281,11 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily settled the flagged sentences in `scrubbing.md`. Added `floating_point_split`, and question 8 for Geoff
+  about `fpdiff.py`. Next: Emily's PREVLINES note and review, then `extra_files`.
+- **2026-12-24:** Merged `run_dependent_text` into `scrubbing.md`, keeping the existing text there. Tried the filters with
+  4.5.0. Fixed the `{LINE 0}` example, and two placeholders that were invisible on the built page. Also corrected the default
+  location in `sandbox.md`, so `texttest_sandbox` is done. Next: Emily's review, then `extra_files`.
 - **2026-12-24:** Emily edited `sandbox.md` and `configure_logging.md` and settled all but one of the flagged sentences. The site
   builds and all its internal links and anchors work. Next: the default location in `sandbox.md`, then `run_dependent_text`.
 - **2026-12-24:** Migrated `texttest_sandbox` as a reference page and a how-to guide about logging. Compared the built

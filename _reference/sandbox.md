@@ -10,7 +10,7 @@ In order to isolate test cases from each other, they are run in a 'sandbox' dire
 
 <a id="TEXTTEST_TMP"></a><a id="default_texttest_tmp"></a>When TextTest tests are run, it will try to write the output of the system under test to a temporary directory structure created specifically for this purpose. This is known as the "TextTest sandbox": the idea is to provide a totally separate environment where your system can create, edit and delete as many files as it wants without doing anything permanent. It is also a location where files of test data can be provided to your system under test in an easily accessed way.
 
-There is one created for each run of each test. It is created under the directory indicated by $TEXTTEST_PERSONAL_CONFIG/tmp which defaults to ~/.texttest/tmp. Otherwise, the config file entry "default_texttest_tmp" will be read. This is hereafter referred to as the "root temporary directory".
+A sandbox directory is provided for each run of each test. It is created under the directory indicated by the environment variable TEXTTEST_TMP. If this variable is not set then the config file entry "default_texttest_tmp" will be read, which in turn defaults to the value of $TEXTTEST_PERSONAL_CONFIG/tmp (normally ~/.texttest/tmp). This is hereafter referred to as the "root temporary directory".
 
 Each time TextTest is started, it is assigned a unique identifier based on the version, the process ID and the time stamp at which the run was submitted (the string "static_gui" is prepended in the case of the static GUI). A subdirectory of the root temporary directory is then created with this name. All temporary files and directories created by this run will then be created under this directory.
 
