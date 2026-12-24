@@ -9,8 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 is finished. Phase 1 has started: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox` and `run_dependent_text` are done. `extra_files` is waiting for
-Emily's review. Next is `getting_started`.
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text` and `extra_files` are done. Next is `getting_started`.
 
 ## Rules
 
@@ -108,7 +107,7 @@ Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`
 ### Phase 1: core concepts
 
 What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsuites`, `install_texttest`,
-`texttest_sandbox` and `run_dependent_text` are done. `extra_files` is in review. Next is `getting_started`.
+`texttest_sandbox`, `run_dependent_text` and `extra_files` are done. Next is `getting_started`.
 
 ### Phase 2: everyday use
 
@@ -145,7 +144,7 @@ read the page and confirm the destination before starting.
 | `about_testsuites` | full | 1 | Reference: `_reference/test_suites.md`. How-to: `_how_to_guides/multiple_runs.md`, `_how_to_guides/update_test_suites.md` (scripts, and transferring tests) | done | Outdated personal config advice left out, and four other sentences flagged below. Emily has edited the pages, and links between them and to other pages have been added. Glossary kept at the top of the reference page; it could be its own page |
 | `texttest_sandbox` | full | 1 | Reference: `_reference/sandbox.md`. How-to: `_how_to_guides/configure_logging.md` (logging example and appendix) | done | `access_test_data.md` kept as the short introduction, and linked both ways. Sentences flagged below |
 | `run_dependent_text` | full | 1 | Reference: merged into `_reference/scrubbing.md` | done | Added what ours lacked: pattern rules, PREVLINES, WORD, MATCH, spaces in the sandbox path, unordered text, multiple operating systems and floating point. The introduction, and descriptions that ours already covers, were not copied. `run_dependent_text` changed to `scrubbers` in the added text. Sentences flagged below |
-| `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | review | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
+| `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | done | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Compare with `hello_world.md` | todo | Mostly covered. Ours lacks creating an application through the GUI |
 | `guide_to_texttest_ui` | full | 2 | Reference: interfaces | todo | Says PyGTK, now PyGObject |
@@ -282,16 +281,16 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily: final approval of `_reference/extra_files.md`.
-2. Finish phase 1 with `getting_started`.
-3. Settle the sentences still open under "Gaps for a human author".
-4. Settle the open decisions with Geoff. The questions to send him are in
+1. Finish phase 1 with `getting_started`.
+2. Settle the sentences still open under "Gaps for a human author".
+3. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily approved and committed `extra_files.md`, which is now done. Not pushed yet. Next: `getting_started`.
 - **2026-12-24:** Emily edited `extra_files.md` and settled all its flagged sentences except the old screenshot, which stays for now.
   Next: Emily's final approval, then `getting_started`.
 - **2026-12-24:** Migrated `extra_files` as a reference page, and changed the four links to the old page. Compared the built page
