@@ -33,7 +33,7 @@ Create a folder to store your test cases in, below `hello.py`, called `tests` an
     filename_convention_scheme:standard
     full_name:Hello World
 
-The config file is absolutely central to how TextTest works, and it's important to get the format right.  These  key - value pairs specify for TextTest what's going to be tested, and there are many more options for this file which you will learn about later on. Note - it's important to use a colon `:` as separator for `key:value`, and that there should be no spaces on either side.
+The config file is absolutely central to how TextTest works, and it's important to get the [format]({{ site.baseurl }}{% link _reference/file_formats.md %}) right.  These  key - value pairs specify for TextTest what's going to be tested, and there are many more options for this file which you will learn about later on. Note - it's important to use a colon `:` as separator for `key:value`, and that there should be no spaces on either side.
 
 The entry `executable` should contain the full path to the program we want to test. Here we are using the environment variable `TEXTTEST_HOME` but it could be an absolute path on your machine.
 

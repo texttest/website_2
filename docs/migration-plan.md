@@ -8,7 +8,8 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. No pages migrated yet.
+Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. The pilot page, `file_formats`,
+is waiting for review.
 
 ## Rules
 
@@ -137,7 +138,7 @@ read the page and confirm the destination before starting.
 
 | Old page | Read | Phase | Destination | Status | Notes |
 |---|---|---|---|---|---|
-| `file_formats` | headings | 1 | Reference | todo | Suggested pilot; no images |
+| `file_formats` | full | 1 | Reference: `_reference/file_formats.md` | review | Pilot. Emily has edited it and settled the two flagged sentences. Waiting for final approval |
 | `about_testsuites` | full | 1 | Reference: test suite layout. How-to: multiple runs, scripts | todo | Glossary could be its own page. Mentions the personal config file as `.texttest`; our how-to says `~/.texttest/config` |
 | `texttest_sandbox` | headings | 1 | Reference; merge with `access_test_data.md` | todo | Logging appendix may suit an article |
 | `run_dependent_text` | headings | 1 | Reference: merge into `scrubbing.md` | todo | Unordered text, floating point and multiple-OS sections are missing from ours. Old name `run_dependent_text`, now also `scrubbers` |
@@ -217,6 +218,11 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 
 Add outdated facts found during migration here, naming the page and the sentence.
 
+| Page | Sentence | Problem | Status |
+|---|---|---|---|
+| `file_formats`, "Examples" | "The TextTest download includes a test suite for itself." | TextTest 4.5.0 installed with `uv` does not include it. The self-tests are in https://github.com/texttest/selftest. The quick guide (`doc/quick_start.txt`) is included | done: Emily rewrote the section |
+| `file_formats`, "Dictionary Entries" | 'For example "run_dependent_text" has this form' | Still works, but `scrubbing.md` uses the newer alias `scrubbers`. Say that they are the same setting, or change the examples? | done: Emily added a note |
+
 ## Possible new skills
 
 Ideas for the skills repository, not commitments. Check the existing skills for overlap first.
@@ -241,13 +247,19 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Pilot migration of `file_formats`, then review with Emily.
-2. Settle the open decisions with Geoff.
+1. Emily sets the pilot, `_reference/file_formats.md`, to `done` if it is ready.
+2. Then continue phase 1 with `about_testsuites`, which `file_formats` links to four times.
+3. Settle the open decisions with Geoff.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily edited `file_formats` and settled both flagged sentences. Added links from it to our own pages
+  (scrubbing, test data, editor, skills) and to the old site (versions, window sizes, `--new`), and a link to it from
+  `hello_world.md`. Next: final approval, then `about_testsuites`.
+- **2026-12-24:** Migrated the pilot page, `file_formats`. Compared the built page with the original word by word: the
+  only differences are two typo fixes. Its links go to the old site until those pages are migrated. Next: Emily's review.
 - **2026-12-24:** Emily wrote the agentic skills page and linked it from the home page. Fixed the build
   step in the GitHub workflow. The site now deploys again. Next: pilot `file_formats`.
 - **2026-12-24:** Fixed the 10 broken links, now pointing to the 4.5 pages. Checked each page heading and anchor
