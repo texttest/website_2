@@ -26,8 +26,7 @@ github_username:  emilybache
 # Build settings
 markdown: kramdown
 search_enabled: true
-plugins:
-  - jekyll-feed
+
 collections:
   tutorials:
     output: true
@@ -48,14 +47,18 @@ kramdown:
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
 # to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+exclude:
+   - Gemfile
+   - Gemfile.lock
+   - node_modules
+   - vendor/bundle/
+   - vendor/cache/
+   - vendor/gems/
+   - vendor/ruby/
+   - docs/
+   - credentials.txt
+   - deploy.py
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
