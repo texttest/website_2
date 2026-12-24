@@ -13,11 +13,11 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
-    - name: Build the site in the jekyll/builder container
+    - name: Build the site
       run: |
-        docker run \
-        -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
-        jekyll/builder:latest /bin/bash -c "chmod -R 777 /srv/jekyll && jekyll build --future"
+        docker run --rm \
+        -v ${{ github.workspace }}:/srv/jekyll -w /srv/jekyll \
+        ruby:3.2 /bin/bash -c "bundle install && bundle exec jekyll build --future"
     - name: Deploy to ftp server
       env:
         FTP_USER: '${{ secrets.FTP_USER }}'

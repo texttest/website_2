@@ -48,7 +48,7 @@ def main():
         user = os.environ["FTP_USER"]
         password = os.environ["FTP_PASSWORD"]
         server = os.environ["FTP_SERVER"]
-    print("found credentials", user, password, server)
+    print("found credentials", user, server)
 
     with FTP_TLS(host=server, user=user, passwd=password) as ftp:
         ftp.cwd("web")

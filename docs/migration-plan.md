@@ -8,7 +8,7 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status: first draft, 2026-12-24. No pages migrated yet.
+Status, 2026-12-24: phase 0 nearly finished; the deploy still needs confirming. No pages migrated yet.
 
 ## Rules
 
@@ -89,8 +89,12 @@ Many old pages mix these types. Split them by section, keeping the sentences int
 - [x] Get the local Jekyll build working. Liquid 4.0.3 crashes on Ruby 3.2 and later, so `Gemfile.lock` now has
       4.0.4. On a new machine, run `bundle install` first
 - [x] Delete the stale `_site/` folder and rebuild it. `./deploy.py` uploads whatever is in `_site/`
-- [ ] Confirm that the GitHub workflow still builds and deploys. The live site was last built on 2023-12-13
-- [ ] Human: write or approve the label for links to the AI-authored skills
+- [x] Fix the build step in the GitHub workflow. `jekyll/builder:latest` no longer contained the gems in
+      `Gemfile.lock`, so it now uses `ruby:3.2` and installs them. Tested in Docker, not yet on GitHub
+- [ ] Confirm on GitHub that the build and deploy work. The live site is still from 2023-12-13. The deploy step has
+      been skipped so far, so the FTP secrets are untested
+- [x] Human: write the label for the AI-authored skills. Emily's text is in `_how_to_guides/agentic_skills.md`; other
+      pages that link to a skill can link there
 
 Links fixed on 2026-12-24: `_how_to_guides/access_test_data.md`, `batch_mode.md`, `filter_varying_output.md`,
 `gather_output_files.md` (2), `run_tests_sequentially.md`, `texttest_cli.md`; `_tutorials/hello_world.md`;
@@ -206,7 +210,7 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 | Designing good tests, test rigs and printers | `texttest-design` | open |
 | CI with GitHub Actions | `texttest-ci` | open |
 | Spreadsheets and other binary output | `texttest-spreadsheet` | open |
-| Introduction to using the skills themselves | The skills README | open |
+| Introduction to using the skills themselves | - | done: `_how_to_guides/agentic_skills.md` |
 | Mac installation: `install_macos.md` suggests EC2 if PyGObject fails. Still good advice? | `texttest-install` | open |
 | `install_amazon_linux.md` covers Amazon Linux 2 and older package versions. Update or remove? | - | open |
 
@@ -236,7 +240,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. The rest of phase 0: confirm the GitHub workflow, and the label for the AI-authored skills (human).
+1. The rest of phase 0: push, then confirm the build and deploy on GitHub.
 2. Pilot migration of `file_formats`, then review with Emily.
 3. Settle the open decisions with Geoff.
 
@@ -244,6 +248,8 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily wrote the agentic skills page and linked it from the home page. Fixed the build
+  step in the GitHub workflow. Next: confirm the deploy, then pilot `file_formats`.
 - **2026-12-24:** Fixed the 10 broken links, now pointing to the 4.5 pages. Checked each page heading and anchor
   on the old site. Updated Liquid to fix the local build, and replaced `_site/`. Next: confirm the GitHub workflow.
 - **2026-12-24:** Examined both sites and the skills. Wrote this plan and extended `AGENTS.md`. Next: phase 0.
