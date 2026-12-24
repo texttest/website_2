@@ -16,7 +16,7 @@ At the end of your config file add a section like this:
     stdout:(process_id)=\d+{REPLACE \1=1234}
     stderr:{INTERNAL writedir}
 
-TextTest uses the [Python regular expression syntax](https://docs.python.org/3/library/re.html#regular-expression-syntax). Replace 'stdout' and 'stderr' with the file alias for the relevant file you want to filter.
+TextTest uses the [Python regular expression syntax](https://docs.python.org/3/library/re.html#regular-expression-syntax). Replace 'stdout' and 'stderr' with the file alias for the relevant file you want to filter. Note: some documentation refers to `run_dependent_text` instead of `scrubbers`. Both work.
 
 ## Remove the temporary 'sandbox' directory
 TextTest runs your program in a temporary directory called the 'sandbox'. This changes every time and it's annoying to write a RegEx to filter it. TextTest provides a mechanism to revove it like this:

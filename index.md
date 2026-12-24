@@ -9,7 +9,7 @@ This site is intended to eventually replace that site with up-to-date relevant d
 
 # Getting Started with TextTest
 
-If you are using a coding agent, there are [TextTest agentic skills]({% link _how_to_guides/agentic_skills.md %}) which will help you to get started. The text below is written for humans.
+If you are using a coding agent, there are [TextTest agentic skills]({% link _how_to_guides/agentic_skills.md %}) which will help you to get started. The text on this site is written for humans.
 
 TextTest and related tools are designed to both execute existing test cases and to help you to develop new test cases. If you only want to be able to execute existing test cases and report failures to a file, the command line tools are enough. On a development machine where you will be actively maintaining and creating test cases, you will need the full install including development tools.
 
