@@ -8,7 +8,7 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 nearly finished; the deploy still needs confirming. No pages migrated yet.
+Status, 2026-12-24: phase 0 finished except for one leftover file on the web server. No pages migrated yet.
 
 ## Rules
 
@@ -90,9 +90,10 @@ Many old pages mix these types. Split them by section, keeping the sentences int
       4.0.4. On a new machine, run `bundle install` first
 - [x] Delete the stale `_site/` folder and rebuild it. `./deploy.py` uploads whatever is in `_site/`
 - [x] Fix the build step in the GitHub workflow. `jekyll/builder:latest` no longer contained the gems in
-      `Gemfile.lock`, so it now uses `ruby:3.2` and installs them. Tested in Docker, not yet on GitHub
-- [ ] Confirm on GitHub that the build and deploy work. The live site is still from 2023-12-13. The deploy step has
-      been skipped so far, so the FTP secrets are untested
+      `Gemfile.lock`, so it now uses `ruby:3.2` and installs them. Tested in Docker and on GitHub
+- [x] Confirm on GitHub that the build and deploy work. Commit `e5ab49d` was deployed on 2026-12-24
+- [ ] Delete the old `deploy.py` from the web server. Uploads never delete files, so removed or renamed pages also
+      have to be deleted there by hand
 - [x] Human: write the label for the AI-authored skills. Emily's text is in `_how_to_guides/agentic_skills.md`; other
       pages that link to a skill can link there
 
@@ -240,16 +241,15 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. The rest of phase 0: push, then confirm the build and deploy on GitHub.
-2. Pilot migration of `file_formats`, then review with Emily.
-3. Settle the open decisions with Geoff.
+1. Pilot migration of `file_formats`, then review with Emily.
+2. Settle the open decisions with Geoff.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
 - **2026-12-24:** Emily wrote the agentic skills page and linked it from the home page. Fixed the build
-  step in the GitHub workflow. Next: confirm the deploy, then pilot `file_formats`.
+  step in the GitHub workflow. The site now deploys again. Next: pilot `file_formats`.
 - **2026-12-24:** Fixed the 10 broken links, now pointing to the 4.5 pages. Checked each page heading and anchor
   on the old site. Updated Liquid to fix the local build, and replaced `_site/`. Next: confirm the GitHub workflow.
 - **2026-12-24:** Examined both sites and the skills. Wrote this plan and extended `AGENTS.md`. Next: phase 0.
