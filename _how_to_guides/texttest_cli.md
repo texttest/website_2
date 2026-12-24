@@ -29,4 +29,6 @@ For a hello world application you might expect this kind of output:
 
 ## Other command-line options
 
+For more about the console interface, and the options for approving results with it, see the [guide to TextTest's interfaces]({{ site.baseurl }}{% link _reference/interfaces.md %}#-con).
+
 If you want to run the tests unattended, for example in a CI server, see [running tests unattended](batch_mode.html). Find out more about texttest's available options in the  [command-line options reference](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=options_default.html).

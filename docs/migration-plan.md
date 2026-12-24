@@ -9,7 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Next is phase 2.
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui` is waiting for review.
 
 ## Rules
 
@@ -149,7 +149,7 @@ read the page and confirm the destination before starting.
 | `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | done | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | done | Edited by Emily. See "How `getting_started` was split" below |
-| `guide_to_texttest_ui` | full | 2 | Reference: interfaces | todo | Says PyGTK, now PyGObject |
+| `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | review | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. Links to the old site for the static GUI, dynamic GUI and personalising pages need changing when those are migrated. Sentences below |
 | `static_gui` | headings | 2 | Reference | todo | Test selection filters are also used on the command line |
 | `dynamic_gui` | headings | 2 | Reference | todo | Differs in trunk |
 | `personalising_ui` | headings | 2 | Reference; merge with `configure_editor.md` | todo | |
@@ -229,6 +229,7 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 | Introduction to using the skills themselves | - | done: `_how_to_guides/agentic_skills.md` |
 | Mac installation: `install_macos.md` suggests EC2 if PyGObject fails. Still good advice? | `texttest-install` | done: Emily is keeping it, with Homebrew as the preferred way |
 | `install_amazon_linux.md` covers Amazon Linux 2 and older package versions. Update or remove? | - | open |
+| Approving results in the console interface: rewrite "The Console Interface" from `interfaces.md` as a section in `texttest_cli.md`, since Emily finds it hard to understand. See "Background for the console section" below | - | open: Emily will write it later. `interfaces.md` stays as it is until then |
 
 Add outdated facts found during migration here, naming the page and the sentence.
 
@@ -277,6 +278,52 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `configure_new_system_under_test.md`, "Creating an Application" | "just run `texttest`" | The paragraph before it, which was already on the page, says to start TextTest with the project's `start_texttest` script. The page also doesn't say how to create the script, and TextTest doesn't create it. | done: Emily added the section "TextTest starter script", based on an agent's draft. Question 9 for Geoff asks whether `--new` could create the scripts |
 | `configure_new_system_under_test.md`, "Creating an Application" | "just run `texttest`, providing the `--new` option" | Didn't say where to run it | done: "in your project's top folder" added (suggested by an agent, approved by Emily) |
 | `configure_new_system_under_test.md`, "Creating an Application" | - | According to the 4.5.0 source, the dialog writes an absolute path for `executable` if the program is outside the tests folder, as in the layout on this page. That won't work on other machines. `${TEXTTEST_ROOT}/../bin/my_app.exe` would. Mention it? | open |
+| `guide_to_texttest_ui`, "Interactive Mode and Batch Mode" | "Interactive mode now consists primarily of the PyGTK GUIs" | 4.5.0 uses PyGObject with GTK 3 | done: "PyGTK" removed, decided by Emily |
+| `guide_to_texttest_ui`, "Choosing an interactive mode" | "indeed the very early versions were actually Bourne shell scripts!" | History that new readers may not need | done: Emily decided to keep it |
+| `guide_to_texttest_ui`, "Choosing an interactive mode" | "(anyone on Windows will find any other way of operating painful, probably)" | Is this still the advice? | done: Emily decided to keep it |
+
+### Background for the console section
+
+**AI-generated. Do not copy this to the website.** It is background for Emily, who will write the section in her own words.
+
+`-o` and `-n` both save approving tests one at a time. They cover opposite cases: `-o` approves the tests that failed, and
+`-n` updates the tests that passed.
+
+Say there are 200 tests for an invoicing program. Each approved file looks like this, with a scrubber for the
+`Generated:` line:
+
+    Generated: 2024-03-01
+    Invoice total: 100 kr
+
+**`-o`: the output was changed on purpose, and lots of tests fail.** `kr` is changed to `SEK`. All 200 tests fail, and
+every failure is correct. With plain `-con`, the "Approve(a) or continue" prompt has to be answered 200 times. This
+approves them all without asking:
+
+    texttest -con -o
+
+The catch is that the decision is made before seeing the results, so a real bug would be approved too. It is safest to
+run plain `-con` or look at a few failures first, then check `git diff` before committing.
+
+**`-n`: tests pass, but the approved files are out of date.** Nothing has changed except the date. All the tests pass
+because the scrubber ignores that line, so TextTest never prompts for approval. The approved files say `2024-03-01`
+until something else changes. This refreshes them:
+
+    texttest -con -n
+
+It still asks about any tests that fail. The old page only says that `-n` is for updating the run dependent text. These
+reasons for wanting that are an agent's guesses, and Geoff may know the original one:
+
+- People read the approved files as examples, and the old dates, versions or paths are misleading.
+- A scrubber is about to be removed or narrowed, and the files should match the current output first.
+- This noise should be in its own commit, separate from real changes.
+
+**Both together** rewrites every approved file from the current run, whether the test passed or failed.
+
+`-o` is probably the one most readers need, so a sentence or two about `-n` may be enough. What the flags do was tried with
+4.5.0, on a suite with one passing and one failing test. The invoice example itself was not run.
+
+When the section is written: check it against 4.5.0, replace the console section in `interfaces.md` with a link, move or
+keep the anchors `-con`, `-n` and `-o` so that links to them work, and update the link in `texttest_cli.md`.
 
 ## Screenshots to update
 
@@ -323,17 +370,27 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Start phase 2. The first page in the status table is `guide_to_texttest_ui`.
+1. Emily: review `_reference/interfaces.md`. Then continue phase 2 with `static_gui`.
 2. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
-3. Settle the open decisions with Geoff. The questions to send him are in
+3. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
+   hold up phase 2. See "Background for the console section".
+4. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
-4. Emily: make the screenshots listed under "Screenshots to update", when convenient.
+5. Emily: make the screenshots listed under "Screenshots to update", when convenient.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-24:** Emily found the console section in `interfaces.md` hard to understand, and will rewrite it later as part of
+  `texttest_cli.md`. Added it as a gap, with background for her to use. `interfaces.md` is unchanged for now. Next: Emily's
+  approval of `interfaces.md`, then `static_gui`.
+- **2026-12-24:** Migrated `guide_to_texttest_ui` as `_reference/interfaces.md`, after Emily settled its three flagged
+  sentences. Compared the built page with the original word by word: the differences are "PyGTK" removed, a linking
+  sentence, and some quotation marks replaced by code formatting. The site builds and the internal links on both changed
+  pages work. Tried `-con`, `-o`, `-n`, both together, and `default_interface:console` with 4.5.0 on a Mac, and all behaved
+  as described. The GUIs were not started. Next: Emily's review, then `static_gui`.
 - **2026-12-24:** Emily made her final edits and committed the pages (`256f65c`, not pushed yet), so `getting_started` and
   phase 1 are done. The site builds and the internal links on both pages work. Next: phase 2.
 - **2026-12-24:** Emily reviewed and edited both pages. The site builds and their internal links work.
