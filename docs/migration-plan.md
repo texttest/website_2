@@ -9,7 +9,7 @@ published. **Start each session by reading "Rules" and "Next steps". Before you 
 tables and the progress log.**
 
 Status, 2026-12-24: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui` is waiting for review.
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui` and `static_gui` are done. Next is `dynamic_gui`.
 
 ## Rules
 
@@ -149,8 +149,8 @@ read the page and confirm the destination before starting.
 | `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | done | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | done | Edited by Emily. See "How `getting_started` was split" below |
-| `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | review | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. Links to the old site for the static GUI, dynamic GUI and personalising pages need changing when those are migrated. Sentences below |
-| `static_gui` | headings | 2 | Reference | todo | Test selection filters are also used on the command line |
+| `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | done | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. Links to the old site for the static GUI, dynamic GUI and personalising pages need changing when those are migrated. Sentences below |
+| `static_gui` | full | 2 | Reference: `_reference/static_gui.md`, `_reference/test_selection.md` (the "Selection" tab, filters and filter files) | done | Split because the filters also work on the command line and in batch mode. Uses our existing screenshot instead of the old one. `run_dependent_text` changed to `scrubbers`. Sentences below |
 | `dynamic_gui` | headings | 2 | Reference | todo | Differs in trunk |
 | `personalising_ui` | headings | 2 | Reference; merge with `configure_editor.md` | todo | |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
@@ -230,6 +230,7 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 | Mac installation: `install_macos.md` suggests EC2 if PyGObject fails. Still good advice? | `texttest-install` | done: Emily is keeping it, with Homebrew as the preferred way |
 | `install_amazon_linux.md` covers Amazon Linux 2 and older package versions. Update or remove? | - | open |
 | Approving results in the console interface: rewrite "The Console Interface" from `interfaces.md` as a section in `texttest_cli.md`, since Emily finds it hard to understand. See "Background for the console section" below | - | open: Emily will write it later. `interfaces.md` stays as it is until then |
+| How-to guide: setting up a small selection of test cases to run while working on a certain feature. It should link to the reference page `_reference/test_selection.md`, and that page should link back | `texttest-running-tests` | open |
 
 Add outdated facts found during migration here, naming the page and the sentence.
 
@@ -281,6 +282,16 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `guide_to_texttest_ui`, "Interactive Mode and Batch Mode" | "Interactive mode now consists primarily of the PyGTK GUIs" | 4.5.0 uses PyGObject with GTK 3 | done: "PyGTK" removed, decided by Emily |
 | `guide_to_texttest_ui`, "Choosing an interactive mode" | "indeed the very early versions were actually Bourne shell scripts!" | History that new readers may not need | done: Emily decided to keep it |
 | `guide_to_texttest_ui`, "Choosing an interactive mode" | "(anyone on Windows will find any other way of operating painful, probably)" | Is this still the advice? | done: Emily decided to keep it |
+| `static_gui`, "How to start the Static GUI" | "(by default, emacs on UNIX and notepad on Windows)" | 4.5.0 uses `$EDITOR` before `emacs`, and Notepad++ or WordPad before notepad | done: defaults removed, decided by Emily |
+| `static_gui`, "How to start the Static GUI" | 'use "Create File" from the popup menu' | The action in 4.5.0 is called "Create/Import" | done: corrected, agreed by Emily |
+| `static_gui`, "How to start the Static GUI" | "create new files of either of the three types" | Doesn't say which three types, and the dialog in 4.5.0 has a different choice: copy a file or directory, create an empty file, or create an empty directory | done: Emily reworded it |
+| `static_gui`, "Running Tests from the Static GUI" | 'a tab called "Running" which will have three sub-tabs' | The 4.5.0 source only creates "Basic" and "Advanced" | done: changed to two, agreed by Emily |
+| `static_gui`, "Refreshing the test suite from files" | "(which cannot be done from the GUI - yet...)" | 4.5.0 has a "Git Pull" menu item | done: removed, agreed by Emily |
+| `static_gui`, "Description of all test selection filters" | 'This can also be done on the command line via "-a"' | `-a` only accepts the exact application extension, not a substring or regular expression | done: note added (suggested by an agent, approved by Emily) |
+| `static_gui`, "Reusing such selections" | "-funion,-fintersect and -finverse to create intersections,unions and inverses" | The first two are in the wrong order | done: swapped, agreed by Emily |
+| `static_gui`, "Description of all test selection filters" | 'This replaces the previous "Test Suites Containing"' | Old version reference | done: Emily is keeping it, since it explains the name of the flag `-ts` |
+| `static_gui`, "Handling Dynamic GUI errors" | "You can now (3.16 onwards) in fact write anything" | Old version reference. Drop the version? | done: Emily removed it |
+| `static_gui.md`, "How to start the Static GUI" | "if no test cases can be found in the current directory or one below" (new text) | The dialog depends on finding an application (a `config.<app>` file), not test cases. In 4.5.0 an application without tests is loaded as usual. Change "test cases" to "test applications"? | done: Emily changed it to "config files" |
 
 ### Background for the console section
 
@@ -338,7 +349,7 @@ TextTest 4.5, and don't hold up a page because of one. Save new files under the 
 | 2 | `texttest_empty_smoke_test.png` | `hello_world.md` | The test is called "Smoke", but the text says `smoke` | Static GUI with the new, empty test `smoke` selected | todo |
 | 2 | `texttest_running_smoke.png` | `hello_world.md` | Same | Dynamic GUI in front of the static GUI, after the first run: `smoke` selected, with new `stderr.hello` and `stdout.hello` | todo |
 | 2 | `texttest_smoke_approved.png` | `hello_world.md` | Same, in the static GUI behind | Dynamic GUI after approving: "Status" tab, no tests shown on the left | todo |
-| 2 | `texttest_complete_smoke_test.png` | `hello_world.md` | Same | Static GUI with `smoke` selected and both approved files listed | todo |
+| 2 | `texttest_complete_smoke_test.png` | `hello_world.md`, `static_gui.md` | Same | Static GUI with `smoke` selected and both approved files listed | todo |
 | 3 | `texttest_empty_config_tab.png` | `hello_world.md` | Shows "Personal Files", which a new user won't have | "Config" tab with only `config.hello`. The text no longer mentions them | todo |
 
 Priority 1 is out of date, 2 doesn't match the text, and 3 is optional. The other three screenshots in `hello_world.md`
@@ -370,7 +381,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily: review `_reference/interfaces.md`. Then continue phase 2 with `static_gui`.
+1. Continue phase 2 with `dynamic_gui`. Its 4.5 and trunk versions differ, so compare them first.
 2. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
 3. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
@@ -383,6 +394,20 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-26:** Emily edited `static_gui.md` and `test_selection.md` again, which settles all the sentences flagged from
+  `static_gui`. She asked for a how-to guide about selecting a few tests for a feature: added as a gap for a human author.
+  Added links to the two new pages from `extra_files.md`, `file_formats.md`, `sandbox.md`, `update_test_suites.md`,
+  `texttest_cli.md` and `hello_world.md`. Emily approved both pages, so
+  `static_gui` is done. Next: `dynamic_gui`.
+- **2026-12-24:** Emily edited `static_gui.md` and settled two of the flagged sentences. Added the link to the tutorial that she
+  asked for. Next: the two sentences still open from `static_gui`, then `dynamic_gui`.
+- **2026-12-24:** Migrated `static_gui` as two reference pages, `static_gui.md` and `test_selection.md`, as Emily decided.
+  Changed the three links to the old page, and added one from `batch_mode.md`. Compared the built pages with the original
+  word by word: the differences are the corrections Emily chose, three linking phrases or sentences, `run_dependent_text`
+  changed to `scrubbers`, and small typo and punctuation fixes. The site builds, and the internal links and old anchors
+  work. Tried the selection filters (except `-vs`), filter files, `default_filter_file` and `default.CountTest` with
+  4.5.0 on a Mac, and they behaved as described, except `-a`. The GUI was only checked in the source. Next: Emily's review, then `dynamic_gui`.
+- **2026-12-24:** Emily approved and pushed `interfaces.md`, so `guide_to_texttest_ui` is done.
 - **2026-12-24:** Emily found the console section in `interfaces.md` hard to understand, and will rewrite it later as part of
   `texttest_cli.md`. Added it as a gap, with background for her to use. `interfaces.md` is unchanged for now. Next: Emily's
   approval of `interfaces.md`, then `static_gui`.

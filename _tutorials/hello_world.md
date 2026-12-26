@@ -58,7 +58,7 @@ Texttest should open a new window that looks like this:
 
 ![TextTest with empty root suite](/assets/images/screenshots/texttest_empty.png#texttest_screenshot)
 
-The left hand side of the screen shows the test suite - there are no test cases, so it is empty apart from the root. On the right hand side there are two tabs - "Selection" and "Config". The "Selection" tab will let you select which tests to run - not very useful yet since we don't have any. It's meant for the case when you have hundreds of test cases and only want to run  a few of them. 
+The left hand side of the screen shows the test suite - there are no test cases, so it is empty apart from the root. On the right hand side there are two tabs - "Selection" and "Config". The ["Selection" tab]({{ site.baseurl }}{% link _reference/test_selection.md %}) will let you select which tests to run - not very useful yet since we don't have any. It's meant for the case when you have hundreds of test cases and only want to run  a few of them. 
 
 If you change to the "Config" tab you can see the config file we created earlier.
 

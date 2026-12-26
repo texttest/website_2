@@ -24,7 +24,7 @@ It is imperative that you ensure any other files created by the system under tes
 
 (In the temporary directory for each test case, TextTest creates a subdirectory called "framework_tmp". It uses this to write its own temporary files, such as filtered versions of the output, performance data etc.)
 
-In the case of the static GUI, the temporary directory will contain logs of each dynamic GUI run that is started from it. These will write files in subdirectories labelled `dynamic_run<n>`, with the numbers increasing for each run that is started. When the dynamic GUI is closed, the contents of whatever it wrote on standard error will be displayed in a message box by the static GUI, as well as in a file in this directory.
+In the case of the static GUI, the temporary directory will contain logs of each dynamic GUI run that is started from it. These will write files in subdirectories labelled `dynamic_run<n>`, with the numbers increasing for each run that is started. When the dynamic GUI is closed, the contents of whatever it wrote on standard error will be displayed in a [message box]({{ site.baseurl }}{% link _reference/static_gui.md %}#suppress_stderr_text) by the static GUI, as well as in a file in this directory.
 
 ## <a id="link_test_path"></a>Populating the temporary directory with test data files (for reading or editing) {#copy_test_path}
 

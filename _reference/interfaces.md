@@ -11,7 +11,7 @@ TextTest has several interfaces you use to interact with it. The Static GUI, Dyn
 
 TextTest can be operated in two modes: *interactive mode* which expects a user to be present and able to respond, and *batch mode* which does not. [Batch mode]({{ site.baseurl }}{% link _how_to_guides/batch_mode.md %}) provides the test results in the form of an email and/or HTML report. This document aims to describe the various interactive modes.
 
-Interactive mode now consists primarily of the GUIs: the [*dynamic GUI*](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=dynamic_gui.html), for monitoring tests as they run, and the [*static GUI*](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=static_gui.html), for examining and changing test suites and starting the dynamic GUI. The older console interface is still present, and documented briefly below, though it is no longer being actively developed.
+Interactive mode now consists primarily of the GUIs: the [*dynamic GUI*](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=dynamic_gui.html), for monitoring tests as they run, and the [*static GUI*]({{ site.baseurl }}{% link _reference/static_gui.md %}), for examining and changing test suites and starting the dynamic GUI. The older console interface is still present, and documented briefly below, though it is no longer being actively developed.
 
 ## <a id="default_interface"></a>Choosing an interactive mode
 

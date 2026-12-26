@@ -112,7 +112,7 @@ There are several ways that TextTest can find the script. Obviously a full absol
 
 Note also that you can specify several scripts in a list, in which case they will be chained together using a pipe. On Windows, this chaining will however not work with scripts found only via PATH as the Windows shell cannot handle this piping.
 
-Anything written on standard error by the script will appear in a popup window. To avoid unnecessary popups you should either ensure it writes nothing there, or if this is not possible, use the "suppress_stderr_text" setting which allows you to filter out particular messages as normal.
+Anything written on standard error by the script will appear in a popup window. To avoid unnecessary popups you should either ensure it writes nothing there, or if this is not possible, use the "[suppress_stderr_text]({{ site.baseurl }}{% link _reference/static_gui.md %}#suppress_stderr_text)" setting which allows you to filter out particular messages as normal.
 
 ## Binary Files {#binary_file}
 

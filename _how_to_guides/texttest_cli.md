@@ -31,4 +31,6 @@ For a hello world application you might expect this kind of output:
 
 For more about the console interface, and the options for approving results with it, see the [guide to TextTest's interfaces]({{ site.baseurl }}{% link _reference/interfaces.md %}#-con).
 
+To run only some of the tests, see [selecting and filtering tests]({{ site.baseurl }}{% link _reference/test_selection.md %}#-t).
+
 If you want to run the tests unattended, for example in a CI server, see [running tests unattended](batch_mode.html). Find out more about texttest's available options in the  [command-line options reference](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=options_default.html).

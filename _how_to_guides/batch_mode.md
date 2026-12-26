@@ -59,7 +59,7 @@ That file could contain something like this:
 
     -ts commit_tests
 
-That would select a test suite named 'commit_tests'.
+That would select a test suite named 'commit_tests'. For more about filter files, see [selecting and filtering tests]({{ site.baseurl }}{% link _reference/test_selection.md %}#-f).
 
 ## Full documentation
 There is more information about [running TextTest unattended](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html).
