@@ -8,8 +8,8 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-24: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui` and `static_gui` are done. Next is `dynamic_gui`.
+Status, 2026-12-27: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui` and `dynamic_gui` are done. Next is `personalising_ui`.
 
 ## Rules
 
@@ -56,8 +56,8 @@ Status, 2026-12-24: phase 0 is finished. Phase 1 is finished: `file_formats` (th
 In the old repository:
 
 - Current docs: `include/documentation/documentation_4_5/`. `documentation_trunk/` is the editable copy. When
-  examined it differed from 4.5 in only three files: `dynamic_gui.php`, `testing_java_with_texttest.php` and a
-  JavaScript file. Compare the two before migrating either page.
+  examined it differed from 4.5 in only three files: `dynamic_gui.php` (only line endings), `testing_java_with_texttest.php` and a
+  JavaScript file. Compare the two before migrating the Java page.
 - CaptureMock: `include/capturemock/`. StoryText: `include/ui_testing/`. Background: `include/about/`.
 - Downloads, including the course exercises: `files/`.
 
@@ -149,9 +149,9 @@ read the page and confirm the destination before starting.
 | `extra_files` | full | 1 | Reference: `_reference/extra_files.md` | done | `gather_output_files.md` kept as the short introduction, and linked both ways. `run_dependent_text` changed to `scrubbers`. Emily has edited the page and moved the catalogue section to the top. Flagged sentences below |
 | `install_texttest` | full | 1 | Getting started: `install_windows.md`, `install_linux.md` (also source package), `install_macos.md` | done | Edited by Emily. Replaces our older text, except the introduction and EC2 advice on the Mac page. `TEXTTEST_HOME` section left out, since `test_suites.md` covers it. Sentences flagged below |
 | `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | done | Edited by Emily. See "How `getting_started` was split" below |
-| `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | done | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. Links to the old site for the static GUI, dynamic GUI and personalising pages need changing when those are migrated. Sentences below |
+| `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | done | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. The link to the old site for the personalising page needs changing when that is migrated. Sentences below |
 | `static_gui` | full | 2 | Reference: `_reference/static_gui.md`, `_reference/test_selection.md` (the "Selection" tab, filters and filter files) | done | Split because the filters also work on the command line and in batch mode. Uses our existing screenshot instead of the old one. `run_dependent_text` changed to `scrubbers`. Sentences below |
-| `dynamic_gui` | headings | 2 | Reference | todo | Differs in trunk |
+| `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table, batch mode email and versions need changing when those are migrated. Sentences below |
 | `personalising_ui` | headings | 2 | Reference; merge with `configure_editor.md` | todo | |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
 | `automatic_failure_interpretation` | headings | 2 | How-to: known bugs. Reference: `knownbugs` format | todo | Check whether the Bugzilla and Trac sections still work |
@@ -230,7 +230,7 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 | Mac installation: `install_macos.md` suggests EC2 if PyGObject fails. Still good advice? | `texttest-install` | done: Emily is keeping it, with Homebrew as the preferred way |
 | `install_amazon_linux.md` covers Amazon Linux 2 and older package versions. Update or remove? | - | open |
 | Approving results in the console interface: rewrite "The Console Interface" from `interfaces.md` as a section in `texttest_cli.md`, since Emily finds it hard to understand. See "Background for the console section" below | - | open: Emily will write it later. `interfaces.md` stays as it is until then |
-| How-to guide: setting up a small selection of test cases to run while working on a certain feature. It should link to the reference page `_reference/test_selection.md`, and that page should link back | `texttest-running-tests` | open |
+| How-to guide: setting up a small selection of test cases to run while working on a certain feature. It should link to the reference page `_reference/test_selection.md`, and that page should link back | `texttest-running-tests` | done: Emily wrote `_how_to_guides/test_subset.md`. Linked both ways |
 
 Add outdated facts found during migration here, naming the page and the sentence.
 
@@ -292,6 +292,19 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `static_gui`, "Description of all test selection filters" | 'This replaces the previous "Test Suites Containing"' | Old version reference | done: Emily is keeping it, since it explains the name of the flag `-ts` |
 | `static_gui`, "Handling Dynamic GUI errors" | "You can now (3.16 onwards) in fact write anything" | Old version reference. Drop the version? | done: Emily removed it |
 | `static_gui.md`, "How to start the Static GUI" | "if no test cases can be found in the current directory or one below" (new text) | The dialog depends on finding an application (a `config.<app>` file), not test cases. In 4.5.0 an application without tests is loaded as usual. Change "test cases" to "test applications"? | done: Emily changed it to "config files" |
+| `dynamic_gui`, "Viewing Tests" | "These default to "tkdiff", "xterm -e tail -f" and "emacs" respectively on UNIX systems, "tkdiff", "baretail" and "notepad" on Windows." | 4.5.0 also looks for `kdiff3` and `meld`, uses `$EDITOR` before `emacs`, and Notepad++ or WordPad before notepad | done: sentence removed, agreed by Emily |
+| `dynamic_gui`, "Viewing Tests" | 'viewed with "xemacs" rather than the default "emacs"' | Same | done: "the default" removed, agreed by Emily |
+| `dynamic_gui`, "Viewing Tests" | "If several files differ they will be displayed in alphabetical order." | According to the 4.5.0 source, `stderr` (or `errors`) comes first by default, and changed files come before new and missing ones. The rest are alphabetical | done: Emily changed it to "(after stderr)" |
+| `dynamic_gui`, "The Status tab..." | "can be configured using the config file list entries "hide_test_category" and "show_test_category"" | According to the 4.5.0 source, they are only read from the personal config file | done: changed to "personal config file", agreed by Emily. Also changed in "The Test Tree View", which refers to the same settings |
+| `dynamic_gui`, "The Status tab..." | "In this example there is only one file anyway." | Refers to the old screenshot, which is not used here | done: left out |
+| `dynamic_gui`, "Approving Test Results" | "It was known as "Save" up until TextTest 3.26", and "(this corresponds to the default behaviour with TextTest 3.20 and earlier)" | Old version references | done: removed, agreed by Emily |
+| `dynamic_gui`, "Plugging in python developer tools" | "It's no longer necessary to use this to measure coverage..." | History | done: removed, agreed by Emily |
+| `dynamic_gui`, "TextTest's icons" | The whole section | About a redesign in 3.27, but `retro_icons` still exists in 4.5.0 | done: kept, agreed by Emily |
+| `platform_differences.md` | "When you run the tests it will automatically look for the approved files for the platform you are running on" | Only if `home_operating_system` is set, and only on the other platform. Tried with 4.5.0 on a Mac: `stdout.app.posix` was used with `home_operating_system:nt`, but ignored with `posix` or without the setting. `posix` also covers macOS, so Linux and Mac can't be told apart this way | done: Emily added the setting and macOS |
+| `failures_in_ci.md` | "`.texttest/tmp` which is the default place TextTest will look" | It is `~/.texttest/tmp`, in the home directory. According to the 4.5.0 source, the directory field can then be left empty, but if there are several runs in the directory, all of them are opened. A separate, empty folder avoids that | done: Emily corrected the path |
+| `make_a_release_version.md`, "Storing a version" | "select all the relevant test cases and then "Approve As..."" | According to the 4.5.0 source, only failed tests can be approved, and by default only the files that differ. If the tests pass at release time there is nothing to store. The dialog can instead back up the old results under a version name when they are replaced later | done: Emily rewrote it to store the old approved files under a version name |
+| `make_a_release_version.md`, "Updating all tests..." | "the Approve button should update the files for that version too" | According to the 4.5.0 source, "Approve" overwrites the file that was compared. If the test has no file for that version, this is the shared file. "Approve As..." with the version avoids that | done: Emily added that version files must already exist |
+| `make_a_release_version.md` | - | Dots separate versions, so a name like `1.0` means versions `1` and `0`. In a test with 4.5.0, `-v 0.1` used `stdout.app.1.0`. Advise against dots in names? | done: Emily added a warning |
 
 ### Background for the console section
 
@@ -347,9 +360,10 @@ TextTest 4.5, and don't hold up a page because of one. Save new files under the 
 | 1 | `texttest_performance_severity.png` | `extra_files.md`, "The Severity of Differences" | Very old GUI, with "Save" instead of "Approve" | Dynamic GUI, "Status" tab, after a run with one success, one test that is faster and one that is slower. All categories visible, so that the tests are listed on the left | todo |
 | 1 | `createapp.png` | `configure_new_system_under_test.md`, "Creating an Application" | Very old GUI. Lacks the option "Enable CaptureMock for record/playback mocking" | The dialog for a new application, from `texttest --new`, filled in just before clicking OK: full name "Hello World", extension `hello`, a subdirectory, and `hello.py` selected | todo |
 | 2 | `texttest_empty_smoke_test.png` | `hello_world.md` | The test is called "Smoke", but the text says `smoke` | Static GUI with the new, empty test `smoke` selected | todo |
-| 2 | `texttest_running_smoke.png` | `hello_world.md` | Same | Dynamic GUI in front of the static GUI, after the first run: `smoke` selected, with new `stderr.hello` and `stdout.hello` | todo |
+| 2 | `texttest_running_smoke.png` | `hello_world.md`, `dynamic_gui.md` | Same | Dynamic GUI in front of the static GUI, after the first run: `smoke` selected, with new `stderr.hello` and `stdout.hello` | todo |
 | 2 | `texttest_smoke_approved.png` | `hello_world.md` | Same, in the static GUI behind | Dynamic GUI after approving: "Status" tab, no tests shown on the left | todo |
 | 2 | `texttest_complete_smoke_test.png` | `hello_world.md`, `static_gui.md` | Same | Static GUI with `smoke` selected and both approved files listed | todo |
+| 2 | New file, for example `texttest_status_groups.png` | `dynamic_gui.md`, "The Status tab and grouping similar failures" | There is no screenshot of the Status tab with failures. The old site has one, but it has "Save" instead of "Approve" | Dynamic GUI, "Status" tab, during or after a run with several tests: some succeeded, and at least two failed with the same difference, so that "Group 1" is shown. All categories visible | todo |
 | 3 | `texttest_empty_config_tab.png` | `hello_world.md` | Shows "Personal Files", which a new user won't have | "Config" tab with only `config.hello`. The text no longer mentions them | todo |
 
 Priority 1 is out of date, 2 doesn't match the text, and 3 is optional. The other three screenshots in `hello_world.md`
@@ -381,7 +395,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Continue phase 2 with `dynamic_gui`. Its 4.5 and trunk versions differ, so compare them first.
+1. Continue phase 2 with `personalising_ui`. Merge it with `configure_editor.md`.
 2. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
 3. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
@@ -394,6 +408,20 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-27:** Emily edited `dynamic_gui.md` and wrote four how-to guides: `failures_in_ci.md`, `make_a_release_version.md`,
+  `platform_differences.md` and `test_subset.md`. Added links between them and the related pages, and fixed typos, a heading
+  level and a file name pattern that was invisible on the built page. Checked the guides against 4.5.0, using the console
+  interface and the source but not the GUI, and flagged the sentences above. Reconnecting to a batch run worked after moving
+  both the results and the test suite. Emily then settled
+  most of the flagged sentences. She confirms that approving after "Reconnect..." in the GUI works as the guide describes. An
+  agent saw approved files deleted with `texttest -con -o -reconnect <dir>`, which is a different route that the guide doesn't
+  use. Answering "a" at the console prompt after reconnecting worked. Emily then settled the
+  last two sentences, so `dynamic_gui` is done. Not committed yet. Next: `personalising_ui`.
+- **2026-12-26:** Migrated `dynamic_gui` as one reference page, and changed the two links to the old page. Compared the built page
+  with the original word by word: the differences are the corrections Emily agreed, one sentence about the old screenshot left
+  out, and small typo and punctuation fixes. The site builds, and the internal links and old anchors work. Tried `-stop`,
+  `--ignorefilters`, `save_filtered_file_stems` and `max_file_size` with 4.5.0 on a Mac, using the console interface, and they
+  behaved as described. The GUI was only checked in the source. Next: Emily's review, then `personalising_ui`.
 - **2026-12-26:** Emily edited `static_gui.md` and `test_selection.md` again, which settles all the sentences flagged from
   `static_gui`. She asked for a how-to guide about selecting a few tests for a feature: added as a gap for a human author.
   Added links to the two new pages from `extra_files.md`, `file_formats.md`, `sandbox.md`, `update_test_suites.md`,

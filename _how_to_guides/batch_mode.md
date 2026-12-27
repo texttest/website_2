@@ -62,5 +62,7 @@ That file could contain something like this:
 That would select a test suite named 'commit_tests'. For more about filter files, see [selecting and filtering tests]({{ site.baseurl }}{% link _reference/test_selection.md %}#-f).
 
 ## Full documentation
+To inspect the results when tests fail in CI, see [manage failures in CI]({{ site.baseurl }}{% link _how_to_guides/failures_in_ci.md %}).
+
 There is more information about [running TextTest unattended](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html).
 

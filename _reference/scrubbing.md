@@ -161,7 +161,7 @@ Sometimes you want to create a test suite that will run on multiple operating sy
 
 To fix this, set the "home_operating_system" config file entry. This string should be one of the strings Python uses to identify operating systems, i.e. "posix" or "nt" for the platforms supported by TextTest. It defaults to "any" which means don't worry about it.
 
-If the entry is set and different from the running operating system, TextTest will perform the filter operation on all result files even if no filters are defined for them. This makes sure that all files are generated for the target platform and avoids false failures on line endings.
+If the entry is set and different from the running operating system, TextTest will perform the filter operation on all result files even if no filters are defined for them. This makes sure that all files are generated for the target platform and avoids false failures on line endings. See also [approving files for different platforms]({{ site.baseurl }}{% link _how_to_guides/platform_differences.md %}).
 
 ## <a id="floating_point_tolerance"></a>Filtering floating point differences {#relative_float_tolerance}
 
