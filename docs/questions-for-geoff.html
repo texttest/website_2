@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>TextTest docs: questions for Geoff</title>
-<meta name="claude:search" content="Nine questions for Geoff about moving the TextTest documentation from the old SourceForge site to texttest.org. Four decisions, four questions about which features still work and one suggested change to TextTest, each with background, options and what the answer affects. A plain black, white and red memo to read and reply to.">
+<meta name="claude:search" content="Seventeen questions for Geoff about moving the TextTest documentation from the old SourceForge site to texttest.org. Four decisions, four questions about which features still work, one suggested change to TextTest, and eight suggestions for making TextTest easier for AI agents to use, each with background. A plain black, white and red memo to read and reply to.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--soft:light-dark(#555,#b5b5b5);--line:light-dark(#ccc,#444);--red:light-dark(#d3002a,#ff5c74)}
@@ -21,8 +21,8 @@ section{display:grid;grid-template-columns:88px minmax(0,1fr);padding:24px 0 12p
 footer{margin-top:28px;color:var(--soft);font-size:15px}
 @media(max-width:600px){section{grid-template-columns:minmax(0,1fr);gap:10px}.n{font-size:40px}}
 </style></head><body><main>
-<header><h1>TextTest docs: nine questions for Geoff</h1>
-<p>We are moving the useful documentation from texttest.sourceforge.net to <a href="https://texttest.org/">texttest.org</a>. There are four decisions to make together, four questions about which features still work, and one suggested change to TextTest. A line or two on each is enough: reply with the question number and your answer.</p>
+<header><h1>TextTest docs: 17 questions for Geoff</h1>
+<p>We are moving the useful documentation from texttest.sourceforge.net to <a href="https://texttest.org/">texttest.org</a>. There are four decisions to make together, four questions about which features still work, and one suggested change to TextTest. Questions 10 to 17 are separate: they are an AI agent's suggestions for making TextTest easier for agents to use, and Emily would like your opinion of them. A line or two on each is enough: reply with the question number and your answer.</p>
 <p>None of this blocks the pages being moved now. Question 1 matters most, because no old page will be removed or redirected until it is settled.</p></header>
 
 <h2>Decisions</h2>
@@ -70,5 +70,45 @@ footer{margin-top:28px;color:var(--soft);font-size:15px}
 <p><b>Suggested:</b> create both scripts together with the config file, perhaps as an option in the dialog. Would you be happy with that change, and do you see any problems with it?</p>
 <p><b>Your answer decides</b> whether the instructions for writing the scripts by hand are permanent, or only needed until a new release.</p></div></section>
 
-<footer><p>Prepared on 24 December 2026 by Claude, an AI assistant, from the migration plan that Emily is working with. Statements about TextTest 4.5.0 come from reading its source code.</p></footer>
+<h2>Making TextTest easier for agents to use</h2>
+<p style="margin-top:20px">AI agents such as Claude Code now run TextTest for people. These suggestions come from an agent that used 4.5.0 to check the documentation, and from the workarounds in the <code>texttest-running-tests</code> skill. For each one: is it a good idea, does TextTest already have a way to do it, and do you see any problems?</p>
+<p>Questions 10 to 13 and 16 could also be combined in one option for agents. Would you prefer that to separate ones?</p>
+
+<section><div class="n">10</div><div><h3>Could there be a mode that never asks questions or opens windows?</h3>
+<p>Without <code>-con</code> or <code>-b</code>, TextTest starts the GUI, and an agent's command doesn't return until someone closes it. With <code>-con</code>, it asks a question for each failed test, and waits if standard input stays open. Answering <code>v</code> also opens the graphical diff tool. <code>-b</code> never asks, but can send email or write reports, depending on the project's config.</p>
+<p><b>Suggested:</b> an option such as <code>-noninteractive</code>, with console output, no questions, no windows and no batch reports or email. Should it also be the default when standard input is not a terminal?</p></div></section>
+
+<section><div class="n">11</div><div><h3>Could the console interface print the differences?</h3>
+<p>With <code>-con</code>, a failure only says <code>differences in stdout</code>. To see them you have to answer <code>v</code>, or run with <code>-keeptmp</code> and find the files in the sandbox. <code>-o</code> prints them, but approves them at the same time.</p>
+<p><b>Suggested:</b> an option to print the differences for each failed test without approving anything.</p></div></section>
+
+<section><div class="n">12</div><div><h3>Could results be written in a form a program can read, without changing the config?</h3>
+<p>The JUnit files already contain the result and the differences for each test, which is most of what an agent needs. But they need batch mode, and settings in the suite's config file.</p>
+<p><b>Suggested:</b> <code>-junit &lt;file&gt;</code> or <code>-json &lt;file&gt;</code>, which also works with <code>-con</code>. It would help to include the location of each test's sandbox.</p></div></section>
+
+<section><div class="n">13</div><div><h3>Should it be an error if no tests are selected?</h3>
+<p>If the selection matches nothing, TextTest prints "Rejected Application" on standard error and exits with 0. A typing mistake in <code>-t</code> can then look like a run where everything passed, to an agent or in CI.</p>
+<p><b>Suggested:</b> exit with a different code, or add an option that asks for that. Does anyone rely on the 0?</p></div></section>
+
+<section><div class="n">14</div><div><h3>Could results be approved from an earlier run?</h3>
+<p>An agent should show a person the differences, and then approve exactly those results. <code>-o</code> runs the tests again and approves whatever comes out, which may not be what the person saw. It also exits with 1 after approving everything.</p>
+<p>Combining it with <code>-reconnect</code> looks like the answer, but when an agent tried <code>-con -o -reconnect &lt;dir&gt;</code>, approved files were deleted. Is that a bug, or the wrong way to use it?</p>
+<p><b>Suggested:</b> a command that approves named tests from an earlier run, and can first list the files it would write or delete.</p></div></section>
+
+<section><div class="n">15</div><div><h3>Could a suite be checked without running it?</h3>
+<p><code>-s default.CountTest</code> lists the selected tests, but the name is hard to discover. A misspelt setting in the config file only gives a warning, and the run still exits with 0.</p>
+<p><b>Suggested:</b> <code>-list</code> to show the selected tests, and <code>-check</code> to look for unknown settings and missing files, and exit with an error if it finds any.</p></div></section>
+
+<section><div class="n">16</div><div><h3>Could there be an option for a separate personal folder?</h3>
+<p>Setting <code>TEXTTEST_PERSONAL_CONFIG</code> to another folder lets an agent try things without touching the user's own config, sandboxes or logs. It works, but has to be set on every command and is easy to forget. <code>-vanilla</code> sounds similar, but only stops the config from being read.</p>
+<p><b>Suggested:</b> an option such as <code>-personal &lt;dir&gt;</code>, or <code>-isolated</code> to use a temporary folder and print where it is.</p></div></section>
+
+<section><div class="n">17</div><div><h3>Would you accept these small fixes?</h3>
+<ul><li><b><code>--version</code></b> is not recognised.</li>
+<li><b><code>--help</code></b> doesn't list the ordinary options. It refers to the website instead.</li>
+<li><b><code>-t</code></b> matches part of a name, so selecting exactly one test needs <code>-t '^name$'</code>. Could there be an option for an exact name or path?</li>
+<li><b><code>logging.debug</code></b> has two <code>args</code> lines in each section, one of them commented out. Following the documentation and uncommenting it makes 4.5.0 crash with <code>DuplicateOptionError</code>, unless the other line is removed.</li>
+<li><b><code>-x</code></b> records almost nothing about running the tests unless <code>-l</code> or <code>-xs</code> is given too, because tests run in separate processes by default. Could it say so?</li></ul></div></section>
+
+<footer><p>Prepared on 24 December 2026, with questions 10 to 17 added on 29 December, by Claude, an AI assistant, from the migration plan that Emily is working with. Statements about TextTest 4.5.0 in questions 1 to 9 come from reading its source code. Most of those in questions 10 to 17 were tried on a Mac without the GUI. The descriptions of the GUI starting, of the console waiting for input and of batch reports and email come from the skill, and the one of <code>-vanilla</code> from the source code. We have not checked whether any of these are already reported on GitHub.</p></footer>
 </main></body></html>

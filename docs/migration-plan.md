@@ -8,8 +8,9 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-27: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui` and `dynamic_gui` are done. Next is `personalising_ui`.
+Status, 2026-12-29: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui` and `dynamic_gui` are done.
+`troubleshooting` is waiting for Emily's review. `personalising_ui` is postponed until it can be done on a machine with the GUI.
 
 ## Rules
 
@@ -152,13 +153,13 @@ read the page and confirm the destination before starting.
 | `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | done | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. The link to the old site for the personalising page needs changing when that is migrated. Sentences below |
 | `static_gui` | full | 2 | Reference: `_reference/static_gui.md`, `_reference/test_selection.md` (the "Selection" tab, filters and filter files) | done | Split because the filters also work on the command line and in batch mode. Uses our existing screenshot instead of the old one. `run_dependent_text` changed to `scrubbers`. Sentences below |
 | `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table, batch mode email and versions need changing when those are migrated. Sentences below |
-| `personalising_ui` | headings | 2 | Reference; merge with `configure_editor.md` | todo | |
+| `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
 | `automatic_failure_interpretation` | headings | 2 | How-to: known bugs. Reference: `knownbugs` format | todo | Check whether the Bugzilla and Trac sections still work |
 | `versions_and_version_control` | part | 2 | Reference | todo | Mentions Bazaar and CVS |
 | `measuring_system_resource_usage` | headings | 2 | How-to and reference | todo | |
 | `running_tests_in_parallel` | part | 2 | How-to: one machine. Reference: grid engines | todo | First section answers the open question in `run_tests_sequentially.md`. The EC2 section uses `boto` and `easy_install`, and the 4.5.0 code still imports `boto` (not `boto3`): ask Geoff if it still works |
-| `troubleshooting` | full | 2 | How-to | todo | |
+| `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | review | The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below: **step 3 makes 4.5.0 crash, so settle that before publishing** |
 | `running_tests_remotely` | full | 2 | How-to | todo | Says the default is `rsh`, but in 4.5.0 it is `ssh` |
 | `faking_it_with_texttest` | full | 4 | How-to, with CaptureMock | todo | `testcustomize.py` section is useful |
 | `writing_a_config_module` | part | 4 | Reference | todo | Says itself that it is incomplete |
@@ -178,6 +179,26 @@ read the page and confirm the destination before starting.
 - "Creating a Test" and "Running a Test" were not migrated, since `hello_world.md` covers them.
 - `hello_world.md` only got corrections, and is shorter than before.
 - Emily added the section "TextTest starter script", and a paragraph about keeping all tests in a central folder.
+
+**Notes for `personalising_ui`.** Read on 2026-12-28 and compared with the 4.5.0 source, but nothing was tried in the GUI. The
+4.5 and trunk versions are the same. Keep the old anchors, and change the links to it in `file_formats.md`, `interfaces.md`,
+`test_suites.md`, `configure_editor.md` and `troubleshooting.md`.
+
+Probably outdated:
+
+- Shortcuts: the shortcut bar is switched off in the code (`ShortcutBarGUI` in `controller.py`) until StoryText is ported.
+  `USECASE_HOME` is now `STORYTEXT_HOME`. The section about the four "bars" also mentions it. Suggested: leave the shortcuts
+  section out, and ask Geoff whether they are coming back.
+- GTK widgets: 4.5.0 uses GTK 3, where `.gtkrc-2.0` files probably have no effect. The PyGTK link is dead. Suggested: leave out.
+- Toolbar XML files are read from the `etc` subdirectory of the personal configuration directory, not the directory itself.
+  The example `cvs_gui-static.xml` looks out of date: the file in 4.5.0 is `cvs.xml`.
+- Default values: "Show differences where present" was not found in the source.
+- Quitting: the source sends SIGTERM and then SIGKILL, not SIGINT first.
+- Keyboard accelerators: "recognised by RGB files" looks copied from the section about colours.
+
+To try in the GUI: `.gtkrc-2.0`, a toolbar XML file, `gui_entry_overrides`, `gui_entry_options`, entry completion,
+`static_collapse_suites`, `hide_gui_element`, `window_size`, `test_colours`, `file_colours`, `gui_accelerators` and
+`query_kill_processes`.
 
 **Course exercises.** The files are in `files/texttest_course.zip`, with solutions in
 `texttest_course_solutions.zip`. Before migrating, run each exercise with TextTest 4.5 and move the files to a
@@ -305,6 +326,12 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `make_a_release_version.md`, "Storing a version" | "select all the relevant test cases and then "Approve As..."" | According to the 4.5.0 source, only failed tests can be approved, and by default only the files that differ. If the tests pass at release time there is nothing to store. The dialog can instead back up the old results under a version name when they are replaced later | done: Emily rewrote it to store the old approved files under a version name |
 | `make_a_release_version.md`, "Updating all tests..." | "the Approve button should update the files for that version too" | According to the 4.5.0 source, "Approve" overwrites the file that was compared. If the test has no file for that version, this is the shared file. "Approve As..." with the version avoids that | done: Emily added that version files must already exist |
 | `make_a_release_version.md` | - | Dots separate versions, so a name like `1.0` means versions `1` and `0`. In a test with 4.5.0, `-v 0.1` used `stdout.app.1.0`. Advise against dots in names? | done: Emily added a warning |
+| `troubleshooting`, step 3 | "uncomment both a line like "#level=INFO" and a line like "#args=(...)"" | Doing exactly this makes 4.5.0 crash with `DuplicateOptionError`, because each section already has the line `args=(os.devnull, 'a')`. That line must be removed or commented out as well. Tried on Python 3.14 | open: still on the page, needs a human correction before publishing |
+| `troubleshooting`, step 2 | "from the texttest release directory (under source/log)" | In an installed 4.5.0 the file is in `texttestlib/log`, inside Python's `site-packages` | open: still on the page |
+| `troubleshooting`, step 5 | "If you are set up to run tests in parallel via a grid..." | 4.5.0 runs tests in separate processes by default, also without a grid. With only `-x`, the "run test" log was empty. It needed `-l` or `-xs` as well, so this advice applies to everyone | open: still on the page |
+| `troubleshooting`, "Advanced logging configuration" | "copy them to your personal configuration directory" | They must go in its `log` subdirectory. A `logging.console` file directly in the personal configuration directory was ignored | open: still on the page |
+| `troubleshooting`, "Getting a Python stack out..." | "Unfortunately Python doesn't have a native way to do this" | Python has had `faulthandler` since 3.3. SIGQUIT works as described in 4.5.0 | open: still on the page |
+| `troubleshooting`, "If you're still stuck..." | "It's time to mail the TextTest mailing list at sourceforge. We should be able to respond within a day or so." | Is this still the best place, or should it be GitHub issues? | open: still on the page |
 
 ### Background for the console section
 
@@ -395,19 +422,31 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Continue phase 2 with `personalising_ui`. Merge it with `configure_editor.md`.
-2. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
+1. Emily: review `_how_to_guides/troubleshooting.md` and settle its flagged sentences. Step 3 must be corrected before the page is
+   published. The page has temporary notes marked `[CHECK: ...]` for the review. Remove them all before
+   pushing.
+2. Continue phase 2 with the next `todo` page that doesn't need the GUI, for example `running_tests_in_parallel`.
+3. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
+4. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
-3. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
+5. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
    hold up phase 2. See "Background for the console section".
-4. Settle the open decisions with Geoff. The questions to send him are in
+6. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
-5. Emily: make the screenshots listed under "Screenshots to update", when convenient.
+7. Emily: make the screenshots listed under "Screenshots to update", when convenient.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-29:** Emily postponed `personalising_ui` until it can be done on a machine with the GUI. Its notes are under "Page
+  status". Migrated `troubleshooting` as a how-to guide instead. Compared the built page
+  with the original word by word: the only differences are typo and punctuation fixes. The site builds, and the links and old
+  anchors work. Tried `-x`, `-xr`, `-xw`, `-xs`, `-l`, the four suggested log
+  categories, `logging.console` and SIGQUIT with 4.5.0 on a Mac, using the console interface. The grid was not tried, and the GUI
+  labels were only checked in the source. Next: Emily's review.
+- **2026-12-29:** Wrote `docs/texttest-for-agents.md`, with suggestions for making TextTest easier for agents to use, and added them as
+  questions 10 to 17 for Geoff. Next: Emily sends the questions to Geoff.
 - **2026-12-27:** Emily edited `dynamic_gui.md` and wrote four how-to guides: `failures_in_ci.md`, `make_a_release_version.md`,
   `platform_differences.md` and `test_subset.md`. Added links between them and the related pages, and fixed typos, a heading
   level and a file name pattern that was invisible on the built page. Checked the guides against 4.5.0, using the console
