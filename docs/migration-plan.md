@@ -326,12 +326,12 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `make_a_release_version.md`, "Storing a version" | "select all the relevant test cases and then "Approve As..."" | According to the 4.5.0 source, only failed tests can be approved, and by default only the files that differ. If the tests pass at release time there is nothing to store. The dialog can instead back up the old results under a version name when they are replaced later | done: Emily rewrote it to store the old approved files under a version name |
 | `make_a_release_version.md`, "Updating all tests..." | "the Approve button should update the files for that version too" | According to the 4.5.0 source, "Approve" overwrites the file that was compared. If the test has no file for that version, this is the shared file. "Approve As..." with the version avoids that | done: Emily added that version files must already exist |
 | `make_a_release_version.md` | - | Dots separate versions, so a name like `1.0` means versions `1` and `0`. In a test with 4.5.0, `-v 0.1` used `stdout.app.1.0`. Advise against dots in names? | done: Emily added a warning |
-| `troubleshooting`, step 3 | "uncomment both a line like "#level=INFO" and a line like "#args=(...)"" | Doing exactly this makes 4.5.0 crash with `DuplicateOptionError`, because each section already has the line `args=(os.devnull, 'a')`. That line must be removed or commented out as well. Tried on Python 3.14 | open: still on the page, needs a human correction before publishing |
-| `troubleshooting`, step 2 | "from the texttest release directory (under source/log)" | In an installed 4.5.0 the file is in `texttestlib/log`, inside Python's `site-packages` | open: still on the page |
-| `troubleshooting`, step 5 | "If you are set up to run tests in parallel via a grid..." | 4.5.0 runs tests in separate processes by default, also without a grid. With only `-x`, the "run test" log was empty. It needed `-l` or `-xs` as well, so this advice applies to everyone | open: still on the page |
-| `troubleshooting`, "Advanced logging configuration" | "copy them to your personal configuration directory" | They must go in its `log` subdirectory. A `logging.console` file directly in the personal configuration directory was ignored | open: still on the page |
-| `troubleshooting`, "Getting a Python stack out..." | "Unfortunately Python doesn't have a native way to do this" | Python has had `faulthandler` since 3.3. SIGQUIT works as described in 4.5.0 | open: still on the page |
-| `troubleshooting`, "If you're still stuck..." | "It's time to mail the TextTest mailing list at sourceforge. We should be able to respond within a day or so." | Is this still the best place, or should it be GitHub issues? | open: still on the page |
+| `troubleshooting`, step 3 | "uncomment both a line like "#level=INFO" and a line like "#args=(...)"" | Doing exactly this makes 4.5.0 crash with `DuplicateOptionError`, because each section already has the line `args=(os.devnull, 'a')`. That line must be removed or commented out as well. Tried on Python 3.14 | open: Emily added removing the `args=(os.devnull, 'a')` line. It must be the one in the section being enabled: with 4.5.0, removing only the first one in the file, or all 58, still crashes |
+| `troubleshooting`, step 2 | "from the texttest release directory (under source/log)" | In an installed 4.5.0 the file is in `texttestlib/log`, inside Python's `site-packages` | done: corrected by Emily |
+| `troubleshooting`, step 5 | "If you are set up to run tests in parallel via a grid..." | 4.5.0 runs tests in separate processes by default, also without a grid. With only `-x`, the "run test" log was empty. It needed `-l` or `-xs` as well, so this advice applies to everyone | done: Emily reworded it |
+| `troubleshooting`, "Advanced logging configuration" | "copy them to your personal configuration directory" | They must go in its `log` subdirectory. A `logging.console` file directly in the personal configuration directory was ignored | done: corrected by Emily |
+| `troubleshooting`, "Getting a Python stack out..." | "Unfortunately Python doesn't have a native way to do this" | Python has had `faulthandler` since 3.3. SIGQUIT works as described in 4.5.0 | open: Emily reworded it, but `faulthandler` can't be triggered from outside a hanging process on Windows (`register()` is not available there). The suggestion of `faulthandler` was an agent's mistake |
+| `troubleshooting`, "If you're still stuck..." | "It's time to mail the TextTest mailing list at sourceforge. We should be able to respond within a day or so." | Is this still the best place, or should it be GitHub issues? | done: Emily is keeping the mailing list |
 
 ### Background for the console section
 
@@ -423,8 +423,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 ## Next steps
 
 1. Emily: review `_how_to_guides/troubleshooting.md` and settle its flagged sentences. Step 3 must be corrected before the page is
-   published. The page has temporary notes marked `[CHECK: ...]` for the review. Remove them all before
-   pushing.
+   published. Two are still open.
 2. Continue phase 2 with the next `todo` page that doesn't need the GUI, for example `running_tests_in_parallel`.
 3. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
 4. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
