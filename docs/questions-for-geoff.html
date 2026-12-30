@@ -48,15 +48,15 @@ footer{margin-top:28px;color:var(--soft);font-size:15px}
 
 <section><div class="n">5</div><div><h3>Does running tests on Amazon EC2 still work?</h3>
 <p>The page tells people to install <code>boto</code> with <code>easy_install</code>. The code in 4.5.0 (<code>ec2cloud.py</code>) still imports <code>boto</code>, the old library that <code>boto3</code> replaced. We have not tried running it.</p>
-<p><b>Your answer decides</b> whether we move this section, or leave it out.</p></div></section>
+<p><b>Answered on 30 December 2026:</b> Nobody knows whether it still works. The section has moved to a page of its own, for Emily to review.</p></div></section>
 
 <section><div class="n">6</div><div><h3>Are grid engines and remote execution still in use?</h3>
 <p>TextTest 4.5.0 still has code for SGE, LSF and Condor, and for running tests on another machine. Do you know of anyone using them, and which ones?</p>
-<p><b>Your answer decides</b> how much of this documentation we move, and whether it is worth writing an agentic skill for it.</p></div></section>
+<p><b>Answered on 30 December 2026:</b> Yes, both are still in use, though we are not sure about SGE. Support for HashiCorp Nomad was added recently. This documentation will be moved.</p></div></section>
 
 <section><div class="n">7</div><div><h3>Do the older integrations still work?</h3>
 <p>The documentation covers linking known bugs to Bugzilla and Trac, and version control with CVS and Bazaar. The code for all four is still in 4.5.0, but we have not tested it.</p>
-<p><b>Your answer decides</b> which of them stay in the new documentation.</p></div></section>
+<p><b>Answered on 30 December 2026:</b> All of them have self-tests. Trac is still in use, so it stays. Nobody has used Bugzilla, CVS or Bazaar for years, so they are left out.</p></div></section>
 
 <section><div class="n">8</div><div><h3>How should people report problems with floating point filtering?</h3>
 <p>The old page says that if you see unexpected behaviour, you should compare the files using <code>texttest/lib/default/fpdiff.py</code> as a command line tool, and report the results to the TextTest mailing list. In 4.5.0 <code>fpdiff.py</code> can no longer be run as a command, so we left that sentence out of the new page.</p>

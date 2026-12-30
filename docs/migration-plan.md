@@ -8,9 +8,9 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-29: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui` and `dynamic_gui` are done.
-`troubleshooting` is waiting for Emily's review. `personalising_ui` is postponed until it can be done on a machine with the GUI.
+Status, 2026-12-30: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui`, `dynamic_gui`, `troubleshooting` and
+`running_tests_in_parallel` are done. `personalising_ui` is postponed until it can be done on a machine with the GUI.
 
 ## Rules
 
@@ -38,6 +38,9 @@ Status, 2026-12-29: phase 0 is finished. Phase 1 is finished: `file_formats` (th
 | 2026-12-24 | StoryText pages stay on the old site, with one link from this site |
 | 2026-12-24 | `hello_world.md` must not get longer or more complicated. Correct what is misleading or out of date; more detailed information goes on another page |
 | 2026-12-24 | Emily will make new screenshots later, as a separate step. Agents list them under "Screenshots to update" |
+| 2026-12-30 | Grid engines and remote execution are still in use, so their documentation moves. Nobody is sure whether SGE is still used |
+| 2026-12-30 | Nobody knows whether Amazon EC2 still works. Emily first left its documentation on the old site, then asked for it on a page of its own, to review |
+| 2026-12-30 | Drop the documentation for Bugzilla, CVS and Bazaar: nobody has used them for years. Keep Trac, which is still active. All of them have self-tests |
 
 ### Open decisions
 
@@ -155,11 +158,11 @@ read the page and confirm the destination before starting.
 | `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table, batch mode email and versions need changing when those are migrated. Sentences below |
 | `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
-| `automatic_failure_interpretation` | headings | 2 | How-to: known bugs. Reference: `knownbugs` format | todo | Check whether the Bugzilla and Trac sections still work |
-| `versions_and_version_control` | part | 2 | Reference | todo | Mentions Bazaar and CVS |
+| `automatic_failure_interpretation` | headings | 2 | How-to: known bugs. Reference: `knownbugs` format | todo | Leave out Bugzilla, keep Trac (decided 2026-12-30) |
+| `versions_and_version_control` | part | 2 | Reference | todo | Leave out Bazaar and CVS (decided 2026-12-30) |
 | `measuring_system_resource_usage` | headings | 2 | How-to and reference | todo | |
-| `running_tests_in_parallel` | part | 2 | How-to: one machine. Reference: grid engines | todo | First section answers the open question in `run_tests_sequentially.md`. The EC2 section uses `boto` and `easy_install`, and the 4.5.0 code still imports `boto` (not `boto3`): ask Geoff if it still works |
-| `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | review | The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below: **step 3 makes 4.5.0 crash, so settle that before publishing** |
+| `running_tests_in_parallel` | full | 2 | How-to: first section merged into `_how_to_guides/run_tests_sequentially.md`. Reference: `_reference/grid_engines.md` and `_reference/ec2_cloud.md` | done | The 4.5 and trunk versions are the same. The EC2 sections and the cloud screenshot are on their own page. Edited by Emily. The anchors `-l` and `queue_system_max_capacity` are in the how-to. Nomad is missing: see the gaps. Sentences below |
+| `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | done | Edited by Emily. The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below |
 | `running_tests_remotely` | full | 2 | How-to | todo | Says the default is `rsh`, but in 4.5.0 it is `ssh` |
 | `faking_it_with_texttest` | full | 4 | How-to, with CaptureMock | todo | `testcustomize.py` section is useful |
 | `writing_a_config_module` | part | 4 | Reference | todo | Says itself that it is incomplete |
@@ -252,6 +255,7 @@ Don't write these with AI. Until a human does, link to the skill, labelled as AI
 | `install_amazon_linux.md` covers Amazon Linux 2 and older package versions. Update or remove? | - | open |
 | Approving results in the console interface: rewrite "The Console Interface" from `interfaces.md` as a section in `texttest_cli.md`, since Emily finds it hard to understand. See "Background for the console section" below | - | open: Emily will write it later. `interfaces.md` stays as it is until then |
 | How-to guide: setting up a small selection of test cases to run while working on a certain feature. It should link to the reference page `_reference/test_selection.md`, and that page should link back | `texttest-running-tests` | done: Emily wrote `_how_to_guides/test_subset.md`. Linked both ways |
+| Running tests on HashiCorp Nomad (`queue_system_module:nomad`), in `_reference/grid_engines.md`. Merged into TextTest on 2026-11-24, but not in the installed 4.5.0. The comment at the top of `texttestlib/queuesystem/nomad.py` describes it: node pools as queues, resources as job constraints, `NOMAD_ADDR` and `NOMAD_TOKEN`, and known limitations. Written by Jesper Morelli Hansen, who may be the right person to ask. Say which release it needs | - | open |
 
 Add outdated facts found during migration here, naming the page and the sentence.
 
@@ -326,12 +330,29 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `make_a_release_version.md`, "Storing a version" | "select all the relevant test cases and then "Approve As..."" | According to the 4.5.0 source, only failed tests can be approved, and by default only the files that differ. If the tests pass at release time there is nothing to store. The dialog can instead back up the old results under a version name when they are replaced later | done: Emily rewrote it to store the old approved files under a version name |
 | `make_a_release_version.md`, "Updating all tests..." | "the Approve button should update the files for that version too" | According to the 4.5.0 source, "Approve" overwrites the file that was compared. If the test has no file for that version, this is the shared file. "Approve As..." with the version avoids that | done: Emily added that version files must already exist |
 | `make_a_release_version.md` | - | Dots separate versions, so a name like `1.0` means versions `1` and `0`. In a test with 4.5.0, `-v 0.1` used `stdout.app.1.0`. Advise against dots in names? | done: Emily added a warning |
-| `troubleshooting`, step 3 | "uncomment both a line like "#level=INFO" and a line like "#args=(...)"" | Doing exactly this makes 4.5.0 crash with `DuplicateOptionError`, because each section already has the line `args=(os.devnull, 'a')`. That line must be removed or commented out as well. Tried on Python 3.14 | open: Emily added removing the `args=(os.devnull, 'a')` line. It must be the one in the section being enabled: with 4.5.0, removing only the first one in the file, or all 58, still crashes |
+| `troubleshooting`, step 3 | "uncomment both a line like "#level=INFO" and a line like "#args=(...)"" | Doing exactly this makes 4.5.0 crash with `DuplicateOptionError`, because each section already has the line `args=(os.devnull, 'a')`. That line must be removed or commented out as well. Tried on Python 3.14 | done: Emily added removing the line in the section being enabled. Tried with 4.5.0 for "run test", and the log is written |
 | `troubleshooting`, step 2 | "from the texttest release directory (under source/log)" | In an installed 4.5.0 the file is in `texttestlib/log`, inside Python's `site-packages` | done: corrected by Emily |
 | `troubleshooting`, step 5 | "If you are set up to run tests in parallel via a grid..." | 4.5.0 runs tests in separate processes by default, also without a grid. With only `-x`, the "run test" log was empty. It needed `-l` or `-xs` as well, so this advice applies to everyone | done: Emily reworded it |
 | `troubleshooting`, "Advanced logging configuration" | "copy them to your personal configuration directory" | They must go in its `log` subdirectory. A `logging.console` file directly in the personal configuration directory was ignored | done: corrected by Emily |
-| `troubleshooting`, "Getting a Python stack out..." | "Unfortunately Python doesn't have a native way to do this" | Python has had `faulthandler` since 3.3. SIGQUIT works as described in 4.5.0 | open: Emily reworded it, but `faulthandler` can't be triggered from outside a hanging process on Windows (`register()` is not available there). The suggestion of `faulthandler` was an agent's mistake |
+| `troubleshooting`, "Getting a Python stack out..." | "Unfortunately Python doesn't have a native way to do this" | Python has had `faulthandler` since 3.3. SIGQUIT works as described in 4.5.0 | done: Emily reworded it to "On Windows it's not so easy". `faulthandler` can't be triggered from outside a hanging process on Windows (`register()` is not available there). The suggestion of `faulthandler` was an agent's mistake |
 | `troubleshooting`, "If you're still stuck..." | "It's time to mail the TextTest mailing list at sourceforge. We should be able to respond within a day or so." | Is this still the best place, or should it be GitHub issues? | done: Emily is keeping the mailing list |
+| `run_tests_sequentially.md`, "Solution 2" | "Why this works is a little obscure to me." | The migrated section now explains it | done: approved by Emily |
+| `running_tests_in_parallel`, "On a single machine" | "Unlike the default configuration, the tests will not naturally finish in order." | "The default configuration" means `config_module:default`, which is not what you get by default on a multicore machine | done: Emily reworded it |
+| `running_tests_in_parallel`, "Using a Grid Engine" | "Three implementations of this are provided", and 'to "SGE", "LSF", or "condor"' | Nomad makes four, once it is released | done: Emily rewrote it as a list, with Nomad |
+| `running_tests_in_parallel`, "Using a Grid Engine" | "Acquiring machines and setting up NFS and the grid engine may be quite a large task though... it's probably a good idea to look into using a cloud instead" | Recommends the cloud, which may not work any more | done: Emily is keeping it, although `ec2_cloud.md` says that the cloud setup is unused and very out of date |
+| `running_tests_in_parallel`, "Using a Grid Engine" | Link to SGE | The site is gone. The link now goes to a copy at web.archive.org from 2021. The LSF and HTCondor links go to their current pages. Is there a better page for SGE? | done: Emily removed the link |
+| `running_tests_in_parallel`, "Multiple machines" | "There are two basic setups here", "new in TextTest 3.27", and later mentions of the cloud | Presents the cloud as an equal choice | done: Emily reworded it, and says on `ec2_cloud.md` that the cloud setup is out of date |
+| `running_tests_in_parallel`, "General usage patterns" | '"-l 2" to "If enough tests"' | On the command line in 4.5.0, `-l 2` submitted a single test although `queue_system_min_test_count` was 3. According to the source, it needs the number of tests, which only the static GUI passes on | text stays, decided by Emily. Possibly a bug in TextTest, not reported yet |
+| `running_tests_in_parallel`, "Additional configuration for the slave process" | 'which defaults to just running "texttest.py"' | In 4.5.0 the default is the same program as the master was started with | done: corrected by Emily |
+| `running_tests_in_parallel`, "Additional configuration for the slave process" | "From TextTest 3.23 enabling self-diagnostics...", "It is no longer automatically inferred", and "since TextTest 3.27 the recommended way" | Old version references | done: Emily removed the versions |
+| `running_tests_in_parallel`, "Batch Mode with a grid engine", and "Using a grid engine when..." | "Both grid engines" | Means SGE and LSF, but there are more | done: Emily reworded both |
+| `running_tests_in_parallel`, "CPULIMIT, RUNLIMIT..." | "if you aren't going to get tests spuriously failing" | Hard to follow. It ended with a colon and nothing after it, which is now a full stop | done: Emily reworded it |
+| `running_tests_in_parallel`, EC2 sections (now `ec2_cloud.md`) | The whole page | TextTest needs `boto`, which can't be imported with Python 3.12 or 3.14. It could with 3.9 and 3.11. Nothing else was tried. Say so, or don't publish the page? | done: Emily wrote an introduction saying that it is unused and out of date |
+| `running_tests_in_parallel`, EC2 sections (now `ec2_cloud.md`) | "easy_install boto", and "sudo easy_install texttest" | `easy_install` is obsolete | done: Emily removed it |
+| `running_tests_in_parallel`, EC2 sections (now `ec2_cloud.md`) | "EC2 charges every time an instance is stopped and started" | Probably outdated. Not checked | done: Emily reworded it |
+| `grid_engines.md`, "Using a Grid Engine" (new text) | "Nomad is only recently added" | The installed 4.5.0 crashes with `ModuleNotFoundError` for `queue_system_module:nomad`. Say that it needs a later release? | done: Emily reworded it, without naming a release. Add that with the Nomad documentation |
+| `grid_engines.md`, "Using a Grid Engine" (new text) | "HTCondor is newer" | Condor dates from the 1980s, before SGE. Perhaps the TextTest support is what is newer? | done: Emily removed it |
+| `grid_engines.md`, "Batch Mode with a grid engine" (new text) | "All grid engines can be set up to send this signal" | The original only said this about SGE and LSF. Not checked for HTCondor or Nomad | done: Emily changed it to "Many" |
 
 ### Background for the console section
 
@@ -392,6 +413,7 @@ TextTest 4.5, and don't hold up a page because of one. Save new files under the 
 | 2 | `texttest_complete_smoke_test.png` | `hello_world.md`, `static_gui.md` | Same | Static GUI with `smoke` selected and both approved files listed | todo |
 | 2 | New file, for example `texttest_status_groups.png` | `dynamic_gui.md`, "The Status tab and grouping similar failures" | There is no screenshot of the Status tab with failures. The old site has one, but it has "Save" instead of "Approve" | Dynamic GUI, "Status" tab, during or after a run with several tests: some succeeded, and at least two failed with the same difference, so that "Group 1" is shown. All categories visible | todo |
 | 3 | `texttest_empty_config_tab.png` | `hello_world.md` | Shows "Personal Files", which a new user won't have | "Config" tab with only `config.hello`. The text no longer mentions them | todo |
+| 3 | `texttest_running_in_cloud.png` | `ec2_cloud.md` | Old GUI, with a "Bazaar" menu. Needs a working EC2 setup, so only worth replacing if the page is kept | Dynamic GUI during a run in the cloud | todo |
 
 Priority 1 is out of date, 2 doesn't match the text, and 3 is optional. The other three screenshots in `hello_world.md`
 (`texttest_empty.png`, `texttest_select_root_test_suite.png` and `texttest_add_test.png`) are from 2021, but their tabs,
@@ -404,7 +426,7 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 - **Evaluating TextTest:** look at a project and judge whether TextTest suits it, and which interface to test first.
 - **Troubleshooting TextTest:** diagnose TextTest itself with its internal logging (`-x`). A search found no skill
   that covers this.
-- **Grid and remote execution:** only if Geoff confirms that these features are still in use.
+- **Grid and remote execution:** these features are still in use (confirmed 2026-12-30).
 
 ## Migrating a page
 
@@ -422,22 +444,40 @@ Ideas for the skills repository, not commitments. Check the existing skills for 
 
 ## Next steps
 
-1. Emily: review `_how_to_guides/troubleshooting.md` and settle its flagged sentences. Step 3 must be corrected before the page is
-   published. Two are still open.
-2. Continue phase 2 with the next `todo` page that doesn't need the GUI, for example `running_tests_in_parallel`.
-3. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
-4. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
+1. Continue phase 2 with the next `todo` page that doesn't need the GUI, for example `measuring_system_resource_usage`.
+2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
+3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
-5. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
+4. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
    hold up phase 2. See "Background for the console section".
-6. Settle the open decisions with Geoff. The questions to send him are in
+5. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
+6. Human: write the documentation for Nomad in `_reference/grid_engines.md`. See "Gaps for a human author".
 7. Emily: make the screenshots listed under "Screenshots to update", when convenient.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next.
 
+- **2026-12-30:** Emily made her final edits and approved the three pages, so `running_tests_in_parallel` is done. Not committed yet.
+  Next: `measuring_system_resource_usage`.
+- **2026-12-30:** Emily edited the three pages from `running_tests_in_parallel` and settled most of the flagged sentences. Fixed typos,
+  removed the last `[CHECK: ...]` note and made the page title match the heading. The site builds, and all links and anchors on the three
+  pages work. Next: five sentences still open, then `measuring_system_resource_usage`.
+- **2026-12-30:** Emily asked for the EC2 sections on their own page, `_reference/ec2_cloud.md`, and for the paragraph recommending the cloud
+  to be put back in `grid_engines.md`. Added `[CHECK: ...]` notes to the three pages from `running_tests_in_parallel` for her review.
+  Next: Emily's review.
+- **2026-12-30:** `troubleshooting` is done: Emily settled its last sentences, and the corrected step 3 works with 4.5.0. Migrated the
+  single-machine section of `running_tests_in_parallel` into `run_tests_sequentially.md`. The sentence about `config_module:default` was not
+  copied, since "Solution 2" covers it, and one linking sentence was added. Tried the default, `-l`, `config_module:default` and
+  `queue_system_max_capacity` with 4.5.0 on a Mac with 10 cores, using the console interface, and all behaved as described. The
+  checkbox was only checked in the source. The site builds. Next: Emily's review.
+- **2026-12-30:** Questions 5, 6 and 7 for Geoff are answered: see "Decisions". Migrated the rest of `running_tests_in_parallel` as
+  `_reference/grid_engines.md`, without the EC2 sections. Compared the built page with the original word by word: the differences are the
+  parts left out, two linking sentences, and small typo and punctuation fixes. The batch mode link went to the wrong page, and now goes to
+  `batch_mode.md`. There was no grid to test with. Instead, a fake `qsub` that ran the jobs locally was used with 4.5.0 to try resources,
+  queues, submit arguments, environment variables, processes, `-perf`, `-l 1` and the proxy, and they behaved as described. LSF, HTCondor,
+  signals and the GUI were not tried. Added Nomad as a gap for a human author. Next: Emily's review.
 - **2026-12-29:** Emily postponed `personalising_ui` until it can be done on a machine with the GUI. Its notes are under "Page
   status". Migrated `troubleshooting` as a how-to guide instead. Compared the built page
   with the original word by word: the only differences are typo and punctuation fixes. The site builds, and the links and old
