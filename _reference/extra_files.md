@@ -141,3 +141,5 @@ The severity has two effects on how TextTest behaves:
 As an example, the test below has failed in "performance", which is a severity 2 file. If the text on standard output had also been different, the whole line on the left would be red and the details would report "stdout different(+)".
 
 ![TextTest dynamic GUI](/assets/images/screenshots/texttest_performance_severity.png#texttest_screenshot)
+
+For more about comparing performance, see [Measuring system resource usage]({{ site.baseurl }}{% link _reference/system_resource_usage.md %}).
