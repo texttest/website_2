@@ -30,7 +30,7 @@ Once you are happy with these, press "Run" (on the toolbar or in one of the abov
 
 ## Refreshing the test suite from files
 
-It's fairly common that the files in a test suite get changed outside of the static GUI, for example if they are version-controlled and you update them. As they are all plain text it is also easy to edit them in a text editor independently of the GUI. There is therefore a "refresh" action in the Actions menu, which will re-read the whole test suite, including the config file settings, from the files. It doesn't take account of which tests are selected so it isn't possible to refresh just individual tests.
+It's fairly common that the files in a test suite get changed outside of the static GUI, for example if they are [version-controlled]({{ site.baseurl }}{% link _reference/version_control.md %}) and you update them. As they are all plain text it is also easy to edit them in a text editor independently of the GUI. There is therefore a "refresh" action in the Actions menu, which will re-read the whole test suite, including the config file settings, from the files. It doesn't take account of which tests are selected so it isn't possible to refresh just individual tests.
 
 ## <a id="sort_test_suites_recursively"></a>Sorting the test suites
 

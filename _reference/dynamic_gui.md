@@ -98,7 +98,7 @@ You can also overwrite all the files, even if they were regarded as the same, vi
 
 ## Approving versions
 
-If you select "Approve As...", you get a dialog up with further configuration options for what files to save for future comparison. You can configure which version the results are stored as (look [here](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=versions_and_version_control.html) for a description of versions).
+If you select "Approve As...", you get a dialog up with further configuration options for what files to save for future comparison. You can configure which version the results are stored as (look [here]({{ site.baseurl }}{% link _reference/versions.md %}) for a description of versions).
 
 By default, they will overwrite whatever file they have compared with, irrespective of what version markers it has, and will not have any version suffix if they are new files. This is signified by the default "&lt;existing version&gt;" option, and is also the behaviour of "Approve". There is also the special option "&lt;full version&gt;" which will store the tests with whatever version they were run with.
 

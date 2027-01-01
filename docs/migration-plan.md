@@ -10,7 +10,7 @@ tables and the progress log.**
 
 Status, 2027-01-01: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
 `about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui`, `dynamic_gui`, `troubleshooting`,
-`running_tests_in_parallel`, `measuring_system_resource_usage` and `automatic_failure_interpretation` are done. `personalising_ui` is postponed until it can be done on a machine with the GUI.
+`running_tests_in_parallel`, `measuring_system_resource_usage` and `automatic_failure_interpretation` are done, and `versions_and_version_control` is waiting for review. `personalising_ui` is postponed until it can be done on a machine with the GUI.
 
 ## Rules
 
@@ -156,11 +156,11 @@ read the page and confirm the destination before starting.
 | `getting_started` | full | 1 | Merge into `_tutorials/configure_new_system_under_test.md`. Corrections only in `hello_world.md` | done | Edited by Emily. See "How `getting_started` was split" below |
 | `guide_to_texttest_ui` | full | 2 | Reference: `_reference/interfaces.md` | done | `texttest_cli.md` kept as the short introduction to the console, and linked both ways. The link to the old site for the personalising page needs changing when that is migrated. Sentences below |
 | `static_gui` | full | 2 | Reference: `_reference/static_gui.md`, `_reference/test_selection.md` (the "Selection" tab, filters and filter files) | done | Split because the filters also work on the command line and in batch mode. Uses our existing screenshot instead of the old one. `run_dependent_text` changed to `scrubbers`. Sentences below |
-| `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table, batch mode email and versions need changing when those are migrated. Sentences below |
+| `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table and batch mode email need changing when those are migrated. Sentences below |
 | `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
 | `automatic_failure_interpretation` | full | 2 | How-to: `_how_to_guides/known_bugs.md` (the dialog, reruns, finding reported bugs). Reference: `_reference/automatic_failure_interpretation.md` (core files, bug systems, file format, advanced settings) | done | Edited by Emily. The 4.5 and trunk versions are the same. Bugzilla left out, including the general example for `bug_system_location`, which used it. The link about site-specific config files needs changing when `personalising_ui` is migrated. Sentences below |
-| `versions_and_version_control` | part | 2 | Reference | todo | Leave out Bazaar and CVS (decided 2026-12-30) |
+| `versions_and_version_control` | full | 2 | Reference: `_reference/versions.md`, `_reference/checkouts.md` and `_reference/version_control.md` (the Git and Mercurial integration). How-to: `_how_to_guides/flaky_tests.md` (`-cp`), written by Emily | review | Split because versions and checkouts are separate topics. The 4.5 and trunk versions are the same. Bazaar and CVS left out. The link to the old site about batch mode needs changing when `running_texttest_unattended` is migrated. Sentences below |
 | `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | done | Kept as one page, since the steps and settings are interwoven. The 4.5 and trunk versions are the same. `run_dependent_text` changed to `scrubbers`. Uses the screenshot already in `extra_files.md`, which is the same image. Emily wrote the how-to guide `catch_slowdowns.md`. Links to the old site for the config table and batch mode need changing when those are migrated. Sentences below |
 | `running_tests_in_parallel` | full | 2 | How-to: first section merged into `_how_to_guides/run_tests_sequentially.md`. Reference: `_reference/grid_engines.md` and `_reference/ec2_cloud.md` | done | The 4.5 and trunk versions are the same. The EC2 sections and the cloud screenshot are on their own page. Edited by Emily. The anchors `-l` and `queue_system_max_capacity` are in the how-to. Nomad is missing: see the gaps. Sentences below |
 | `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | done | Edited by Emily. The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below |
@@ -380,6 +380,21 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `automatic_failure_interpretation`, "Knownbugs file format" | - | Not documented: `internal_error:1` also triggers when other files differ. Worth mentioning? | done: Emily removed the note, so it is not mentioned |
 | `automatic_failure_interpretation`, "Advanced knownbug configuration" | `custom_trigger` | 4.5.0 crashes with a stack trace (`IndexError`) if `search_string` is left out. Worth mentioning, or a bug in TextTest? | done: Emily added an example with `search_string` |
 | `known_bugs.md`, "Saving you from reading the output" (new text) | "describe such a test failure as an Internal Error" | Entered as an ordinary known bug, this failure no longer fails the build (exit code 0). With "Report as 'internal error' rather than 'known bug'" ticked, it does. Say so? | done: Emily added a sentence |
+| `versions_and_version_control`, "Versions of tested applications" | "A version is simply identified by a name." | Dots separate aggregated versions, so names can't contain them. `make_a_release_version.md` warns about it. Say so here too? | done: Emily added a note about dots |
+| `versions_and_version_control`, "Versions of tested applications" | "(In TextTest 3.10 and earlier test-specific files were preferred...)" | Old version reference. Drop it? | done: Emily removed it |
+| `versions_and_version_control`, "Versions of tested applications" | "there is a similar field in the Recording tab" | According to the 4.5.0 source there is no such tab. The field is "Version to record", in the dialog for "Record Use-Case", which needs `use_case_record_mode` | done: Emily removed it |
+| `versions_and_version_control`, "Aggregation of versions" | "all the files for v1 are also read as well as those for v2" | Seems to be the wrong way round. In 4.5.0, running v1 also reads the files for v2, and v1 wins. Running v2 doesn't read those for v1 | open: Emily added which version wins, but the sentence itself is unchanged |
+| `versions_and_version_control`, "Running Multiple versions" | "so that -v v1 behaves like -v v1,v2 at all times" | Wrong for 4.5.0: with `extra_version:v2` it behaves like `-v v1,v1.v2`. Without `-v` the text is right | open: Emily rewrote it, but it doesn't say that the extra run is aggregated with the selected version |
+| `versions_and_version_control`, "Running Multiple versions" | The paragraph about the static and dynamic GUI | Not tried in the GUI | done: Emily removed the note |
+| `versions_and_version_control`, "Running Multiple versions" | "batch_extra_version:v2" | It is keyed on batch session, so an example with a section and `ci:v2` may be clearer. That worked with 4.5.0 | done: Emily wrote a section with an example and a table. The snippet and table were suggested by an agent, and tried with 4.5.0 |
+| `versions_and_version_control`, "Managing versioned results" | "comparetest.PrintObsoleteVersions" | Crashes in 4.5.0 with `FileNotFoundError` if any approved file in a test has no scrubber, even without versioned files. `performAllFilterings` in `rundependent.py` doesn't create the filtered file when there are no filters. Works with a scrubber under the "default" key. Bug report drafted | done: Emily added the workaround. Bug report drafted; no issue number yet |
+| `versions_and_version_control`, "Managing versioned results" | "Previous to TextTest 3.10 this script was called RemoveObsoleteVersions...", and the sentence after it | Old version reference, and mentions CVS. Remove both? | done: Emily removed both |
+| `versions_and_version_control`, "Version-controlling the Test Suite..." (now `checkouts.md`) | "All of the files and directories discussed here" | Doesn't fit at the start of a page | done: Emily rewrote the introduction |
+| `versions_and_version_control`, "Version-controlling the Test Suite..." (now `checkouts.md`) | "TEXTTEST_CHECKOUT will be set to the first existing path" | Right for 4.5.0, but there is no example of `checkout_location` and `default_checkout`. Add one? | done: Emily added two examples. The config snippets were suggested by an agent, and tried with 4.5.0 |
+| `versions_and_version_control`, "Version-controlling the Test Suite..." (now `checkouts.md`) | "the rule has been to concatenate the "short name" with the path" | In 4.5.0 this applies to paths under the "default" key. A path for a specific short name is used as it is | done: Emily removed it |
+| `versions_and_version_control`, "Version-controlling the Test Suite..." (now `checkouts.md`) | "a comma-separated list of checkouts" | In 4.5.0 `TEXTTEST_CHECKOUT_NAME` was the first name in every run, although `TEXTTEST_CHECKOUT` was right. Bug in TextTest? | done: reported as https://github.com/texttest/texttest/issues/213. Not mentioned on the page |
+| `versions_and_version_control`, "Version control integration" (now `version_control.md`) | "Hopefully more support for version control systems will follow." | Is this still planned? | done: Emily removed it |
+| `versions_and_version_control`, "Version control integration" (now `version_control.md`) | The whole section | Agrees with the 4.5.0 source, but not tried in the GUI | done: Emily removed the note |
 
 ### Background for the console section
 
@@ -486,7 +501,8 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 ## Next steps
 
-1. Continue phase 2 with the next `todo` page that doesn't need the GUI, for example `versions_and_version_control`.
+1. Emily: review `_reference/versions.md`, which has check notes, and give final approval of `_reference/checkouts.md`. Then continue phase 2 with
+   `running_tests_remotely` or `running_texttest_unattended`.
 2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
 3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
@@ -501,6 +517,19 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 Newest first: date, what was done, what to do next.
 
+- **2027-01-01:** Emily edited `checkouts.md`, with a new title, introduction and examples, and reported the `TEXTTEST_CHECKOUT_NAME` bug
+  (issue 213). Fixed typos, filled in two links, and moved the old anchors to the sections they are about. No check notes are left on that
+  page. At Emily's request, moved the Git and Mercurial section to its own page, `version_control.md`, with linking sentences.
+  Emily then edited `versions.md` and wrote `flaky_tests.md`, which now has the old anchor `-cp`. Fixed the table and typos. Emily
+  settled the last check note. Added links between these pages and the related ones, including the static GUI, CI failures and TextTest
+  development pages. Not committed yet. Next: two sentences still open in `versions.md`, then Emily's final approval.
+- **2027-01-01:** Migrated `versions_and_version_control` as two reference pages, `versions.md` and `checkouts.md`, and changed the six
+  links to the old page. Compared the built pages with the original word by word: the differences are Bazaar and CVS left out, the old
+  page's title and subtitle dropped, two linking sentences, the wrong label "plugin script" on the batch mode link replaced, two GUI
+  labels given the capitals used in 4.5.0, and three typo fixes. The site builds, and the internal links and old anchors work. Tried
+  aggregation, priorities, inheritance, extra versions, `-cp`, the search order, checkouts and the script with 4.5.0 on a Mac, using the
+  console interface. The GUI and the version control menus were only checked in the source. Added `[CHECK: ...]` notes to both pages.
+  Not committed yet. Next: Emily's review.
 - **2027-01-01:** Emily edited `known_bugs.md` and `automatic_failure_interpretation.md`, and settled most of the flagged sentences. Fixed
   typos, added the link to the sandbox page, and changed `search_string:*` to `.*` in her example, since `*` didn't trigger with 4.5.0. No
   check notes are left. The site builds, and the links and anchors work. Emily then settled the last two

@@ -5,7 +5,7 @@ title: Make a release version
 
 # Make a release version
 
-When you make a release of your product, the usual practice is to tag all the related files in version control, including the test cases. Sometimes you'd prefer to have the tests for the released version available at the same time as the most recent version. It can help you answer questions like "how is the current behaviour compared with the version we released to xxx customer". You can see differences and manage approved files relating to features only available in one of the versions. It's also useful if you are storing the tests in a different repository from the production code.
+When you make a release of your product, the usual practice is to tag all the related files in [version control]({{ site.baseurl }}{% link _reference/version_control.md %}), including the test cases. Sometimes you'd prefer to have the tests for the released version available at the same time as the most recent version. It can help you answer questions like "how is the current behaviour compared with the version we released to xxx customer". You can see differences and manage approved files relating to features only available in one of the versions. It's also useful if you are storing the tests in a different repository from the production code.
 
 ## Storing a version
 
@@ -13,7 +13,7 @@ When you are testing against a new version and you don't want to lose the approv
 
 ## Running tests with a specific version
 
-Once you have created a version, you can run your tests against those approved files by selecting it in the "[Running]({{ site.baseurl }}{% link _reference/static_gui.md %}#running-tests-from-the-static-gui)" tab. For more about versions, see [using TextTest versions](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=versions_and_version_control.html).
+Once you have created a version, you can run your tests against those approved files by selecting it in the "[Running]({{ site.baseurl }}{% link _reference/static_gui.md %}#running-tests-from-the-static-gui)" tab. For more about versions, see [using TextTest versions]({{ site.baseurl }}{% link _reference/versions.md %}).
 
 ## Updating all tests related to a version
 

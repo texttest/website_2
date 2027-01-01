@@ -72,7 +72,7 @@ Start the texttest static GUI:
     $ cd $TEXTTEST_HOME/selftest
     $ texttest -c ../texttest
 
-The '-c' flag indicates the checkout we want to test. In this case we point it at the sourcecode we are testing. Then you can use the static GUI to select which tests to run. You should be able to run everything under "TestSelf".
+The '-c' flag indicates the [checkout]({{ site.baseurl }}{% link _reference/checkouts.md %}#-c) we want to test. In this case we point it at the sourcecode we are testing. Then you can use the static GUI to select which tests to run. You should be able to run everything under "TestSelf".
 
 If any tests fail, you will need to [configure your diff tool](/how_to_guides/configure_editor.html) to view failure information.
 

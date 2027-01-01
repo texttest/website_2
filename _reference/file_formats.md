@@ -36,7 +36,7 @@ Some entries are lists, which in all cases implicitly means a list of strings. T
     copy_test_path:my_data_file2
     copy_test_path:another_data_path.dat
 
-When writing [versioned files](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=versions_and_version_control.html) that override settings in a parent config file, special syntax is needed to remove entries from such a list entry (Ints and Strings can just be set to some harmless value or back to the default again). To remove one of the above entries again, we can e.g. add
+When writing [versioned files]({{ site.baseurl }}{% link _reference/versions.md %}) that override settings in a parent config file, special syntax is needed to remove entries from such a list entry (Ints and Strings can just be set to some harmless value or back to the default again). To remove one of the above entries again, we can e.g. add
 
     # This version doesn't like .txt files
     copy_test_path:{CLEAR my_data_file1.txt}
