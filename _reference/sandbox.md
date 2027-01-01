@@ -112,7 +112,7 @@ When you quit the GUI (or the console interface terminates), the temporary direc
 
 It is also possible to run TextTest in "keeptmp" mode. This means that the temporary directory structure of the run is not removed when texttest exits.
 
-Running in [batch mode](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html) automatically selects "keeptmp" mode for the temporary directories. It may also be requested explicitly using the "-keeptmp" option on the command line, or checking the "Keep temporary write-directories" box in the "Advanced" tab from the static GUI. Note: a subsequent similar batch run will remove these temporary directories unless you pass "-keeptmp".
+Running in [batch mode]({{ site.baseurl }}{% link _reference/batch_mode.md %}) automatically selects "keeptmp" mode for the temporary directories. It may also be requested explicitly using the "-keeptmp" option on the command line, or checking the "Keep temporary write-directories" box in the "Advanced" tab from the static GUI. Note: a subsequent similar batch run will remove these temporary directories unless you pass "-keeptmp".
 
 Another option in batch mode is to provide "-keeptmp 0" which will remove all the temporary files at the end of the run exactly as in interactive mode. This is not normally desirable because it precludes the possibility to "reconnect" to the run and view the results in the GUI, or to do any detailed examination of any failures.
 

@@ -11,8 +11,8 @@ tables and the progress log.**
 The details of finished work are in [migration-history.md](migration-history.md). There is no need to read all of it. Search it for a
 page's name before you change that page or raise a question about it.
 
-Status, 2027-01-01: phases 0 and 1 are finished. In phase 2, two pages are left: `running_texttest_unattended`, which is next, and
-`personalising_ui`, which is postponed until it can be done on a machine with the GUI.
+Status, 2027-01-01: phases 0 and 1 are finished. In phase 2, two pages are left: `running_texttest_unattended`, which is waiting for
+Emily's review, and `personalising_ui`, which is postponed until it can be done on a machine with the GUI.
 
 ## Rules
 
@@ -140,7 +140,7 @@ read the page and confirm the destination before starting. The full notes for fi
 | `static_gui` | full | 2 | Reference: `_reference/static_gui.md`, `_reference/test_selection.md` (the "Selection" tab, filters and filter files) | done | - |
 | `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md`, `test_subset.md` |
 | `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
-| `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
+| `running_texttest_unattended` | full | 2 | Reference: `_reference/batch_mode.md` (introduction, exit codes, which tests to run, console output, example config file), `_reference/html_report.md`, `_reference/ci_integration.md` (external formats, Jenkins, Azure DevOps, GitLab), `_reference/email_report.md`, `_reference/reconnecting.md` and `_reference/killing_tests.md` | review | `_how_to_guides/batch_mode.md` is the short introduction. The 4.5 and trunk versions are the same. The example config file was an image, now text. GitHub Actions is missing: see the gaps |
 | `automatic_failure_interpretation` | full | 2 | How-to: `_how_to_guides/known_bugs.md` (the dialog, reruns, finding reported bugs). Reference: `_reference/automatic_failure_interpretation.md` (core files, bug systems, file format, advanced settings) | done | Bugzilla left out |
 | `versions_and_version_control` | full | 2 | Reference: `_reference/versions.md`, `_reference/checkouts.md` and `_reference/version_control.md` (the Git and Mercurial integration). How-to: `_how_to_guides/flaky_tests.md` (`-cp`), written by Emily | done | Bazaar and CVS left out |
 | `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | done | Related how-to guide: `catch_slowdowns.md` |
@@ -158,7 +158,7 @@ read the page and confirm the destination before starting. The full notes for fi
 
 **Notes for `personalising_ui`.** Read on 2026-12-28 and compared with the 4.5.0 source, but nothing was tried in the GUI. The
 4.5 and trunk versions are the same. Keep the old anchors, and change the links to it in `file_formats.md`, `interfaces.md`,
-`test_suites.md`, `configure_editor.md` and `troubleshooting.md`.
+`test_suites.md`, `configure_editor.md`, `troubleshooting.md` and `email_report.md`.
 
 Probably outdated:
 
@@ -246,6 +246,27 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `run_dependent_text`, last paragraph | "try to compare the files using texttest/lib/default/fpdiff.py as a command line tool and report the results back to the texttest mailing list" | In 4.5.0 `fpdiff.py` can't be run as a command. **Sentence left out of the new page.** Replace it with where to report problems? | open: question 8 for Geoff |
 | `extra_files`, "The Severity of Differences" | Screenshot `texttest_performance_severity.png` | From an old version of the GUI. Replace it with a new one? | open: Emily is keeping it for now, but it needs replacing |
 | `configure_new_system_under_test.md`, "Creating an Application" | - | According to the 4.5.0 source, the dialog writes an absolute path for `executable` if the program is outside the tests folder, as in the layout on this page. That won't work on other machines. `${TEXTTEST_ROOT}/../bin/my_app.exe` would. Mention it? | open |
+| `batch_mode.md`, "The console output..." | "...will produce green and red console output when appropriate" | In batch mode, passing tests are only green with `-l 1` | done: settled by Emily |
+| `html_report.md`, first section | "For a real such page in active use, check out the nightly runs..." | Last updated in March 2015 | done: settled by Emily, and question 18 for Geoff |
+| `html_report.md`, first section | "Results are then stored per test and run and are never overwritten" | True, but a run with a name already used is refused | done: settled by Emily |
+| `html_report.md`, first section | "...`summary_template.html` which will be copied to your repository" | It is copied to `historical_report_location` | done: settled by Emily |
+| `html_report.md`, first section | "In order to generate webpages from archived data..." | Only failed tests come back from the archive | done: settled by Emily. Bug? See "Follow-ups" |
+| `html_report.md`, "Configuring which subpages..." | "...will contain only "Last Six Runs"" (three places) | The name is "Last six runs" | done: settled by Emily |
+| `html_report.md`, "Data mining..." | "Now all data files are automatically deleted by default" | Only the runs that are not on a page being regenerated | done: reworded by Emily |
+| `html_report.md`, "Data mining..." | "it defaults to all known sessions if none is provided" | It uses `default`, so the examples need `-b` | done: reworded by Emily |
+| `ci_integration.md`, first section | "...will be used if "batch_external_format" is set to anything else" | Unknown formats give a stack trace | done: settled by Emily |
+| `ci_integration.md`, first section | "...a folder named like "junitformat", "trxformat" etc" | `junitreport` etc, under `TEXTTEST_TMP` | done: settled by Emily |
+| `ci_integration.md`, first section | "...these will be collected into a single file" | Not for junit, and only with `batch_external_folder` | done: reworded by Emily |
+| `email_report.md`, first section | "If you already have the HTML report enabled though, the email will just contain a summary" | Only when collected with `-coll` | done: reworded by Emily |
+| `email_report.md`, first section | "All of these will need to be configured on Windows as no defaults are provided" | The defaults in the source are the same everywhere. Not tried on Windows | done: settled by Emily |
+| `reconnecting.md` | "which defaults to ~/.texttest" | `~/.texttest/tmp` | done: settled by Emily |
+| `reconnecting.md` | "something like "hello.version.13Aug171624.9856"" | Batch runs start with the session name | done: settled by Emily |
+| `killing_tests.md`, "Configuring how..." | "On POSIX platforms this will send signals directly..." and the next two sentences | Killing works differently now | done: reworded by Emily |
+| `killing_tests.md`, "Configuring how..." | The description of `kill_command` | No effect on a Mac. The source only uses it on Windows | done: reworded by Emily. Bug? See "Follow-ups" |
+
+**Settings that are not documented anywhere.** Found in the 4.5.0 source, but not on the old page about batch mode:
+`historical_report_split_version` ("Split pages per version") and `batch_include_comment_plugin` ("Do we include the comment plugin in the
+HTML report (requires PHP)"). They will be in the generated tables in phase 3.
 
 ### Background for the console section
 
@@ -307,6 +328,9 @@ generated tables in phase 3, including `personalpreffile`, have links to change 
 | `PrintObsoleteVersions` crashes if a file has no scrubber | [214](https://github.com/texttest/texttest/issues/214) | Remove the workaround from `versions.md` |
 | `remote_copy_program:scp` fails with OpenSSH 9.7. `scp -O` works | Not yet | Emily: report it? `running_tests_remotely.md` only recommends `rsync` |
 | With `default_machine` and the default local queues, the local machine is reported as the one the test ran on | Not yet | Emily: report it, perhaps after trying it in the GUI? Not mentioned on the page |
+| `kill_command` has no effect on a Mac, and according to the source on any POSIX system | Not yet | Emily: report it? `killing_tests.md` only gives an example for Windows |
+| `-collarchive` only restores failed tests. `ArchiveExtractor.shouldExtract` ignores the `succeeded_runs` files | Not yet | Emily: report it? Not mentioned in `html_report.md` |
+| An unknown `batch_external_format` gives a stack trace instead of falling back to junit | Not yet | Emily: report it? `ci_integration.md` only lists the formats that work |
 
 **On the web server:** uploads never delete files, so removed or renamed pages have to be deleted there by hand.
 
@@ -329,6 +353,7 @@ TextTest 4.5, and don't hold up a page because of one. Save new files under the 
 | 1 | `texttest_known_bug.png` | `known_bugs.md` | Very old GUI, with "Save" instead of "Approve" | Dynamic GUI after running two copies of a test that fail with the known bug "Delay bug", with one of them selected | todo |
 | 3 | `texttest_empty_config_tab.png` | `hello_world.md` | Shows "Personal Files", which a new user won't have | "Config" tab with only `config.hello`. The text no longer mentions them | todo |
 | 3 | `texttest_running_in_cloud.png` | `ec2_cloud.md` | Old GUI, with a "Bazaar" menu. Needs a working EC2 setup, so only worth replacing if the page is kept | Dynamic GUI during a run in the cloud | todo |
+| 3 | `texttest_batch_email.jpg` | `email_report.md` | From 2005: a newsgroup in Mozilla, with an old date format. The text refers to the application "Tail" in it | An email report with some failures in a current mail program. The text would need changing too | todo |
 
 Priority 1 is out of date, 2 doesn't match the text, and 3 is optional. The other three screenshots in `hello_world.md`
 (`texttest_empty.png`, `texttest_select_root_test_suite.png` and `texttest_add_test.png`) are from 2021, but their tabs,
@@ -374,7 +399,8 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 ## Next steps
 
-1. Continue phase 2 with `running_texttest_unattended`, starting with how to split it.
+1. Emily: approve and commit the pages from `running_texttest_unattended`. All check notes are settled. Then set the row to `done`, and move
+   its settled rows and notes to the history.
 2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`". Also test the
    `view_file_on_remote_machine` example. See "To try in the GUI for `running_tests_remotely`".
 3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
@@ -391,6 +417,18 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 Newest first: date, what was done, what to do next. Keep the latest few entries here, and move older ones to the top of the
 log in the history.
 
+- **2027-01-01:** Emily edited the six reference pages and both how-to guides. Checked her changes against 4.5.0, fixed typos, filled in a link and
+  added 7 new check notes where the text was wrong or incomplete. Emily settled them all. Next: Emily approves and commits the pages.
+- **2027-01-01:** Emily wrote two how-to guides, `collate_results_from_several_platforms.md` and `collate_results_from_several_runs.md`. Ran both
+  with 4.5.0 on a Mac, with a fake mail server and made-up dates. Added the settings for the HTML report to both, and corrected the commands in
+  the second one. One check note, in the first. Next: Emily's review.
+- **2027-01-01:** Migrated `running_texttest_unattended` as six reference pages, with the split agreed with Emily. Converted it with a script and
+  compared the words with the original. Changed the links to the old page in seven files, and fixed a setting name in the how-to guide
+  `batch_mode.md`. Tried with 4.5.0 on a Mac: exit codes, test selection, external formats, the HTML report, archiving, emails to a fake
+  server, reconnecting in the console, `kill_timeout` and `kill_command`. CI systems were only simulated with environment variables. Not
+  tried: the "Changes" row from Jenkins, anything on Windows, and reconnecting in the GUI. Added 17 `[CHECK: ...]` notes. Added question 18 for Geoff, about the nightly
+  results page. Not committed yet.
+  Next: Emily's review.
 - **2027-01-01:** Split this plan at Emily's request. Finished phases, full notes about finished pages, settled gaps and sentences, and older
   log entries are now in `migration-history.md`. Added "Follow-ups", with what is left to do on finished pages. Checked that every line of
   the old plan is in one of the two files, apart from the ones reworded for the split. Next: `running_texttest_unattended`.

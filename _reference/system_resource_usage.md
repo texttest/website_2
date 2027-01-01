@@ -109,7 +109,7 @@ so that TextTest can use this measure with various other forms of performance-re
 The functionality affected is
 
 1. Which measure is used in the [GUI's Selection tab and equivalent command line settings]({{ site.baseurl }}{% link _reference/test_selection.md %}#-r) (all the fields related to selection via performance)
-2. Which measure is used in the [time field of junit-format batch results](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html)
+2. Which measure is used in the [time field of junit-format batch results]({{ site.baseurl }}{% link _reference/ci_integration.md %}#batch_external_format)
 3. Which measure is used for ["min_time_for_performance_force", if using parallel testing]({{ site.baseurl }}{% link _reference/grid_engines.md %}#min_time_for_performance_force).
 
 ## Generating data from existing files
@@ -124,7 +124,7 @@ There is also an entry "performance_test_minimum", which can be used to say, for
 
 By default the tests will show "failure" both on performance improvements and degradations. It's generally assumed that the user wants to be informed of performance improvements in this way so that the expected result can be updated and such improvements preserved. However, particularly in cases where the tests are managed by people other than the developers, it can also be useful to define an acceptable worst performance and have the test always succeed if it is better than that. In which case you should set "performance_ignore_improvements" to "true" and manually edit the stored performance to be this acceptable worst performance value.
 
-*(There is also a setting "performance_variation_serious_%", which acts in the same way as "performance_variation_%" as described above. If set to a larger value than "performance_variation_%" it indicates that performance exceeding this value should be treated as full failure of the test and not just marked as a performance failure. Currently it will only affect the colouring in the [historical HTML batch report](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html#historical_report_location) but at some point this will be applied in the GUI also)* 
+*(There is also a setting "performance_variation_serious_%", which acts in the same way as "performance_variation_%" as described above. If set to a larger value than "performance_variation_%" it indicates that performance exceeding this value should be treated as full failure of the test and not just marked as a performance failure. Currently it will only affect the colouring in the [historical HTML batch report]({{ site.baseurl }}{% link _reference/html_report.md %}#historical_report_location) but at some point this will be applied in the GUI also)* 
 
 For more about how failures in different files are shown, see [The Severity of Differences in particular Files]({{ site.baseurl }}{% link _reference/extra_files.md %}#failure_severity).
 

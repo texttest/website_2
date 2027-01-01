@@ -64,7 +64,7 @@ Note the config entries described above are all "[composite dictionary]({{ site.
     [view_program]
     stdout:xemacs
 
-On the Text Info tab you will see a textual preview of all the file differences, along with a summary of what happened to the test. This textual preview is also used by the [batch mode email report](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html#batch_sender). The tool used to generate the diff can be configured via the config file entry `text_diff_program` (it defaults to "diff", which is also used internally by "tkdiff"). Each file diff is truncated: the number of lines included can be set via `lines_of_text_difference`, which defaults to 30.
+On the Text Info tab you will see a textual preview of all the file differences, along with a summary of what happened to the test. This textual preview is also used by the [batch mode email report]({{ site.baseurl }}{% link _reference/email_report.md %}#batch_sender). The tool used to generate the diff can be configured via the config file entry `text_diff_program` (it defaults to "diff", which is also used internally by "tkdiff"). Each file diff is truncated: the number of lines included can be set via `lines_of_text_difference`, which defaults to 30.
 
 If several files differ they will be displayed in alphabetical order (after stderr). Sometimes this is not ideal as some files give better information than others. In these cases you should use the config file dictionary setting `failure_display_priority` which will allow you to ensure the most informative file comes at the top. Low numbers imply display first.
 

@@ -54,7 +54,7 @@ You can override and add to this setting on the command line. For example, if th
 | `texttest -b nightly -v v2` | v2 only, since it's already the extra version |
 | `texttest` without `-b` | the normal tests only |
 
-For more details on batch mode see [running TextTest unattended](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html).
+For more details on batch mode see [running TextTest unattended]({{ site.baseurl }}{% link _reference/batch_mode.md %}).
 
 ## <a id="comparetest.PrintObsoleteVersions"></a>Managing versioned results
 

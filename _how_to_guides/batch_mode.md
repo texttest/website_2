@@ -27,7 +27,7 @@ To trigger a batch test run that will write results into the first folder, run t
 
 The flag `-name` is to give this run a unique name, it doesn't have to be the date.
 
-To generate an html report from all the results gathered in the `batch_results_repository`, collate them with this command:
+To generate an html report from all the results gathered in the `batch_result_repository`, collate them with this command:
 
     texttest -b ci -coll
 
@@ -64,5 +64,5 @@ That would select a test suite named 'commit_tests'. For more about filter files
 ## Full documentation
 To inspect the results when tests fail in CI, see [manage failures in CI]({{ site.baseurl }}{% link _how_to_guides/failures_in_ci.md %}).
 
-There is more information about [running TextTest unattended](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=running_texttest_unattended.html).
+There is more information about [batch mode]({{ site.baseurl }}{% link _reference/batch_mode.md %}), [generating HTML reports]({{ site.baseurl }}{% link _reference/html_report.md %}), [continuous integration servers]({{ site.baseurl }}{% link _reference/ci_integration.md %}), [the email report]({{ site.baseurl }}{% link _reference/email_report.md %}) and [killing tests automatically]({{ site.baseurl }}{% link _reference/killing_tests.md %}#kill_timeout).
 
