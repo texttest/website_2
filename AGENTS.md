@@ -14,7 +14,7 @@ The [sourcecode for the original website](https://github.com/texttest/website) i
 
 ## Migrating documentation from the original site
 
-Read [docs/migration-plan.md](docs/migration-plan.md) before moving or adding documentation. It lists the rules, the status of every page and the gaps for human authors. Update it before you finish.
+Read [docs/migration-plan.md](docs/migration-plan.md) before moving or adding documentation. It lists the rules, the status of every page and the gaps for human authors. Update it before you finish. Details of finished work are in [docs/migration-history.md](docs/migration-history.md): search it rather than reading it all.
 
 Links to the original site must use the form `https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=<page>.html`. The older `index.php?page=...` form silently returns the home page.
 
