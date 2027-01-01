@@ -11,8 +11,8 @@ tables and the progress log.**
 The details of finished work are in [migration-history.md](migration-history.md). There is no need to read all of it. Search it for a
 page's name before you change that page or raise a question about it.
 
-Status, 2027-01-01: phases 0 and 1 are finished. In phase 2, two pages are left: `running_texttest_unattended`, which is waiting for
-Emily's review, and `personalising_ui`, which is postponed until it can be done on a machine with the GUI.
+Status, 2027-01-01: phases 0 and 1 are finished. In phase 2, only `personalising_ui` is left. It is postponed until it can be done on a
+machine with the GUI.
 
 ## Rules
 
@@ -140,7 +140,7 @@ read the page and confirm the destination before starting. The full notes for fi
 | `static_gui` | full | 2 | Reference: `_reference/static_gui.md`, `_reference/test_selection.md` (the "Selection" tab, filters and filter files) | done | - |
 | `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md`, `test_subset.md` |
 | `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
-| `running_texttest_unattended` | full | 2 | Reference: `_reference/batch_mode.md` (introduction, exit codes, which tests to run, console output, example config file), `_reference/html_report.md`, `_reference/ci_integration.md` (external formats, Jenkins, Azure DevOps, GitLab), `_reference/email_report.md`, `_reference/reconnecting.md` and `_reference/killing_tests.md` | review | `_how_to_guides/batch_mode.md` is the short introduction. The 4.5 and trunk versions are the same. The example config file was an image, now text. GitHub Actions is missing: see the gaps |
+| `running_texttest_unattended` | full | 2 | Reference: `_reference/batch_mode.md` (introduction, exit codes, which tests to run, console output, example config file), `_reference/html_report.md`, `_reference/ci_integration.md` (external formats, Jenkins, Azure DevOps, GitLab), `_reference/email_report.md`, `_reference/reconnecting.md` and `_reference/killing_tests.md` | done | `_how_to_guides/batch_mode.md` is the short introduction. Related how-to guides: `collate_results_from_several_platforms.md`, `collate_results_from_several_runs.md`. GitHub Actions is missing: see the gaps |
 | `automatic_failure_interpretation` | full | 2 | How-to: `_how_to_guides/known_bugs.md` (the dialog, reruns, finding reported bugs). Reference: `_reference/automatic_failure_interpretation.md` (core files, bug systems, file format, advanced settings) | done | Bugzilla left out |
 | `versions_and_version_control` | full | 2 | Reference: `_reference/versions.md`, `_reference/checkouts.md` and `_reference/version_control.md` (the Git and Mercurial integration). How-to: `_how_to_guides/flaky_tests.md` (`-cp`), written by Emily | done | Bazaar and CVS left out |
 | `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | done | Related how-to guide: `catch_slowdowns.md` |
@@ -246,23 +246,6 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `run_dependent_text`, last paragraph | "try to compare the files using texttest/lib/default/fpdiff.py as a command line tool and report the results back to the texttest mailing list" | In 4.5.0 `fpdiff.py` can't be run as a command. **Sentence left out of the new page.** Replace it with where to report problems? | open: question 8 for Geoff |
 | `extra_files`, "The Severity of Differences" | Screenshot `texttest_performance_severity.png` | From an old version of the GUI. Replace it with a new one? | open: Emily is keeping it for now, but it needs replacing |
 | `configure_new_system_under_test.md`, "Creating an Application" | - | According to the 4.5.0 source, the dialog writes an absolute path for `executable` if the program is outside the tests folder, as in the layout on this page. That won't work on other machines. `${TEXTTEST_ROOT}/../bin/my_app.exe` would. Mention it? | open |
-| `batch_mode.md`, "The console output..." | "...will produce green and red console output when appropriate" | In batch mode, passing tests are only green with `-l 1` | done: settled by Emily |
-| `html_report.md`, first section | "For a real such page in active use, check out the nightly runs..." | Last updated in March 2015 | done: settled by Emily, and question 18 for Geoff |
-| `html_report.md`, first section | "Results are then stored per test and run and are never overwritten" | True, but a run with a name already used is refused | done: settled by Emily |
-| `html_report.md`, first section | "...`summary_template.html` which will be copied to your repository" | It is copied to `historical_report_location` | done: settled by Emily |
-| `html_report.md`, first section | "In order to generate webpages from archived data..." | Only failed tests come back from the archive | done: settled by Emily. Bug? See "Follow-ups" |
-| `html_report.md`, "Configuring which subpages..." | "...will contain only "Last Six Runs"" (three places) | The name is "Last six runs" | done: settled by Emily |
-| `html_report.md`, "Data mining..." | "Now all data files are automatically deleted by default" | Only the runs that are not on a page being regenerated | done: reworded by Emily |
-| `html_report.md`, "Data mining..." | "it defaults to all known sessions if none is provided" | It uses `default`, so the examples need `-b` | done: reworded by Emily |
-| `ci_integration.md`, first section | "...will be used if "batch_external_format" is set to anything else" | Unknown formats give a stack trace | done: settled by Emily |
-| `ci_integration.md`, first section | "...a folder named like "junitformat", "trxformat" etc" | `junitreport` etc, under `TEXTTEST_TMP` | done: settled by Emily |
-| `ci_integration.md`, first section | "...these will be collected into a single file" | Not for junit, and only with `batch_external_folder` | done: reworded by Emily |
-| `email_report.md`, first section | "If you already have the HTML report enabled though, the email will just contain a summary" | Only when collected with `-coll` | done: reworded by Emily |
-| `email_report.md`, first section | "All of these will need to be configured on Windows as no defaults are provided" | The defaults in the source are the same everywhere. Not tried on Windows | done: settled by Emily |
-| `reconnecting.md` | "which defaults to ~/.texttest" | `~/.texttest/tmp` | done: settled by Emily |
-| `reconnecting.md` | "something like "hello.version.13Aug171624.9856"" | Batch runs start with the session name | done: settled by Emily |
-| `killing_tests.md`, "Configuring how..." | "On POSIX platforms this will send signals directly..." and the next two sentences | Killing works differently now | done: reworded by Emily |
-| `killing_tests.md`, "Configuring how..." | The description of `kill_command` | No effect on a Mac. The source only uses it on Windows | done: reworded by Emily. Bug? See "Follow-ups" |
 
 **Settings that are not documented anywhere.** Found in the 4.5.0 source, but not on the old page about batch mode:
 `historical_report_split_version` ("Split pages per version") and `batch_include_comment_plugin` ("Do we include the comment plugin in the
@@ -399,24 +382,24 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 ## Next steps
 
-1. Emily: approve and commit the pages from `running_texttest_unattended`. All check notes are settled. Then set the row to `done`, and move
-   its settled rows and notes to the history.
-2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`". Also test the
+1. On a machine with the GUI: migrate `personalising_ui`, the last page in phase 2. See "Notes for `personalising_ui`". Also test the
    `view_file_on_remote_machine` example. See "To try in the GUI for `running_tests_remotely`".
-3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
+2. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
-4. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
+3. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
    hold up phase 2. See "Background for the console section".
-5. Settle the open decisions with Geoff. The questions to send him are in
+4. Settle the open decisions with Geoff. The questions to send him are in
    `docs/questions-for-geoff.html`.
-6. Human: write the documentation for Nomad in `_reference/grid_engines.md`. See "Gaps for a human author".
-7. Emily: make the screenshots listed under "Screenshots to update", when convenient.
+5. Human: write the documentation for Nomad in `_reference/grid_engines.md`. See "Gaps for a human author".
+6. Emily: make the screenshots listed under "Screenshots to update", when convenient.
 
 ## Progress log
 
 Newest first: date, what was done, what to do next. Keep the latest few entries here, and move older ones to the top of the
 log in the history.
 
+- **2027-01-01:** Emily approved and committed the pages (`759ab29`, not pushed yet), so `running_texttest_unattended` is done. Moved its notes and 17
+  settled sentences to the history, and the three oldest log entries. Next: `personalising_ui`, on a machine with the GUI.
 - **2027-01-01:** Emily edited the six reference pages and both how-to guides. Checked her changes against 4.5.0, fixed typos, filled in a link and
   added 7 new check notes where the text was wrong or incomplete. Emily settled them all. Next: Emily approves and commits the pages.
 - **2027-01-01:** Emily wrote two how-to guides, `collate_results_from_several_platforms.md` and `collate_results_from_several_runs.md`. Ran both
@@ -432,20 +415,3 @@ log in the history.
 - **2027-01-01:** Split this plan at Emily's request. Finished phases, full notes about finished pages, settled gaps and sentences, and older
   log entries are now in `migration-history.md`. Added "Follow-ups", with what is left to do on finished pages. Checked that every line of
   the old plan is in one of the two files, apart from the ones reworded for the split. Next: `running_texttest_unattended`.
-- **2027-01-01:** Emily edited `running_tests_remotely.md`, added two examples and settled all the check notes. Fixed typos, moved the old
-  anchor `-m` to the paragraph about it, and added links to and from the static GUI, dynamic GUI and EC2 pages. Added a list of what to try
-  on a machine with the GUI. Emily approved and committed the page (`14ad995`), so `running_tests_remotely` is done. Next:
-  `running_texttest_unattended`.
-- **2027-01-01:** Migrated `running_tests_remotely` as a reference page, and linked it both ways with `grid_engines.md`. Tried `-m`,
-  `default_machine`, `rsync`, `scp` and an unreachable machine with 4.5.0 on a Mac, running tests over SSH in a Linux container, with and
-  without a shared file system. The GUI and grid engine parts were only checked in the source, and nothing was tried on Windows. Added
-  `[CHECK: ...]` notes to the page. The local clone of the old site in `texttest_dev/texttest_website` is from 2020 and lacks the 4.5
-  pages, so use a fresh clone. Not committed yet. Next: Emily's review, then `running_texttest_unattended`.
-- **2027-01-01:** Emily edited `checkouts.md`, with a new title, introduction and examples, and reported the `TEXTTEST_CHECKOUT_NAME` bug
-  (issue 213). Fixed typos, filled in two links, and moved the old anchors to the sections they are about. No check notes are left on that
-  page. At Emily's request, moved the Git and Mercurial section to its own page, `version_control.md`, with linking sentences.
-  Emily then edited `versions.md` and wrote `flaky_tests.md`, which now has the old anchor `-cp`. Fixed the table and typos. Emily
-  settled the last check note. Added links between these pages and the related ones, including the static GUI, CI failures and TextTest
-  development pages. Emily committed the pages (`d2386ed`) and reported the `PrintObsoleteVersions` bug (issue 214), so
-  `versions_and_version_control` is done. She then closed the last two sentences from `versions.md`. Next: `running_tests_remotely` or
-  `running_texttest_unattended`.

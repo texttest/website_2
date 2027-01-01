@@ -53,6 +53,7 @@ What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsui
 | `running_tests_in_parallel` | full | 2 | How-to: first section merged into `_how_to_guides/run_tests_sequentially.md`. Reference: `_reference/grid_engines.md` and `_reference/ec2_cloud.md` | done | The 4.5 and trunk versions are the same. The EC2 sections and the cloud screenshot are on their own page. Edited by Emily. The anchors `-l` and `queue_system_max_capacity` are in the how-to. Nomad is missing: see the gaps. Sentences below |
 | `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | done | Edited by Emily. The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below |
 | `running_tests_remotely` | full | 2 | Reference: `_reference/running_tests_remotely.md` | done | Reference instead of a how-to, since it mostly describes settings. The 4.5 and trunk versions are the same. Edited by Emily, with two examples. Linked both ways with `grid_engines.md`. The second example needs testing in the GUI: see below. The link to the old site for the config table needs changing in phase 3. Sentences below |
+| `running_texttest_unattended` | full | 2 | Reference: `_reference/batch_mode.md` (introduction, exit codes, which tests to run, console output, example config file), `_reference/html_report.md`, `_reference/ci_integration.md` (external formats, Jenkins, Azure DevOps, GitLab), `_reference/email_report.md`, `_reference/reconnecting.md` and `_reference/killing_tests.md` | done | Edited by Emily, who also wrote the how-to guides `collate_results_from_several_platforms.md` and `collate_results_from_several_runs.md`. The 4.5 and trunk versions are the same. Split by topic, as reference, since it mostly describes settings. The example config file was an image, now text. Uses the old email screenshot from 2005. The links to the old site for site-specific config files (`email_report.md`), the config table (`html_report.md`) and the Java page (`ci_integration.md`) need changing when those are migrated. GitHub Actions is missing: see the gaps. Sentences below |
 
 **How `getting_started` was split.** The 4.5 and trunk versions are the same.
 
@@ -213,11 +214,45 @@ What everyone needs to set up a suite. The pilot, `file_formats`, `about_testsui
 | `running_tests_remotely`, "Running on a different network" | "for example "scp", "rsync" or "pscp"" | `scp` fails with OpenSSH 9.7, because it no longer expands the `${HOME}` in the path that TextTest gives it. `scp -O` and `rsync` work. Bug in TextTest? Not reported yet | done: Emily recommends only `rsync`, and added an example. The config was suggested by an agent, and tried with 4.5.0 (another program name and machine) |
 | `running_tests_remotely`, "Running on a different network" | "Default arguments for these programs are also provided" | Not for `pscp` | done: Emily changed it to refer only to `rsync` |
 | `running_tests_remotely`, "Viewing files locally and remotely" | "TextTest will always run the "follow_program" ("tail" on UNIX..." | The default on UNIX is `tail` inside an `xterm`. With `default_machine` and the default local queues, 4.5.0 reports the local machine as the one the test ran on, so following probably happens locally. Seen in the console and the source, not tried in the GUI. Bug in TextTest? | done: Emily added that the remote machine needs xterm and X forwarding. The possible bug with `default_machine` is not mentioned on the page |
+| `batch_mode.md`, "The console output..." | "...will produce green and red console output when appropriate" | In batch mode, passing tests are only green with `-l 1` | done: Emily is keeping the sentence |
+| `html_report.md`, first section | "For a real such page in active use, check out the nightly runs..." | Last updated in March 2015 | done: Emily now calls it an archive. Question 18 for Geoff asks if the results have moved |
+| `html_report.md`, first section | "Results are then stored per test and run and are never overwritten" | True, but a run with a name already used is refused | done: Emily is keeping the sentence, without mentioning the refusal |
+| `html_report.md`, first section | "...`summary_template.html` which will be copied to your repository" | It is copied to `historical_report_location` | done: Emily changed it to "historical_report_location" |
+| `html_report.md`, first section | "In order to generate webpages from archived data..." | Only failed tests come back from the archive | done: Emily is keeping the sentence. Possible bug, in "Follow-ups" in the plan |
+| `html_report.md`, "Configuring which subpages..." | "...will contain only "Last Six Runs"" (three places) | The name is "Last six runs" | done: changed to "Last six runs" |
+| `html_report.md`, "Data mining..." | "Now all data files are automatically deleted by default" | Only the runs that are not on a page being regenerated | done: Emily reworded it, with the latest month and other subpages |
+| `html_report.md`, "Data mining..." | "it defaults to all known sessions if none is provided" | It uses `default`, so the examples need `-b` | done: Emily removed it, and added `-b` to the examples |
+| `ci_integration.md`, first section | "...will be used if "batch_external_format" is set to anything else" | Unknown formats give a stack trace | done: Emily now lists the formats that work |
+| `ci_integration.md`, first section | "...a folder named like "junitformat", "trxformat" etc" | `junitreport` etc, under `TEXTTEST_TMP` | done: Emily reworded it |
+| `ci_integration.md`, first section | "...these will be collected into a single file" | Not for junit, and only with `batch_external_folder` | done: Emily reworded it, with an example for jetbrains and one for junit |
+| `email_report.md`, first section | "If you already have the HTML report enabled though, the email will just contain a summary" | Only when collected with `-coll` | done: Emily reworded it. Links to `collate_results_from_several_runs.md` for an example |
+| `email_report.md`, first section | "All of these will need to be configured on Windows as no defaults are provided" | The defaults in the source are the same everywhere. Not tried on Windows | done: Emily removed it, and gives the defaults for all platforms |
+| `reconnecting.md` | "which defaults to ~/.texttest" | `~/.texttest/tmp` | done: changed to `~/.texttest/tmp` |
+| `reconnecting.md` | "something like "hello.version.13Aug171624.9856"" | Batch runs start with the session name | done: Emily changed it to start with "nightjob" |
+| `killing_tests.md`, "Configuring how..." | "On POSIX platforms this will send signals directly..." and the next two sentences | Killing works differently now | done: Emily rewrote it |
+| `killing_tests.md`, "Configuring how..." | The description of `kill_command` | No effect on a Mac. The source only uses it on Windows | done: Emily removed the POSIX example and kept the one for Windows. Possible bug, in "Follow-ups" in the plan |
 
 ## Older log entries
 
 Newest first.
 
+- **2027-01-01:** Emily edited `running_tests_remotely.md`, added two examples and settled all the check notes. Fixed typos, moved the old
+  anchor `-m` to the paragraph about it, and added links to and from the static GUI, dynamic GUI and EC2 pages. Added a list of what to try
+  on a machine with the GUI. Emily approved and committed the page (`14ad995`), so `running_tests_remotely` is done. Next:
+  `running_texttest_unattended`.
+- **2027-01-01:** Migrated `running_tests_remotely` as a reference page, and linked it both ways with `grid_engines.md`. Tried `-m`,
+  `default_machine`, `rsync`, `scp` and an unreachable machine with 4.5.0 on a Mac, running tests over SSH in a Linux container, with and
+  without a shared file system. The GUI and grid engine parts were only checked in the source, and nothing was tried on Windows. Added
+  `[CHECK: ...]` notes to the page. The local clone of the old site in `texttest_dev/texttest_website` is from 2020 and lacks the 4.5
+  pages, so use a fresh clone. Not committed yet. Next: Emily's review, then `running_texttest_unattended`.
+- **2027-01-01:** Emily edited `checkouts.md`, with a new title, introduction and examples, and reported the `TEXTTEST_CHECKOUT_NAME` bug
+  (issue 213). Fixed typos, filled in two links, and moved the old anchors to the sections they are about. No check notes are left on that
+  page. At Emily's request, moved the Git and Mercurial section to its own page, `version_control.md`, with linking sentences.
+  Emily then edited `versions.md` and wrote `flaky_tests.md`, which now has the old anchor `-cp`. Fixed the table and typos. Emily
+  settled the last check note. Added links between these pages and the related ones, including the static GUI, CI failures and TextTest
+  development pages. Emily committed the pages (`d2386ed`) and reported the `PrintObsoleteVersions` bug (issue 214), so
+  `versions_and_version_control` is done. She then closed the last two sentences from `versions.md`. Next: `running_tests_remotely` or
+  `running_texttest_unattended`.
 - **2027-01-01:** Migrated `versions_and_version_control` as two reference pages, `versions.md` and `checkouts.md`, and changed the six
   links to the old page. Compared the built pages with the original word by word: the differences are Bazaar and CVS left out, the old
   page's title and subtitle dropped, two linking sentences, the wrong label "plugin script" on the batch mode link replaced, two GUI
