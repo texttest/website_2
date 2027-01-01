@@ -10,7 +10,7 @@ tables and the progress log.**
 
 Status, 2027-01-01: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
 `about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui`, `dynamic_gui`, `troubleshooting`,
-`running_tests_in_parallel` and `measuring_system_resource_usage` are done, and `automatic_failure_interpretation` is waiting for review. `personalising_ui` is postponed until it can be done on a machine with the GUI.
+`running_tests_in_parallel`, `measuring_system_resource_usage` and `automatic_failure_interpretation` are done. `personalising_ui` is postponed until it can be done on a machine with the GUI.
 
 ## Rules
 
@@ -159,7 +159,7 @@ read the page and confirm the destination before starting.
 | `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table, batch mode email and versions need changing when those are migrated. Sentences below |
 | `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
-| `automatic_failure_interpretation` | full | 2 | How-to: `_how_to_guides/known_bugs.md` (the dialog, reruns, finding reported bugs). Reference: `_reference/automatic_failure_interpretation.md` (core files, bug systems, file format, advanced settings) | review | The 4.5 and trunk versions are the same. Bugzilla left out, including the general example for `bug_system_location`, which used it. The link about site-specific config files needs changing when `personalising_ui` is migrated. Sentences below |
+| `automatic_failure_interpretation` | full | 2 | How-to: `_how_to_guides/known_bugs.md` (the dialog, reruns, finding reported bugs). Reference: `_reference/automatic_failure_interpretation.md` (core files, bug systems, file format, advanced settings) | done | Edited by Emily. The 4.5 and trunk versions are the same. Bugzilla left out, including the general example for `bug_system_location`, which used it. The link about site-specific config files needs changing when `personalising_ui` is migrated. Sentences below |
 | `versions_and_version_control` | part | 2 | Reference | todo | Leave out Bazaar and CVS (decided 2026-12-30) |
 | `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | done | Kept as one page, since the steps and settings are interwoven. The 4.5 and trunk versions are the same. `run_dependent_text` changed to `scrubbers`. Uses the screenshot already in `extra_files.md`, which is the same image. Emily wrote the how-to guide `catch_slowdowns.md`. Links to the old site for the config table and batch mode need changing when those are migrated. Sentences below |
 | `running_tests_in_parallel` | full | 2 | How-to: first section merged into `_how_to_guides/run_tests_sequentially.md`. Reference: `_reference/grid_engines.md` and `_reference/ec2_cloud.md` | done | The 4.5 and trunk versions are the same. The EC2 sections and the cloud screenshot are on their own page. Edited by Emily. The anchors `-l` and `queue_system_max_capacity` are in the how-to. Nomad is missing: see the gaps. Sentences below |
@@ -486,8 +486,7 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 ## Next steps
 
-1. Emily: final approval of `_how_to_guides/known_bugs.md` and `_reference/automatic_failure_interpretation.md`. Then continue phase 2 with the next `todo` page that doesn't need the GUI, for example
-   `versions_and_version_control`.
+1. Continue phase 2 with the next `todo` page that doesn't need the GUI, for example `versions_and_version_control`.
 2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
 3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
@@ -505,7 +504,8 @@ Newest first: date, what was done, what to do next.
 - **2027-01-01:** Emily edited `known_bugs.md` and `automatic_failure_interpretation.md`, and settled most of the flagged sentences. Fixed
   typos, added the link to the sandbox page, and changed `search_string:*` to `.*` in her example, since `*` didn't trigger with 4.5.0. No
   check notes are left. The site builds, and the links and anchors work. Emily then settled the last two
-  sentences, and the paragraph about finding "knownbugs" files was moved above the section about reading the output. Next: Emily's approval.
+  sentences, and the paragraph about finding "knownbugs" files was moved above the section about reading the output.
+  Emily approved both pages, so `automatic_failure_interpretation` is done. Committed as `5f41817`. Next: `versions_and_version_control`.
 - **2027-01-01:** Emily approved `system_resource_usage.md` and `catch_slowdowns.md` (`b0a5758`), so `measuring_system_resource_usage` is
   done. Migrated `automatic_failure_interpretation` as a how-to guide and a reference page, and changed the four links to the old page.
   Compared the built pages with the original word by word: the differences are Bugzilla left out, the heading "Introduction" dropped, two
