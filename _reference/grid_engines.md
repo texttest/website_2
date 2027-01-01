@@ -86,7 +86,7 @@ The default behaviour with a grid engine is to remove all test data and files be
 
 ## <a id="queue_system_max_reruns"></a>Known Bug reruns when running in parallel
 
-The [automatic failure interpretation](https://texttest.sourceforge.net/index.php@page=documentation_4_5&n=automatic_failure_interpretation.html) (or "known bugs") feature allows you to trigger reruns of tests when known issues occur. When running with the cloud or the grid, this means that the rerun may be triggered on a different instance somewhere else (which might be useful if the problem was with the instance for example).
+The [automatic failure interpretation]({{ site.baseurl }}{% link _reference/automatic_failure_interpretation.md %}) (or "known bugs") feature allows you to trigger reruns of tests when known issues occur. When running with the cloud or the grid, this means that the rerun may be triggered on a different instance somewhere else (which might be useful if the problem was with the instance for example).
 
 There is a parameter to limit this, "queue_system_max_reruns". This prevents excessive amounts of rerunning that might result if this feature was used too much. By default only 100 reruns per test suite will be allowed, irrespective of how many tests are originally run.
 

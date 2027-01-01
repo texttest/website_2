@@ -8,9 +8,9 @@ This is a working document for agents and maintainers. `docs/` is excluded in `_
 published. **Start each session by reading "Rules" and "Next steps". Before you finish, update the status
 tables and the progress log.**
 
-Status, 2026-12-30: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
-`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui`, `dynamic_gui`, `troubleshooting` and
-`running_tests_in_parallel` are done. `personalising_ui` is postponed until it can be done on a machine with the GUI.
+Status, 2027-01-01: phase 0 is finished. Phase 1 is finished: `file_formats` (the pilot page),
+`about_testsuites`, `install_texttest`, `texttest_sandbox`, `run_dependent_text`, `extra_files` and `getting_started` are done. Phase 2 has started: `guide_to_texttest_ui`, `static_gui`, `dynamic_gui`, `troubleshooting`,
+`running_tests_in_parallel` and `measuring_system_resource_usage` are done, and `automatic_failure_interpretation` is waiting for review. `personalising_ui` is postponed until it can be done on a machine with the GUI.
 
 ## Rules
 
@@ -159,9 +159,9 @@ read the page and confirm the destination before starting.
 | `dynamic_gui` | full | 2 | Reference: `_reference/dynamic_gui.md` | done | Edited by Emily, with four related how-to guides: `failures_in_ci.md`, `make_a_release_version.md`, `platform_differences.md` and `test_subset.md`. The 4.5 and trunk versions differ only in line endings. Uses our existing screenshot instead of the old one. Links to the old site for the personal preferences table, batch mode email and versions need changing when those are migrated. Sentences below |
 | `personalising_ui` | full | 2 | Reference: `_reference/personalising_ui.md` (proposed). Keep `configure_editor.md` as the short introduction, linked both ways | todo | Postponed by Emily on 2026-12-29: do it on a machine where the GUI is installed. See "Notes for `personalising_ui`" below |
 | `running_texttest_unattended` | headings | 2 | Split: how-tos for CI, HTML report, email; reference for the rest | todo | Longest page. Merge with `batch_mode.md`. Covers Jenkins, Azure DevOps, GitLab; not GitHub Actions |
-| `automatic_failure_interpretation` | headings | 2 | How-to: known bugs. Reference: `knownbugs` format | todo | Leave out Bugzilla, keep Trac (decided 2026-12-30) |
+| `automatic_failure_interpretation` | full | 2 | How-to: `_how_to_guides/known_bugs.md` (the dialog, reruns, finding reported bugs). Reference: `_reference/automatic_failure_interpretation.md` (core files, bug systems, file format, advanced settings) | review | The 4.5 and trunk versions are the same. Bugzilla left out, including the general example for `bug_system_location`, which used it. The link about site-specific config files needs changing when `personalising_ui` is migrated. Sentences below |
 | `versions_and_version_control` | part | 2 | Reference | todo | Leave out Bazaar and CVS (decided 2026-12-30) |
-| `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | review | Kept as one page, since the steps and settings are interwoven. The 4.5 and trunk versions are the same. `run_dependent_text` changed to `scrubbers`. Uses the screenshot already in `extra_files.md`, which is the same image. Emily wrote the how-to guide `catch_slowdowns.md`. Links to the old site for the config table and batch mode need changing when those are migrated. Sentences below |
+| `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | done | Kept as one page, since the steps and settings are interwoven. The 4.5 and trunk versions are the same. `run_dependent_text` changed to `scrubbers`. Uses the screenshot already in `extra_files.md`, which is the same image. Emily wrote the how-to guide `catch_slowdowns.md`. Links to the old site for the config table and batch mode need changing when those are migrated. Sentences below |
 | `running_tests_in_parallel` | full | 2 | How-to: first section merged into `_how_to_guides/run_tests_sequentially.md`. Reference: `_reference/grid_engines.md` and `_reference/ec2_cloud.md` | done | The 4.5 and trunk versions are the same. The EC2 sections and the cloud screenshot are on their own page. Edited by Emily. The anchors `-l` and `queue_system_max_capacity` are in the how-to. Nomad is missing: see the gaps. Sentences below |
 | `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | done | Edited by Emily. The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below |
 | `running_tests_remotely` | full | 2 | How-to | todo | Says the default is `rsh`, but in 4.5.0 it is `ssh` |
@@ -364,6 +364,22 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `measuring_system_resource_usage`, "Identifying which file to search in" | The example with `cputime:stdout` | This only has an effect if `cputime` is also in `performance_logfile_extractor`, which the earlier example doesn't have. `load_time:stdout` would match it | done: Emily changed it to `load_time:stdout` |
 | `measuring_system_resource_usage`, "Extracting..." and "Identifying..." | "since TextTest 3.23" and "Since TextTest 3.22" | Old version references. Both features work in 4.5.0. Drop the versions? | done: Emily removed the versions |
 | `measuring_system_resource_usage`, "Comparing System Resource Usage Files" | "at some point this will be applied in the GUI also" | According to the 4.5.0 source it still only affects the HTML report. Drop the promise? | done: Emily is keeping it |
+| `automatic_failure_interpretation`, "Known Bugs" | - | Not documented: in 4.5.0 a run where the only failures are known bugs has exit code 0. Internal errors give 1. Worth saying, for CI? | done: Emily added it |
+| `automatic_failure_interpretation`, "Known Bugs" | "since TextTest 3.23", and "as versioned files used to up to version 3.10" | Old version references. Drop them? | done: Emily removed the versions |
+| `automatic_failure_interpretation`, "Collecting Core Files" | "This will just happen." | Only if the operating system writes core files to the current directory with a name starting with "core" (from the source, and general knowledge about Linux and macOS). Reword? | done: Emily reworded it |
+| `automatic_failure_interpretation`, "Collecting Core Files" | "Since version 3.7... "interpretcore.py"" | It is called `interpretcore` in 4.5.0. Drop the version too? | done: Emily corrected both |
+| `automatic_failure_interpretation`, "Collecting Core Files" | "It has been tested on quite a few flavours of UNIX..." | Very old systems. Remove? | done: Emily is keeping it, without the reference to version 3.6 |
+| `automatic_failure_interpretation`, "Collecting Core Files" | "It works by using the standard debugger 'gdb'" | According to the 4.5.0 source, it also tries `dbx` if `gdb` fails. Worth mentioning? | done: Emily added `dbx` |
+| `automatic_failure_interpretation`, "Extracting information from bug systems" | "currently one of..." | 4.5.0 also has `github` and `azdevops`, which were never documented. `github` worked against a fake server. Add them? | done: Emily added both |
+| `automatic_failure_interpretation`, "Extracting information from Atlassian's Jira" | The login settings | Worked against a fake server. Jira Cloud probably needs an API token instead of the password. Not checked | done: Emily is keeping the text as it is |
+| `automatic_failure_interpretation`, "Extracting information from Trac" | `http://trac.edgewall.org/demo-0.11` | The address no longer exists. Use a made-up one? | done: Emily changed it to a made-up address |
+| `automatic_failure_interpretation`, "Extracting information from other bug systems" | "By providing the name of the module..., it will load this module" | Only if the module is in `texttestlib/default/knownbugs` in the TextTest installation. One on PYTHONPATH gave "unknown". According to the source, the dialog only lists systems in `bug_system_location`. Say so? | done: Emily reworded it |
+| `automatic_failure_interpretation`, "Knownbugs file format" | The example with `search_file:output` | Classic naming scheme. Applications created with the current GUI use `stdout`, where the example does nothing. Change it? | done: Emily changed it to `stdout`, with a note about the old name |
+| `automatic_failure_interpretation`, "Knownbugs file format" | - | Not documented: a single `%` in a value gives a stack trace in 4.5.0 (`InterpolationSyntaxError`), and the test is reported as not compared. `%%` works. Bug in TextTest? | done: not mentioned on the page. A bug report for GitHub has been drafted |
+| `automatic_failure_interpretation`, "Knownbugs file format" | `version:<text>` in the table | Wrong for 4.5.0: the line is ignored. According to the source, the dialog puts the version in the file name. Correct it? | done: Emily removed the row |
+| `automatic_failure_interpretation`, "Knownbugs file format" | - | Not documented: `internal_error:1` also triggers when other files differ. Worth mentioning? | done: Emily removed the note, so it is not mentioned |
+| `automatic_failure_interpretation`, "Advanced knownbug configuration" | `custom_trigger` | 4.5.0 crashes with a stack trace (`IndexError`) if `search_string` is left out. Worth mentioning, or a bug in TextTest? | done: Emily added an example with `search_string` |
+| `known_bugs.md`, "Saving you from reading the output" (new text) | "describe such a test failure as an Internal Error" | Entered as an ordinary known bug, this failure no longer fails the build (exit code 0). With "Report as 'internal error' rather than 'known bug'" ticked, it does. Say so? | done: Emily added a sentence |
 
 ### Background for the console section
 
@@ -423,6 +439,8 @@ TextTest 4.5, and don't hold up a page because of one. Save new files under the 
 | 2 | `texttest_smoke_approved.png` | `hello_world.md` | Same, in the static GUI behind | Dynamic GUI after approving: "Status" tab, no tests shown on the left | todo |
 | 2 | `texttest_complete_smoke_test.png` | `hello_world.md`, `static_gui.md` | Same | Static GUI with `smoke` selected and both approved files listed | todo |
 | 2 | New file, for example `texttest_status_groups.png` | `dynamic_gui.md`, "The Status tab and grouping similar failures" | There is no screenshot of the Status tab with failures. The old site has one, but it has "Save" instead of "Approve" | Dynamic GUI, "Status" tab, during or after a run with several tests: some succeeded, and at least two failed with the same difference, so that "Group 1" is shown. All categories visible | todo |
+| 1 | `texttest_report_bug.png` | `known_bugs.md` | Old GUI. Lacks the last two check boxes, "Skip known bug reporting" and "If all reruns fail..." | The "Enter Failure Information" dialog, filled in like the example in `automatic_failure_interpretation.md` | todo |
+| 1 | `texttest_known_bug.png` | `known_bugs.md` | Very old GUI, with "Save" instead of "Approve" | Dynamic GUI after running two copies of a test that fail with the known bug "Delay bug", with one of them selected | todo |
 | 3 | `texttest_empty_config_tab.png` | `hello_world.md` | Shows "Personal Files", which a new user won't have | "Config" tab with only `config.hello`. The text no longer mentions them | todo |
 | 3 | `texttest_running_in_cloud.png` | `ec2_cloud.md` | Old GUI, with a "Bazaar" menu. Needs a working EC2 setup, so only worth replacing if the page is kept | Dynamic GUI during a run in the cloud | todo |
 
@@ -468,8 +486,8 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 ## Next steps
 
-1. Emily: final approval of `_reference/system_resource_usage.md` and `_how_to_guides/catch_slowdowns.md`. Then continue phase 2
-   with the next `todo` page that doesn't need the GUI, for example `automatic_failure_interpretation`.
+1. Emily: final approval of `_how_to_guides/known_bugs.md` and `_reference/automatic_failure_interpretation.md`. Then continue phase 2 with the next `todo` page that doesn't need the GUI, for example
+   `versions_and_version_control`.
 2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
 3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
@@ -484,6 +502,17 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 Newest first: date, what was done, what to do next.
 
+- **2027-01-01:** Emily edited `known_bugs.md` and `automatic_failure_interpretation.md`, and settled most of the flagged sentences. Fixed
+  typos, added the link to the sandbox page, and changed `search_string:*` to `.*` in her example, since `*` didn't trigger with 4.5.0. No
+  check notes are left. The site builds, and the links and anchors work. Emily then settled the last two
+  sentences, and the paragraph about finding "knownbugs" files was moved above the section about reading the output. Next: Emily's approval.
+- **2027-01-01:** Emily approved `system_resource_usage.md` and `catch_slowdowns.md` (`b0a5758`), so `measuring_system_resource_usage` is
+  done. Migrated `automatic_failure_interpretation` as a how-to guide and a reference page, and changed the four links to the old page.
+  Compared the built pages with the original word by word: the differences are Bugzilla left out, the heading "Introduction" dropped, two
+  linking sentences, "above" replaced by links where the page was split, and small typo and punctuation fixes. The site builds, and the
+  internal links and old anchors work. Tried the triggers, reruns, priorities, custom triggers and files in parent suites with 4.5.0 on a
+  Mac, using the console interface. Trac, Jira and GitHub were only tried against a fake server, and core files only with invalid
+  ones. Not tried: the GUI, which was only checked in the source, Azure DevOps and a real stack trace. Not committed yet. Next: Emily's review.
 - **2027-01-01:** Emily edited `system_resource_usage.md`, settled all its flagged sentences, and wrote the how-to guide `catch_slowdowns.md`.
   Tried the guide's settings with 4.5.0 on a Mac, including `cputime_include_system_time:1`, and they work. No check notes are left. The
   site builds. Not committed yet. Next: Emily's final approval, then `automatic_failure_interpretation`.
