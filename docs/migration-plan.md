@@ -164,7 +164,7 @@ read the page and confirm the destination before starting.
 | `measuring_system_resource_usage` | full | 2 | Reference: `_reference/system_resource_usage.md` | done | Kept as one page, since the steps and settings are interwoven. The 4.5 and trunk versions are the same. `run_dependent_text` changed to `scrubbers`. Uses the screenshot already in `extra_files.md`, which is the same image. Emily wrote the how-to guide `catch_slowdowns.md`. Links to the old site for the config table and batch mode need changing when those are migrated. Sentences below |
 | `running_tests_in_parallel` | full | 2 | How-to: first section merged into `_how_to_guides/run_tests_sequentially.md`. Reference: `_reference/grid_engines.md` and `_reference/ec2_cloud.md` | done | The 4.5 and trunk versions are the same. The EC2 sections and the cloud screenshot are on their own page. Edited by Emily. The anchors `-l` and `queue_system_max_capacity` are in the how-to. Nomad is missing: see the gaps. Sentences below |
 | `troubleshooting` | full | 2 | How-to: `_how_to_guides/troubleshooting.md` | done | Edited by Emily. The 4.5 and trunk versions are the same. No links on this site went to the old page. The link about home directories needs changing when `personalising_ui` is migrated. Sentences below |
-| `running_tests_remotely` | full | 2 | How-to | todo | Says the default is `rsh`, but in 4.5.0 it is `ssh` |
+| `running_tests_remotely` | full | 2 | Reference: `_reference/running_tests_remotely.md` | review | Reference instead of a how-to, since it mostly describes settings. The 4.5 and trunk versions are the same. Edited by Emily, with two examples. Linked both ways with `grid_engines.md`. The second example needs testing in the GUI: see below. The link to the old site for the config table needs changing in phase 3. Sentences below |
 | `faking_it_with_texttest` | full | 4 | How-to, with CaptureMock | todo | `testcustomize.py` section is useful |
 | `writing_a_config_module` | part | 4 | Reference | todo | Says itself that it is incomplete |
 | `testing_java_with_texttest` | part | 4 | How-to, first half only | todo | Rest is about Ant and Hudson. Differs in trunk |
@@ -203,6 +203,18 @@ Probably outdated:
 To try in the GUI: `.gtkrc-2.0`, a toolbar XML file, `gui_entry_overrides`, `gui_entry_options`, entry completion,
 `static_collapse_suites`, `hide_gui_element`, `window_size`, `test_colours`, `file_colours`, `gui_accelerators` and
 `query_kill_processes`.
+
+**To try in the GUI for `running_tests_remotely`.** The second example in `_reference/running_tests_remotely.md`, with
+`view_file_on_remote_machine`, was suggested by an agent and has not been tried in the GUI. With 4.5.0 the settings were read correctly,
+and gave `ssh ... -Y <machine> xterm -e less <file>` for `trace` files and `emacs <file>` for the others. To test it:
+
+- Use a machine with the GUI and an X server, and a remote machine with `xterm`, `less`, `xauth` and X11 forwarding allowed. Use a shared
+  file system, with the tests and the temporary directory at the same paths on both.
+- Use a test that writes a `trace` file. Run it with `-m <machine>`, then view `trace` (should open remotely) and `stdout` (locally).
+- Repeat with `default_machine` instead of `-m`. The source suggests that `trace` then opens locally, because 4.5.0 reports the local
+  machine as the one the test ran on. See if `-l 1` avoids that. If so, report it as a bug.
+- Try "Follow File Progress" on a running test, which should start `xterm` on the remote machine.
+- Try `trace` with `remote_copy_program:rsync`, where the remote files are deleted after the run.
 
 **Course exercises.** The files are in `files/texttest_course.zip`, with solutions in
 `texttest_course_solutions.zip`. Before migrating, run each exercise with TextTest 4.5 and move the files to a
@@ -395,6 +407,13 @@ Add outdated facts found during migration here, naming the page and the sentence
 | `versions_and_version_control`, "Version-controlling the Test Suite..." (now `checkouts.md`) | "a comma-separated list of checkouts" | In 4.5.0 `TEXTTEST_CHECKOUT_NAME` was the first name in every run, although `TEXTTEST_CHECKOUT` was right. Bug in TextTest? | done: reported as https://github.com/texttest/texttest/issues/213. Not mentioned on the page |
 | `versions_and_version_control`, "Version control integration" (now `version_control.md`) | "Hopefully more support for version control systems will follow." | Is this still planned? | done: Emily removed it |
 | `versions_and_version_control`, "Version control integration" (now `version_control.md`) | The whole section | Agrees with the 4.5.0 source, but not tried in the GUI | done: Emily removed the note |
+| `running_tests_remotely`, the note at the top | "On Windows, this functionality currently assumes you run Cygwin" | Agrees with comments in the 4.5.0 source, but not tried on Windows. Still used? | done: Emily removed the mention of Cygwin |
+| `running_tests_remotely`, "Basic set-up" | "Tests will be submitted to the machine via "rsh"" | Wrong for 4.5.0: the default is `ssh` | done: Emily changed it to `ssh` |
+| `running_tests_remotely`, "Basic set-up" | "TextTest makes every effort to provide default arguments to these programs" | In 4.5.0 only for `ssh`, `scp` and `rsync`, not `rsh`, `plink` or `pscp` | done: Emily is keeping the sentence, and removed `rsh` |
+| `running_tests_remotely`, "Basic set-up" | "automatically translated into a grid engine resource" | A comment in the 4.5.0 source (`masterprocess.py`) says it won't work with LSF. Not tried with a grid engine | done: Emily removed it, and links to the grid engine page instead |
+| `running_tests_remotely`, "Running on a different network" | "for example "scp", "rsync" or "pscp"" | `scp` fails with OpenSSH 9.7, because it no longer expands the `${HOME}` in the path that TextTest gives it. `scp -O` and `rsync` work. Bug in TextTest? Not reported yet | done: Emily recommends only `rsync`, and added an example. The config was suggested by an agent, and tried with 4.5.0 (another program name and machine) |
+| `running_tests_remotely`, "Running on a different network" | "Default arguments for these programs are also provided" | Not for `pscp` | done: Emily changed it to refer only to `rsync` |
+| `running_tests_remotely`, "Viewing files locally and remotely" | "TextTest will always run the "follow_program" ("tail" on UNIX..." | The default on UNIX is `tail` inside an `xterm`. With `default_machine` and the default local queues, 4.5.0 reports the local machine as the one the test ran on, so following probably happens locally. Seen in the console and the source, not tried in the GUI. Bug in TextTest? | done: Emily added that the remote machine needs xterm and X forwarding. The possible bug with `default_machine` is not mentioned on the page |
 
 ### Background for the console section
 
@@ -501,9 +520,10 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 ## Next steps
 
-1. Continue phase 2 with
-   `running_tests_remotely` or `running_texttest_unattended`.
-2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`".
+1. Emily: approve `_reference/running_tests_remotely.md`. Then continue phase 2 with
+   `running_texttest_unattended`, starting with how to split it.
+2. On a machine with the GUI: migrate `personalising_ui`. See "Notes for `personalising_ui`". Also test the
+   `view_file_on_remote_machine` example. See "To try in the GUI for `running_tests_remotely`".
 3. Settle the sentences still open under "Gaps for a human author", including the absolute path for `executable` in
    `configure_new_system_under_test.md`.
 4. Emily: write the section about approving results in the console interface in `texttest_cli.md`, when convenient. It doesn't
@@ -517,6 +537,14 @@ Put each note directly after the sentence it is about, in bold, saying what is w
 
 Newest first: date, what was done, what to do next.
 
+- **2027-01-01:** Emily edited `running_tests_remotely.md`, added two examples and settled all the check notes. Fixed typos, moved the old
+  anchor `-m` to the paragraph about it, and added links to and from the static GUI, dynamic GUI and EC2 pages. Added a list of what to try
+  on a machine with the GUI. Not committed yet. Next: Emily's approval, then `running_texttest_unattended`.
+- **2027-01-01:** Migrated `running_tests_remotely` as a reference page, and linked it both ways with `grid_engines.md`. Tried `-m`,
+  `default_machine`, `rsync`, `scp` and an unreachable machine with 4.5.0 on a Mac, running tests over SSH in a Linux container, with and
+  without a shared file system. The GUI and grid engine parts were only checked in the source, and nothing was tried on Windows. Added
+  `[CHECK: ...]` notes to the page. The local clone of the old site in `texttest_dev/texttest_website` is from 2020 and lacks the 4.5
+  pages, so use a fresh clone. Not committed yet. Next: Emily's review, then `running_texttest_unattended`.
 - **2027-01-01:** Emily edited `checkouts.md`, with a new title, introduction and examples, and reported the `TEXTTEST_CHECKOUT_NAME` bug
   (issue 213). Fixed typos, filled in two links, and moved the old anchors to the sections they are about. No check notes are left on that
   page. At Emily's request, moved the Git and Mercurial section to its own page, `version_control.md`, with linking sentences.

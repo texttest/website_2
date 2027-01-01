@@ -27,7 +27,7 @@ ec2_region_endpoint = ec2.eu-west-1.amazonaws.com
 cloudwatch_region_name = eu-west-1
 ```
 
-TextTest will make use of the "remote_shell_program" setting (default "ssh") to log in to the EC2 instances. This obviously needs to be possible without typing in a password every time: it is suggested that you make use of an ssh-agent. To test if TextTest will be able to work correctly, set up your ssh-agent and then log in with
+TextTest will make use of the ["remote_shell_program"]({{ site.baseurl }}{% link _reference/running_tests_remotely.md %}#remote_shell_program) setting (default "ssh") to log in to the EC2 instances. This obviously needs to be possible without typing in a password every time: it is suggested that you make use of an ssh-agent. To test if TextTest will be able to work correctly, set up your ssh-agent and then log in with
 
 ```
 my_machine$ ssh -A ec2-user@<ip>
@@ -36,7 +36,7 @@ ec2-user@<ip>$ ssh my_machine
 
 i.e. it must be possible to log in and to then log in in reverse, each time without a password of course.
 
-It will also make use of the "remote_copy_program" setting (default "rsync") in order to synchronise files back and forth between the master machine and the EC2 instance. Where possible, test runs will push their own results back to the master rather than waiting for the master to pull them.
+It will also make use of the ["remote_copy_program"]({{ site.baseurl }}{% link _reference/running_tests_remotely.md %}#remote_copy_program) setting (default "rsync") in order to synchronise files back and forth between the master machine and the EC2 instance. Where possible, test runs will push their own results back to the master rather than waiting for the master to pull them.
 
 By default, TextTest will make use of any instances it can find in the default region. You will usually need to restrict this somehow. This is done by adding appropriate EC2 tags to the instances, which are then requested via "[queue_system_resource]({{ site.baseurl }}{% link _reference/grid_engines.md %}#queue_system_resource)".
 

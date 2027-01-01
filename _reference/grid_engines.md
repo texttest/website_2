@@ -5,7 +5,7 @@ title: "Running tests in parallel on a grid: the \"queuesystem\" configuration"
 
 # Running tests in parallel on a grid: the "queuesystem" configuration
 
-When you have more than one machine at your disposal for testing purposes, it is very beneficial to be able to utilise all of them from the same test run. This greatly speeds up testing, naturally, and means far more tests (or longer tests) can be run even with somebody waiting on the results. For running tests in parallel on a single machine, see [run tests sequentially or in parallel]({{ site.baseurl }}{% link _how_to_guides/run_tests_sequentially.md %}).
+When you have more than one machine at your disposal for testing purposes, it is very beneficial to be able to utilise all of them from the same test run. This greatly speeds up testing, naturally, and means far more tests (or longer tests) can be run even with somebody waiting on the results. For running tests in parallel on a single machine, see [run tests sequentially or in parallel]({{ site.baseurl }}{% link _how_to_guides/run_tests_sequentially.md %}). For running tests on another machine without a grid engine, see [running tests on a remote machine]({{ site.baseurl }}{% link _reference/running_tests_remotely.md %}).
 
 ## Multiple machines - Grid Engines and Virtual Private Clouds
 
