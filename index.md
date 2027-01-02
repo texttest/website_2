@@ -3,15 +3,15 @@ layout: homepage
 title: TextTest
 ---
 
-Full Texttest documentation is currently on this url: [http://texttest.sourceforge.net/](http://texttest.sourceforge.net/)
+TextTest is an [open source](https://github.com/texttest) tool for testing and verifying software. It's used by developers as part of their work to ensure the software they build is fit for purpose. TextTest is often used for Acceptance testing since it tests the software primarily through public interfaces, taking the user perspective. TextTest is also an Approval testing tool that compares new results against stored 'golden master' files. It's often used for Characterization testing in legacy code.
 
-This site is intended to eventually replace that site with up-to-date relevant documentation and information about the [TextTest](https://github.com/texttest) framework. At some point it may be complete enough to replace the documentation currently hosted on sourceforge, but at the moment it's very much a work in progress.
+This website is written by humans, for humans, to explain how to use TextTest. If you are using a coding agent, we recommend you use the  [TextTest agentic skills]({% link _how_to_guides/agentic_skills.md %}). Those are curated by the project maintainers and designed so that agents will be able to easily load the relevant parts of the documentation according to the task they are working on.
+
+Additional (older, legacy) Texttest documentation is available on Sourceforge: [http://texttest.sourceforge.net/](http://texttest.sourceforge.net/)
 
 # Getting Started with TextTest
 
-If you are using a coding agent, there are [TextTest agentic skills]({% link _how_to_guides/agentic_skills.md %}) which will help you to get started. The text on this site is written for humans.
-
-TextTest and related tools are designed to both execute existing test cases and to help you to develop new test cases. If you only want to be able to execute existing test cases and report failures to a file, the command line tools are enough. On a development machine where you will be actively maintaining and creating test cases, you will need the full install including development tools.
+TextTest and related tools are designed to both execute existing test cases and to help you to develop new test cases. If you only want to be able to execute existing test cases and report failures to a file, the command line tools are enough. On a development machine where you will be actively maintaining and creating test cases, you will need the full install including graphical tools - the 'static' and 'dynamic' GUIs.
 
 ## Command-line tools
 
@@ -25,7 +25,7 @@ You should now be able to [run tests on the command line](/how_to_guides/texttes
 
 ## Installing TextTest Development Tools
 
-These tools include a graphical user interface for creating, updating and viewing test cases as well as examining and updating test results. Use the guide for your platform:
+These tools include graphical user interfaces for creating, updating and viewing test cases as well as examining and updating test results. Use the guide for your platform:
 
 - [Windows](getting_started/install_windows.html)
 - [Linux](getting_started/install_linux.html)
